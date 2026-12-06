@@ -114,15 +114,14 @@ export default async function RootLayout({
       >
         <link rel="llms.txt" href={`${siteUrl}/llms.txt`} />
         {GTM_ID ? (
-          <>
-            {/* Consent Mode defaults must be queued before GTM loads. */}
-            <Script id="consent-default" strategy="beforeInteractive">
-              {consentDefaultScript}
-            </Script>
-            <Script id="gtm" strategy="afterInteractive">
-              {gtmLoaderScript(GTM_ID)}
-            </Script>
-          </>
+          // Consent Mode defaults run first in the same script, so they are
+          // queued before gtm.js is requested. Not a beforeInteractive Script:
+          // that renders a <script> element into the React tree, which React
+          // warns about whenever it re-creates it on the client (e.g. when the
+          // [locale] layout remounts on a language switch).
+          <Script id="gtm" strategy="afterInteractive">
+            {consentDefaultScript + gtmLoaderScript(GTM_ID)}
+          </Script>
         ) : null}
         {/* Organization + WebSite on every page, so each page's Service,
             Article, Person and Breadcrumb nodes resolve to the same entity. */}

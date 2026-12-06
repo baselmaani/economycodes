@@ -111,9 +111,10 @@ export function storeConsent(choice: ConsentChoice) {
 }
 
 /**
- * Runs inline before GTM: Consent Mode defaults (everything denied), then the
- * stored choice, so a returning visitor who accepted is measured from the
- * first hit. Kept as a string because it must run before any bundle loads.
+ * Runs at the start of the GTM loader script: Consent Mode defaults
+ * (everything denied), then the stored choice, so a returning visitor who
+ * accepted is measured from the first hit. Kept as a string so it stays in
+ * the same inline script as, and ahead of, the gtm.js request.
  */
 export const consentDefaultScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});try{if(localStorage.getItem('${CONSENT_STORAGE_KEY}')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}`;
 
