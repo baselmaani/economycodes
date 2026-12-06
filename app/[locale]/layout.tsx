@@ -8,7 +8,6 @@ import { DirectionProvider } from "@base-ui/react/direction-provider";
 
 import { routing, isRtlLocale, type AppLocale } from "@/i18n/routing";
 import { defaultMetadataBase } from "@/lib/seo/metadata";
-import { siteUrl } from "@/lib/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StickyActionBar } from "@/components/marketing/StickyActionBar";
@@ -23,8 +22,8 @@ import { getLocalized } from "@/lib/i18n-content";
 import { locationPages } from "@/content/location-pages";
 import { getPageContent } from "@/lib/cms/content";
 import { locationPageKey } from "@/lib/cms/pages";
-import { getBusiness, getLocations } from "@/lib/cms/site";
-import { getLocationAlternateLinks } from "@/lib/routes";
+import { getBusiness, getLocations, getPerson } from "@/lib/cms/site";
+import { getAbsoluteUrl, getLocationAlternateLinks } from "@/lib/routes";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -89,16 +88,18 @@ export default async function RootLayout({
 
   const direction = isRtlLocale(locale) ? "rtl" : "ltr";
   const isArabic = locale === "ar";
-  const [business, locations, home, locationContents] = await Promise.all([
-    getBusiness(),
-    getLocations(),
-    getPageContent("home"),
-    Promise.all(
-      locationPages.map((page) =>
-        getPageContent(locationPageKey(page.locationId)),
+  const [business, locations, person, home, locationContents] =
+    await Promise.all([
+      getBusiness(),
+      getLocations(),
+      getPerson(),
+      getPageContent("home"),
+      Promise.all(
+        locationPages.map((page) =>
+          getPageContent(locationPageKey(page.locationId)),
+        ),
       ),
-    ),
-  ]);
+    ]);
 
   return (
     <html
@@ -112,7 +113,6 @@ export default async function RootLayout({
         // under the footer (not just under <main>), so nothing is hidden behind it.
         className={`flex min-h-full flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${isArabic ? "font-arabic" : "font-sans"}`}
       >
-        <link rel="llms.txt" href={`${siteUrl}/llms.txt`} />
         {GTM_ID ? (
           // Consent Mode defaults run first in the same script, so they are
           // queued before gtm.js is requested. Not a beforeInteractive Script:
@@ -123,26 +123,31 @@ export default async function RootLayout({
             {consentDefaultScript + gtmLoaderScript(GTM_ID)}
           </Script>
         ) : null}
-        {/* Organization + WebSite on every page, so each page's Service,
-            Article, Person and Breadcrumb nodes resolve to the same entity. */}
+        {/* Organization, WebSite and the consultant on every page, so each
+            page's Service, Article and Breadcrumb nodes resolve to the same
+            entities. */}
         <JsonLd
-          data={buildSiteGraphJsonLd(
+          data={buildSiteGraphJsonLd({
             business,
             locations,
-            getLocalized(home.seo.description, locale),
-            (location) => {
+            description: getLocalized(home.seo.description, locale),
+            person,
+            locale,
+            profileUrl: getAbsoluteUrl("/om-hadi", locale),
+            officeOptions: (location) => {
               const index = locationPages.findIndex(
                 (p) => p.locationId === location.id,
               );
               const page = locationPages[index];
-              return page
-                ? {
-                    url: getLocationAlternateLinks(page)[locale],
-                    areaServed: locationContents[index].lists.nearbyAreas.sv,
-                  }
-                : {};
+              if (!page) return {};
+              const content = locationContents[index];
+              return {
+                url: getLocationAlternateLinks(page)[locale],
+                areaServed: getLocalized(content.lists.nearbyAreas, locale),
+                description: getLocalized(content.text.intro, locale),
+              };
             },
-          )}
+          })}
         />
         <NextIntlClientProvider locale={locale as AppLocale}>
           <DirectionProvider direction={direction}>

@@ -68,6 +68,19 @@ export function rowToArticle(row: ArticleRow): CmsArticle {
   };
 }
 
+/**
+ * Sources aren't a dashboard field yet: an article seeded from
+ * content/articles keeps the ones listed there, matched by id. Applied
+ * outside the data cache, so a deploy that edits them shows up without an
+ * article having to be re-saved.
+ */
+function withStaticSources(article: CmsArticle): CmsArticle {
+  const sources = staticArticles.find(
+    (meta) => meta.id === article.id,
+  )?.sources;
+  return sources ? { ...article, sources } : article;
+}
+
 /** The content/articles/* files, used as-is when no database is configured. */
 export function getStaticArticles(): CmsArticle[] {
   return staticArticles.map((meta) => ({
@@ -93,7 +106,9 @@ const loadPublishedArticles = unstable_cache(
 
 /** Published articles, newest first. */
 export const getPublishedArticles = cache(async (): Promise<CmsArticle[]> =>
-  hasDatabase ? loadPublishedArticles() : getStaticArticles(),
+  hasDatabase
+    ? (await loadPublishedArticles()).map(withStaticSources)
+    : getStaticArticles(),
 );
 
 export async function getArticleBySlug(

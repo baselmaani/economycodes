@@ -5,12 +5,9 @@ import type { Metadata } from "next";
 import type { AppLocale } from "@/i18n/routing";
 import { getLocalized } from "@/lib/i18n-content";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { siteUrl } from "@/lib/site";
+import type { PartialAlternateLinks } from "@/lib/routes";
+import { absoluteUrl } from "@/lib/site";
 import { getPageContent, type CmsArticle } from "@/lib/cms/content";
-
-export function absoluteImageUrl(src: string): string {
-  return new URL(src, siteUrl).toString();
-}
 
 /**
  * generateMetadata() for a CMS-registered page: SEO title/description from
@@ -21,7 +18,7 @@ export async function buildPageMetadata(
   key: string,
   locale: AppLocale,
   options: {
-    alternates: Record<AppLocale | "x-default", string>;
+    alternates: PartialAlternateLinks;
     /** The page's generated OG card, used unless an OG image is set in the dashboard. */
     ogImage?: string;
   },
@@ -33,7 +30,7 @@ export async function buildPageMetadata(
     title,
     description: getLocalized(seo.description, locale),
     alternates: options.alternates,
-    ogImage: seo.ogImage ? absoluteImageUrl(seo.ogImage.src) : options.ogImage,
+    ogImage: seo.ogImage ? absoluteUrl(seo.ogImage.src) : options.ogImage,
     noindex: seo.noindex,
   });
   return seo.absoluteTitle ? { ...meta, title: { absolute: title } } : meta;

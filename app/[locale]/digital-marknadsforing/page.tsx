@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getDigitalMarketingOgImageUrl } from "@/lib/seo/og-image";
 import { getLocalized } from "@/lib/i18n-content";
 import { cn } from "@/lib/utils";
-import { faqs } from "@/content/faqs";
+import { getFaqsByIds } from "@/lib/cms/site";
 import { offerings } from "@/content/offerings";
 import { services } from "@/content/services";
 import { DIGITAL_HUB_FAQ_IDS, digitalAreas } from "@/content/digital-marketing";
@@ -63,9 +63,7 @@ export default async function DigitalMarketingPage({
   const hubUrl = getAbsoluteUrl("/digital-marknadsforing", locale);
   const t = (key: string) => getLocalized(text[key], locale);
 
-  const hubFaqs = DIGITAL_HUB_FAQ_IDS.map((id) =>
-    faqs.find((faq) => faq.id === id),
-  ).filter((faq) => faq !== undefined);
+  const hubFaqs = await getFaqsByIds(DIGITAL_HUB_FAQ_IDS);
   // Area icons and labels come from the CMS; which services sit in each
   // area is fixed in content/digital-marketing.ts.
   const areas = digitalAreas.map((area, index) => ({

@@ -4,10 +4,14 @@ import { ClipboardCheck, FileCheck2, Info, Users } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getArticleLocales } from "@/lib/article-lookup";
 import { getArticleSlug, getServiceAlternateLinks } from "@/lib/routes";
 import { getOfferingServices } from "@/lib/service-lookup";
 import { getPublishedArticles, getServiceContent } from "@/lib/cms/content";
-import { getRelatedArticlesForService } from "@/lib/related-content";
+import {
+  getFaqsForService,
+  getRelatedArticlesForService,
+} from "@/lib/related-content";
 import { buildServiceJsonLd } from "@/lib/structured-data/service";
 import { getContactHref } from "@/lib/contact-links";
 import { getLocalized } from "@/lib/i18n-content";
@@ -35,8 +39,7 @@ import {
   serviceGroups,
 } from "@/content/service-icons";
 import { offerings } from "@/content/offerings";
-import { faqs } from "@/content/faqs";
-import { hadi } from "@/content/people";
+import { getFaqs, getPerson } from "@/lib/cms/site";
 import type { Service } from "@/content/types";
 
 /**
@@ -58,16 +61,16 @@ export async function ServiceDetailPage({
   const t = await getTranslations({ locale, namespace: "common" });
   const nav = await getTranslations({ locale, namespace: "nav" });
   const s = await getTranslations({ locale, namespace: "service" });
-  const serviceFaqs = faqs.filter(
-    (faq) =>
-      typeof faq.scope === "object" &&
-      "serviceKey" in faq.scope &&
-      faq.scope.serviceKey === service.key,
-  );
+  // FAQs and the consultant's profile as edited in the dashboard.
+  const [faqs, person] = await Promise.all([getFaqs(), getPerson()]);
+  const serviceFaqs = getFaqsForService(faqs, service.key);
   const alternates = getServiceAlternateLinks(service);
   const canonicalUrl = alternates[locale];
   const relatedArticles = getRelatedArticlesForService(
-    (await getPublishedArticles()).filter((article) => !article.seo.noindex),
+    (await getPublishedArticles()).filter(
+      (article) =>
+        !article.seo.noindex && getArticleLocales(article).includes(locale),
+    ),
     service.key,
   ).slice(0, 3);
 
@@ -268,7 +271,7 @@ export async function ServiceDetailPage({
               <h2 className="text-2xl font-semibold">{nav("about")}</h2>
               <div className="border-border bg-card mt-4 rounded-3xl border p-8 shadow-md sm:p-10">
                 <PersonProfileCard
-                  person={hadi}
+                  person={person}
                   locale={locale}
                   learnMoreLabel={t("aboutHadiLink")}
                   facebookLabel={t("facebook")}

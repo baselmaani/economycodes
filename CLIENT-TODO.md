@@ -4,7 +4,7 @@ Items below are not yet confirmed and are shown on the live site using clearly n
 
 ## Legal / registration
 
-1. **Full registered company name, organisation number (org.nr), and legal entity type** (AB / enskild firma / etc.) -- currently shown as a neutral "uppgift bekräftas" placeholder in the Footer and in the Organization structured data (`lib/structured-data/organization.ts` uses the generic `ProfessionalService` type rather than a more specific one, pending this).
+1. **Full registered company name, organisation number (org.nr), and legal entity type** (AB / enskild firma / etc.) -- currently shown as a neutral "uppgift bekräftas" placeholder in the Footer and in the Organization structured data (`lib/structured-data/organization.ts` types the company as `AccountingService` + `ProfessionalService` and leaves out the org number and VAT number until they are confirmed).
 2. **VAT number (momsregistreringsnummer)** -- currently omitted from the Footer.
 
 ## Hadi Almaani's profile
@@ -18,7 +18,7 @@ Items below are not yet confirmed and are shown on the live site using clearly n
 
 7. **Exact scope of each service** -- including whether payroll, annual accounts/annual reports, VAT returns, employer declarations, personal tax returns, and ongoing advisory are actually offered today. Current service pages describe each of the 7 confirmed topic areas from the old site in general, industry-standard terms, without claiming a specific detailed scope beyond that.
 8. **Exact customer segments served** -- sole traders, limited companies, associations, startups, international founders, Arabic-speaking entrepreneurs, or others. The homepage currently lists a general, non-exhaustive "who we help" list.
-9. **Geographic service area** -- Mellerud, Trollhättan, Västra Götaland, or all of Sweden via remote service. Not currently stated beyond listing the two office addresses.
+9. ~~Geographic service area.~~ **Resolved (2026-12-06):** accounting services are offered across Sweden, digitally, with offices in Mellerud and Trollhättan. In-person meetings are only described for the two offices (still subject to item 12).
 10. **Whether contract preparation ("Avtal och kontrakt" page) is legal advice or purely administrative/document support.** The current copy explicitly frames it as administrative/practical support only and includes a disclaimer pointing users to a jurist/advokat for qualified legal advice -- confirm this framing is accurate before it goes live.
 11. **Exact scope of the investment/business-establishment service.** The current page explicitly states this is not a migration service and does not imply any guarantee of residence, immigration approval, or citizenship -- confirm this framing is accurate.
 
@@ -38,7 +38,7 @@ Items below are not yet confirmed and are shown on the live site using clearly n
 
 ## Structured data
 
-20. **LinkedIn, Google Business Profile, and Srf konsulterna member-directory URLs for structured-data `sameAs` fields** -- `lib/structured-data/organization.ts` and `lib/structured-data/person.ts` currently only list the confirmed Facebook URLs in `sameAs`. Additional verified profile links (company LinkedIn page, Google Business Profile listing, and Hadi's entry in the Srf konsulterna member directory, if public) would strengthen entity verification for AI answer engines and search. Do not add placeholder or guessed URLs -- omit until confirmed, per the pattern used throughout this file.
+20. **LinkedIn, Google Business Profile, and Srf konsulterna member-directory URLs for structured-data `sameAs` fields** -- `lib/structured-data/organization.ts` and `lib/structured-data/person.ts` currently only list the confirmed Facebook URLs in `sameAs`. Additional verified profile links (company LinkedIn page, Google Business Profile listing, and Hadi's entry in the Srf konsulterna member directory, if public) would strengthen entity verification for AI answer engines and search. Do not add placeholder or guessed URLs -- omit until confirmed, per the pattern used throughout this file. **Update 2026-12-06:** the Srf authorization could not be checked independently (Srf's "Hitta konsult" search only works in a browser). Until the Srf listing URL is supplied, the homepage section is headed "Auktorisation" rather than "Verifierad auktorisation". With the URL, add it to `sameAs`, link it from that section, and restore the heading if wanted. Office opening hours set in the dashboard are free text and are not in the structured data; supply them as days and times (e.g. Mon–Fri 09:00–17:00) to add `openingHoursSpecification`.
 
 ## Digital marketing
 

@@ -19,12 +19,12 @@ export const serviceMeta: Record<string, ServiceMeta> = {
     title: {
       sv: "Bokföring för småföretag i Sverige",
       en: "Bookkeeping for small businesses in Sweden",
-      ar: "المحاسبة ومسك الدفاتر في السويد",
+      ar: "مسك الدفاتر للشركات الصغيرة في السويد",
     },
     description: {
       sv: "Bokföring för aktiebolag och enskilda firmor i hela Sverige från en Srf-auktoriserad redovisningsbyrå. Service på svenska, engelska och arabiska.",
       en: "Bookkeeping for limited companies and sole traders across Sweden from an Srf-authorized accounting firm. Service in Swedish, English and Arabic.",
-      ar: "محاسبة ومسك دفاتر للشركات المحدودة والمنشآت الفردية في جميع أنحاء السويد من مكتب محاسبة معتمد من Srf. خدمة بالعربية والسويدية والإنجليزية.",
+      ar: "مسك دفاتر للشركات المحدودة والمنشآت الفردية في جميع أنحاء السويد من مكتب محاسبة معتمد من Srf. خدمة بالعربية والسويدية والإنجليزية.",
     },
   },
   "tax-reporting": {
@@ -41,12 +41,12 @@ export const serviceMeta: Record<string, ServiceMeta> = {
   },
   "business-registration": {
     title: {
-      sv: "Starta företag i Sverige – registrering",
+      sv: "Starta företag i Sverige: bolagsregistrering",
       en: "Register a company in Sweden – step by step",
       ar: "تسجيل شركة في السويد خطوة بخطوة",
     },
     description: {
-      sv: "Hjälp att starta företag i Sverige: val av bolagsform och praktiska steg hos Bolagsverket och Skatteverket. På svenska, engelska och arabiska.",
+      sv: "Hjälp att starta aktiebolag eller enskild firma: val av bolagsform och registrering hos Bolagsverket och Skatteverket. På svenska, engelska och arabiska.",
       en: "Help starting a company in Sweden: choosing a company type and the practical steps with Bolagsverket and Skatteverket. In Swedish, English and Arabic.",
       ar: "مساعدة في تأسيس شركة في السويد: اختيار نوع الشركة والخطوات العملية لدى Bolagsverket وSkatteverket. بالعربية والسويدية والإنجليزية.",
     },
@@ -175,7 +175,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
     title: {
       sv: "Arabisktalande redovisningskonsult i Sverige",
       en: "Arabic-speaking accountant in Sweden",
-      ar: "محاسب يتحدث العربية في السويد",
+      ar: "محاسب عربي في السويد – مستشار محاسبة معتمد",
     },
     description: {
       sv: "Auktoriserad redovisningskonsult som talar arabiska – bokföring, lön, moms, bokslut och deklaration för företag i hela Sverige.",

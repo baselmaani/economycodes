@@ -23,7 +23,7 @@ export const accountingHero = {
   lead: {
     sv: "Economy Codes AB är en Srf-auktoriserad redovisningsbyrå som sköter bokföring, lön, moms, bokslut och deklaration åt små och medelstora företag. Du skickar underlagen digitalt och vi tar hand om resten – med kunder i hela Sverige och kontor i Mellerud och Trollhättan.",
     en: "Economy Codes AB is an Srf-authorized accounting firm that handles bookkeeping, payroll, VAT, annual accounts and tax returns for small and medium-sized businesses. You send your documents digitally and we take care of the rest – with clients across Sweden and offices in Mellerud and Trollhättan.",
-    ar: "Economy Codes AB مكتب محاسبة معتمد من Srf يتولى مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية للشركات الصغيرة والمتوسطة. ترسل مستنداتك رقميًا ونتولى نحن الباقي – مع عملاء في جميع أنحاء السويد ومكاتب في ميلرود وترولهتان.",
+    ar: "Economy Codes AB مكتب محاسبة معتمد من Srf يتولى مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية للشركات الصغيرة والمتوسطة. ترسل مستنداتك رقميًا ونتولى نحن الباقي – مع عملاء في جميع أنحاء السويد ومكاتب في ميلَّروود وتروللهاتان.",
   } satisfies Localized<string>,
 };
 

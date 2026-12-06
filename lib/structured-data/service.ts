@@ -7,6 +7,18 @@ import {
   orgRef,
 } from "@/lib/structured-data/ids";
 
+/**
+ * `inLanguage` and `availableLanguage` aren't properties of Service; the
+ * languages a service is offered in belong on its ServiceChannel.
+ */
+function serviceChannel(url: string) {
+  return {
+    "@type": "ServiceChannel",
+    serviceUrl: url,
+    availableLanguage: AVAILABLE_LANGUAGES,
+  };
+}
+
 export function buildServiceJsonLd(
   service: Service,
   locale: AppLocale,
@@ -21,8 +33,7 @@ export function buildServiceJsonLd(
     serviceType: name,
     description: getLocalized(service.summary, locale),
     url,
-    inLanguage: locale,
-    availableLanguage: AVAILABLE_LANGUAGES,
+    availableChannel: serviceChannel(url),
     provider: orgRef,
     areaServed: AREA_SERVED,
   };
@@ -44,14 +55,12 @@ export function buildServiceCatalogJsonLd({
   serviceType,
   description,
   url,
-  locale,
   entries,
 }: {
   name: string;
   serviceType: string;
   description: string;
   url: string;
-  locale: AppLocale;
   entries: CatalogEntry[];
 }) {
   return {
@@ -62,8 +71,7 @@ export function buildServiceCatalogJsonLd({
     serviceType,
     description,
     url,
-    inLanguage: locale,
-    availableLanguage: AVAILABLE_LANGUAGES,
+    availableChannel: serviceChannel(url),
     provider: orgRef,
     areaServed: AREA_SERVED,
     hasOfferCatalog: {

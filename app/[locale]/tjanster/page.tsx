@@ -17,7 +17,7 @@ import {
   accountingHero,
   accountingSections,
 } from "@/content/accounting";
-import { faqs } from "@/content/faqs";
+import { getFaqsByIds } from "@/lib/cms/site";
 import { processSteps } from "@/content/home";
 import { offerings } from "@/content/offerings";
 import { servicesList } from "@/content/services";
@@ -70,9 +70,7 @@ export default async function AccountingHubPage({
   const intro = getLocalized(page.text.intro, locale);
 
   const grouped = groupServices(servicesList, ACCOUNTING_GROUPS, locale);
-  const hubFaqs = ACCOUNTING_HUB_FAQ_IDS.map((id) =>
-    faqs.find((faq) => faq.id === id),
-  ).filter((faq) => faq !== undefined);
+  const hubFaqs = await getFaqsByIds(ACCOUNTING_HUB_FAQ_IDS);
   const consultation = (tone: "light" | "dark", ctaId: string) => (
     <ContactActions
       href={getInquiryHref(locale, offering.inquiry)}

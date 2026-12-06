@@ -1,4 +1,4 @@
-import type { Localized, MediaRef } from "@/content/types";
+import type { Localized, MediaRef, SourceLink } from "@/content/types";
 
 export interface ArticleMeta {
   id: string;
@@ -12,4 +12,6 @@ export interface ArticleMeta {
   coverImage?: MediaRef;
   /** FAQ ids (from content/faqs.ts) to surface as a "Related questions" section. */
   faqIds?: string[];
+  /** Official sources for the article's tax, legal and filing statements, listed under the text. */
+  sources?: SourceLink[];
 }

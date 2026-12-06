@@ -8,6 +8,13 @@ export type Locale = "sv" | "en" | "ar";
  */
 export type Localized<T> = { sv: T } & Partial<Record<"en" | "ar", T>>;
 
+/** An official source (authority page) backing a page's tax, legal or filing statements. */
+export interface SourceLink {
+  /** Publisher and page name as shown to readers, e.g. "Skatteverket: Moms". */
+  label: string;
+  url: string;
+}
+
 export interface MediaRef {
   src: string;
   width: number;

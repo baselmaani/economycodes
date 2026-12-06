@@ -1,11 +1,8 @@
 import type { MetadataRoute } from "next";
 
+import { routing, type StaticAppPathname } from "@/i18n/routing";
 import {
-  routing,
-  type AppLocale,
-  type StaticAppPathname,
-} from "@/i18n/routing";
-import {
+  type PartialAlternateLinks,
   getAlternateLinks,
   getArticleAlternateLinks,
   getLocationAlternateLinks,
@@ -23,7 +20,7 @@ async function isNoindex(pageKey: string): Promise<boolean> {
 }
 
 // Bumped whenever a static (non-content-dated) page's copy changes materially.
-const STATIC_LAST_MODIFIED = "2026-10-19";
+const STATIC_LAST_MODIFIED = "2026-12-06";
 
 // The /bokforingsprogram section; bump when its copy or screenshots change.
 const SOFTWARE_LAST_MODIFIED = "2026-11-12";
@@ -31,17 +28,18 @@ const SOFTWARE_LAST_MODIFIED = "2026-11-12";
 /**
  * One <url> per locale, each carrying the full hreflang set. Google wants every
  * language version listed as its own <loc>, not only as an alternate of the
- * Swedish URL.
+ * Swedish URL. A language the page isn't translated into gets no entry.
  */
 function localizedEntries(
-  alternates: Record<AppLocale | "x-default", string>,
+  alternates: PartialAlternateLinks,
   lastModified: string,
 ): MetadataRoute.Sitemap {
-  return routing.locales.map((locale) => ({
-    url: alternates[locale],
-    alternates: { languages: alternates },
-    lastModified,
-  }));
+  return routing.locales.flatMap((locale) => {
+    const url = alternates[locale];
+    return url
+      ? [{ url, alternates: { languages: alternates }, lastModified }]
+      : [];
+  });
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

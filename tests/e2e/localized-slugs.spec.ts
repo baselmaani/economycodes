@@ -153,6 +153,87 @@ test.describe("slug from another language", () => {
   });
 });
 
+test.describe("hreflang", () => {
+  // Regression: next-intl's `Link` response header listed the current slug
+  // under every language (e.g. /en/insights/<Swedish slug>), contradicting
+  // the page's own <link rel="alternate"> tags and sending crawlers to URLs
+  // that only exist as redirects.
+  test("comes only from the page's link tags, never a Link header", async ({
+    page,
+    request,
+  }) => {
+    for (const { kind, path } of await pagesToCheck(page)) {
+      await page.goto(path);
+      const alternates = await readAlternates(page);
+      for (const locale of LOCALES) {
+        const res = await request.get(alternates[locale]);
+        expect(res.status(), `${kind} ${locale}`).toBe(200);
+        expect(res.headers()["link"] ?? "", `${kind} ${locale}`).not.toContain(
+          "hreflang",
+        );
+      }
+    }
+  });
+
+  test("is reciprocal and self-canonical in every language", async ({
+    page,
+  }) => {
+    for (const { kind, path } of await pagesToCheck(page)) {
+      await page.goto(path);
+      const alternates = await readAlternates(page);
+      for (const locale of LOCALES) {
+        await page.goto(alternates[locale]);
+        expect(await readAlternates(page), `${kind} ${locale}`).toEqual(
+          alternates,
+        );
+        const canonical = await page
+          .locator('link[rel="canonical"]')
+          .getAttribute("href");
+        expect(new URL(canonical!).pathname, `${kind} ${locale}`).toBe(
+          alternates[locale],
+        );
+      }
+    }
+  });
+});
+
+test.describe("unknown URLs", () => {
+  // Regression: these fell through to the Swedish-only global 404.
+  for (const [path, locale, dir] of [
+    ["/finns-inte", "sv", "ltr"],
+    ["/en/does-not-exist", "en", "ltr"],
+    ["/ar/does-not-exist/deeper", "ar", "rtl"],
+  ] as const) {
+    test(`${path} is a 404 in ${locale}`, async ({ page }) => {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(404);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.locator("html")).toHaveAttribute("dir", dir);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /noindex/,
+      );
+      // The site header is there, so the visitor can navigate on.
+      await expect(page.getByRole("banner")).toBeVisible();
+    });
+  }
+});
+
+test.describe("Arabic legacy redirect", () => {
+  // Regression: the unencoded Arabic source never matched a request.
+  test("old association URL redirects to the current one", async ({
+    request,
+  }) => {
+    const res = await request.get(encodeURI("/ar/الخدمات/تأسيس-جمعية"), {
+      maxRedirects: 0,
+    });
+    expect(res.status()).toBe(308);
+    for (const location of locations(res)) {
+      expect(location).toBe("/ar/الخدمات/تأسيس-جمعية-في-السويد");
+    }
+  });
+});
+
 test.describe("language switcher", () => {
   test.use({ viewport: { width: 1400, height: 900 } });
 

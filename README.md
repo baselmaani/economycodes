@@ -41,7 +41,7 @@ The site is organised around three offerings, defined once in `content/offerings
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and fill in values once a contact-form email provider is chosen (see `lib/email/index.ts` and CLIENT-TODO item 15). Without it, form submissions are logged server-side and still report success.
+Copy `.env.example` to `.env` and fill in values once a contact-form email provider is chosen (see `lib/email/index.ts` and CLIENT-TODO item 15). Without one, form submissions are only logged in development and fail visibly in production. Note that a `.env` with `DATABASE_URL` set makes local builds and `npm run test:e2e` read the live database; run them with `DATABASE_URL= NEXT_PUBLIC_GTM_ID=` to use the static `content/` data with tracking off, as CI does.
 
 ## Admin dashboard (`/admin`)
 
@@ -85,7 +85,8 @@ GTM / GA4 setup:
 ## SEO & deployment
 
 - `NEXT_PUBLIC_SITE_URL` (`lib/site.ts`) is the single source of truth for every absolute URL the site generates (canonical/hreflang links, sitemap, OG images, JSON-LD `url`/`image` fields). Set it to the production domain in deployment; it falls back to `https://www.economycodes.com` if unset or empty.
-- `app/sitemap.ts` emits static pages, all 14 services, and all articles, each with per-locale `alternates.languages` (hreflang, including `x-default`). Static pages share a manually-bumped `STATIC_LAST_MODIFIED` date; service/article entries use `lastReviewed`/`updatedAt` (falling back to `publishedAt`) from their own content data.
+- `app/sitemap.ts` emits static pages, the accounting software pages, office pages, every service, and all published articles, each with per-locale `alternates.languages` (hreflang, including `x-default`). An article lists only the languages it is translated into (`getArticleLocales()` in `lib/article-lookup.ts`); the other languages have no page, hreflang or sitemap entry.
+- hreflang comes only from the `<link rel="alternate">` tags built by `buildMetadata()`. next-intl's `Link` response header is turned off in `i18n/routing.ts` because it repeats the current slug under every language. Static pages share a manually-bumped `STATIC_LAST_MODIFIED` date; service/article entries use `lastReviewed`/`updatedAt` (falling back to `publishedAt`) from their own content data.
 - `app/robots.ts` allows all crawling except `/api/` and points to the sitemap.
 - `lib/structured-data/*.ts` builds the JSON-LD (Organization, Service, Person, Article, Breadcrumb, FAQ) rendered via `components/seo/JsonLd.tsx`.
 
@@ -96,4 +97,4 @@ Keep copy in `content/` with `sv`, `en` and `ar` (Swedish first; the others fall
 - **New accounting or marketing service:** add it to `content/services.ts` (or `content/services-digital.ts`), its SEO entry to `content/service-meta.ts`, its icon and group to `content/service-icons.ts`, and any FAQs to `content/faqs.ts` with `scope: { serviceKey }`. The `/tjanster/[slug]` route, the right hub, navigation, contact topics, sitemap and llms.txt pick it up automatically.
 - **New software feature page:** add a pathname to `i18n/routing.ts`, an entry to `softwarePages` in `content/software.ts` (start with `status: "pending"`; preview with `SOFTWARE_PREVIEW=1`), copy to `softwareSubpages` in `content/software-pages.ts`, SEO defaults in `lib/cms/pages/software.ts`, and a route file that renders `<SoftwareSubpage pageKey="…" />` (copy `app/[locale]/bokforingsprogram/lon/`). Set `status: "live"` once the feature is verified in production.
 - **New landing page:** add the pathname to `i18n/routing.ts`, a CMS page to `lib/cms/pages/` (title, description, H1, lead), and compose the route from `components/page/` (`PageHero` with `PageBreadcrumbs`, sections, `FaqBlock`, `CtaBand`). Add it to `app/sitemap.ts` and `app/llms.txt/route.ts`, and to `content/nav.ts` if it belongs in the menu. Use `getInquiryHref()`/`getContactHref()` for CTAs so the form arrives preselected.
-- **Changing a public URL:** add a permanent redirect to `config/legacy-redirects.ts` and update internal links; canonicals, hreflang and the sitemap are generated from `i18n/routing.ts`.
+- **Changing a public URL:** add a permanent redirect to `config/legacy-redirects.ts` (wrap non-ASCII paths in `encodeURI()`, or they never match) and update internal links; canonicals, hreflang and the sitemap are generated from `i18n/routing.ts`.

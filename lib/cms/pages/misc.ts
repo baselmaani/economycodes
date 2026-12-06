@@ -48,7 +48,7 @@ export const contactPage = definePage({
     description: {
       sv: "Kontakta Economy Codes om redovisning, digital marknadsföring eller en demo av bokföringsprogrammet. Kontor i Mellerud och Trollhättan, digitalt i hela Sverige.",
       en: "Contact Economy Codes about accounting, digital marketing or a demo of the accounting software. Offices in Mellerud and Trollhättan, digital across Sweden.",
-      ar: "تواصل مع Economy Codes بخصوص المحاسبة والرواتب والإقرارات الضريبية أو التسويق الرقمي. مكاتب في ميلَّروود وتروللهاتان وخدمة رقمية في جميع أنحاء السويد.",
+      ar: "تواصل مع Economy Codes بخصوص المحاسبة أو التسويق الرقمي أو عرض تجريبي لبرنامج المحاسبة. مكاتب في ميلَّروود وتروللهاتان وخدمة رقمية في جميع أنحاء السويد.",
     },
   },
   text: [

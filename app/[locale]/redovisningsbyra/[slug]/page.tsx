@@ -18,8 +18,6 @@ import { buildPageMetadata } from "@/lib/cms/metadata";
 import { locationPageKey } from "@/lib/cms/pages";
 import { getLocalized } from "@/lib/i18n-content";
 import { getInquiryHref } from "@/lib/contact-links";
-import { buildOfficeJsonLd } from "@/lib/structured-data/organization";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { ArticleBody } from "@/components/content/ArticleBody";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -31,8 +29,7 @@ import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
 import { PageHero } from "@/components/page/PageHero";
 import { accountingHero } from "@/content/accounting";
 import { offerings } from "@/content/offerings";
-import { business } from "@/content/business";
-import { locations } from "@/content/locations";
+import { getLocations } from "@/lib/cms/site";
 
 interface LocationPageParams {
   locale: AppLocale;
@@ -96,7 +93,11 @@ export default async function LocationPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const page = resolveOffice(locale, slug);
-  const location = locations.find((l) => l.id === page?.locationId);
+  // The office as edited under Business info in the dashboard. Its
+  // structured data is the #office node in the root layout's site graph.
+  const location = (await getLocations()).find(
+    (l) => l.id === page?.locationId,
+  );
   if (!page || !location) notFound();
 
   const t = await getTranslations({ locale, namespace: "common" });
@@ -124,16 +125,6 @@ export default async function LocationPage({
 
   return (
     <article>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          ...buildOfficeJsonLd(business, location, {
-            url: pageUrl,
-            areaServed: nearbyAreas,
-          }),
-          description: getLocalized(content.text.intro, locale),
-        }}
-      />
       <PageHero
         breadcrumbs={
           <PageBreadcrumbs

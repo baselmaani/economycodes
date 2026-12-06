@@ -4,6 +4,7 @@ import { FileText } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import type { AppLocale } from "@/i18n/routing";
+import { getArticleLocales, getArticleSlug } from "@/lib/article-lookup";
 import { getAbsoluteUrl, getAlternateLinks } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getLocalized } from "@/lib/i18n-content";
@@ -44,7 +45,10 @@ export default async function ArticlesIndexPage({
   setRequestLocale(locale);
   const nav = await getTranslations({ locale, namespace: "nav" });
   const common = await getTranslations({ locale, namespace: "common" });
-  const articles = await getPublishedArticles();
+  // Only the articles translated into this language have a page to link to.
+  const articles = (await getPublishedArticles()).filter((article) =>
+    getArticleLocales(article).includes(locale),
+  );
   const page = await getPageContent("artiklar");
 
   return (
@@ -92,9 +96,7 @@ export default async function ArticlesIndexPage({
               key={article.id}
               href={{
                 pathname: "/artiklar/[slug]",
-                params: {
-                  slug: article.slug[locale] ?? article.slug.sv,
-                },
+                params: { slug: getArticleSlug(locale, article) },
               }}
               className="group focus-visible:ring-ring block h-full rounded-2xl focus-visible:ring-2 focus-visible:outline-none"
             >

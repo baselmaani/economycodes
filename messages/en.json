@@ -33,6 +33,7 @@
     "lastReviewed": "Last reviewed",
     "published": "Published",
     "relatedArticles": "Further reading",
+    "sources": "Sources",
     "readMoreAbout": "Read more about {topic}",
     "aboutHadiLink": "Read more about Hadi"
   },
@@ -41,7 +42,7 @@
     "heroCtaPrimary": "Not sure? Book a first call",
     "heroCtaSecondary": "Contact us",
     "heroCtaServices": "See our services",
-    "trustTitle": "Verified authorization",
+    "trustTitle": "Authorization",
     "servicesEyebrow": "Our services",
     "servicesTitle": "Accounting services for small and medium-sized businesses",
     "servicesSubtitle": "From ongoing bookkeeping and payroll to annual accounts, VAT, and advisory — we cover the services most small and medium-sized Swedish businesses need.",

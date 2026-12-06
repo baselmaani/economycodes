@@ -13,16 +13,17 @@ export const services: Record<string, Service> = {
     key: "bookkeeping",
     order: 1,
     slug: { sv: "bokforing", en: "bookkeeping", ar: "المحاسبة" },
-    name: { sv: "Bokföring", en: "Bookkeeping", ar: "المحاسبة" },
+    // "مسك الدفاتر" (bookkeeping), not "المحاسبة": that is the accounting hub's name.
+    name: { sv: "Bokföring", en: "Bookkeeping", ar: "مسك الدفاتر" },
     summary: {
       sv: "Bokföring för småföretag, aktiebolag och enskilda firmor i Sverige. Vi hjälper dig att hålla ordning på verifikationer, moms och rapportering så att din bokföring är aktuell och redo när den behövs — för dig själv, myndigheter eller banker.",
       en: "Bookkeeping for small businesses, limited companies, and sole traders in Sweden. We help you keep your vouchers, VAT, and reporting in order, so your bookkeeping is always current and ready when you need it — for yourself, the authorities, or your bank.",
-      ar: "محاسبة للشركات الصغيرة والشركات المحدودة والمنشآت الفردية في السويد. نساعدك على تنظيم المستندات وضريبة القيمة المضافة والتقارير، بحيث تكون محاسبتك دائمًا محدّثة وجاهزة عند الحاجة إليها — سواء لك أو للجهات الرسمية أو للبنوك.",
+      ar: "مسك الدفاتر للشركات الصغيرة والشركات المحدودة والمنشآت الفردية في السويد. نساعدك على تنظيم المستندات وضريبة القيمة المضافة والتقارير، بحيث تكون دفاترك دائمًا محدّثة وجاهزة عند الحاجة إليها — سواء لك أو للجهات الرسمية أو للبنوك.",
     },
     teaser: {
       sv: "Löpande bokföring, moms och rapportering för småföretag och aktiebolag.",
       en: "Ongoing bookkeeping, VAT and reporting for small businesses and limited companies.",
-      ar: "محاسبة مستمرة وضريبة القيمة المضافة وتقارير للشركات الصغيرة والمحدودة.",
+      ar: "مسك دفاتر مستمر وضريبة القيمة المضافة وتقارير للشركات الصغيرة والمحدودة.",
     },
     whoItsFor: {
       sv: [
@@ -304,8 +305,8 @@ export const services: Record<string, Service> = {
       ar: "تسجيل الشركات",
     },
     summary: {
-      sv: "Hjälp att starta företag i Sverige, från val av bolagsform till praktiska steg hos Bolagsverket och Skatteverket. Tjänsten passar dig som redan bor eller verkar i Sverige — är du utländsk investerare som etablerar verksamhet från utlandet, se i stället vår tjänst för att etablera företag i Sverige.",
-      en: "Help starting a company in Sweden, from choosing a company type to the practical steps with Bolagsverket and Skatteverket. This service is for people already living or working in Sweden — if you're a foreign investor establishing a business from abroad, see our dedicated service for establishing a company in Sweden instead.",
+      sv: "Hjälp att starta och registrera företag i Sverige – aktiebolag eller enskild firma – från val av bolagsform till bolagsregistrering hos Bolagsverket och anmälan till Skatteverket. Tjänsten passar dig som redan bor eller verkar i Sverige — är du utländsk investerare som etablerar verksamhet från utlandet, se i stället vår tjänst för att etablera företag i Sverige.",
+      en: "Help starting and registering a company in Sweden – a limited company (aktiebolag) or a sole trader business – from choosing a company type to registering with Bolagsverket and Skatteverket. This service is for people already living or working in Sweden — if you're a foreign investor establishing a business from abroad, see our dedicated service for establishing a company in Sweden instead.",
       ar: "مساعدة في تأسيس شركة في السويد، بدءًا من اختيار نوع الشركة وحتى الخطوات العملية لدى مكتب تسجيل الشركات (Bolagsverket) وهيئة الضرائب (Skatteverket). هذه الخدمة موجهة لمن يقيم أو يعمل بالفعل في السويد؛ أما المستثمرون الأجانب الراغبون في التأسيس من الخارج، فنوجههم إلى خدمتنا المخصصة لتأسيس شركة في السويد.",
     },
     teaser: {
@@ -915,8 +916,8 @@ export const services: Record<string, Service> = {
     },
     name: {
       sv: "Etablera företag i Sverige",
-      en: "Establishing a business in Sweden",
-      ar: "تأسيس شركة في السويد",
+      en: "Establishing a business in Sweden from abroad",
+      ar: "تأسيس شركة في السويد من الخارج",
     },
     summary: {
       sv: "Hjälp till dig som vill etablera verksamhet eller investera i Sverige, med praktisk vägledning genom de svenska stegen för företagsetablering. Det här är inte en migrationstjänst — frågor om uppehållstillstånd hanteras separat av Migrationsverket.",
@@ -1966,7 +1967,7 @@ export const services: Record<string, Service> = {
     summary: {
       sv: "Arabisk redovisningskonsult i Sverige för dig som vill kunna beskriva din ekonomiska situation på arabiska. Economy Codes AB erbjuder samma tjänster som på svenska och engelska — bokföring, lön, moms, bokslut och deklaration — med personlig service på arabiska genom hela processen.",
       en: "Arabic-speaking accountant in Sweden for business owners who want to communicate in Arabic. Economy Codes AB offers the same services as in Swedish and English — bookkeeping, payroll, VAT, annual accounts, and tax returns — with personal service in Arabic throughout the process.",
-      ar: "تقدّم Economy Codes AB خدمات المحاسبة الرقمية للشركات الصغيرة والمتوسطة في جميع أنحاء السويد، بما يشمل مسك الدفاتر والرواتب وضريبة القيمة المضافة والإقرارات الضريبية والإغلاق السنوي والاستشارات المالية، مع خدمة شخصية باللغة العربية من مستشار محاسبة يتحدث العربية بطلاقة، إلى جانب السويدية والإنجليزية.",
+      ar: "محاسب عربي في السويد لأصحاب الأعمال الذين يفضّلون شرح وضعهم المالي بالعربية. تقدّم Economy Codes AB خدمات المحاسبة الرقمية للشركات الصغيرة والمتوسطة في جميع أنحاء السويد، بما يشمل مسك الدفاتر والرواتب وضريبة القيمة المضافة والإقرارات الضريبية والإغلاق السنوي والاستشارات المالية، مع خدمة شخصية باللغة العربية من مستشار محاسبة يتحدث العربية بطلاقة، إلى جانب السويدية والإنجليزية.",
     },
     teaser: {
       sv: "Samma redovisningstjänster — med personlig service på arabiska.",

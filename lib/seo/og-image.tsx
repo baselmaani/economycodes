@@ -1,4 +1,4 @@
-import { routing, type AppLocale } from "@/i18n/routing";
+import { localePathPrefix, type AppLocale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 import { getServiceRoute, getServiceSlug } from "@/lib/service-lookup";
 import type { Service } from "@/content/types";
@@ -15,7 +15,7 @@ export const contentType = "image/png";
  * this URL explicitly instead of relying on that auto-merge.
  */
 export function getDefaultOgImageUrl(locale: AppLocale): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  const prefix = localePathPrefix(locale);
   return new URL(`${prefix}/opengraph-image`, siteUrl).toString();
 }
 
@@ -30,7 +30,7 @@ export function getServiceOgImageUrl(
   locale: AppLocale,
   service: Service,
 ): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  const prefix = localePathPrefix(locale);
   const segment = getServiceRoute(service).replace("/[slug]", "");
   return new URL(
     `${prefix}${segment}/${getServiceSlug(locale, service)}/opengraph-image`,
@@ -40,13 +40,13 @@ export function getServiceOgImageUrl(
 
 /** Absolute URL of the services listing page's own opengraph-image route. */
 export function getServicesListOgImageUrl(locale: AppLocale): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  const prefix = localePathPrefix(locale);
   return new URL(`${prefix}/tjanster/opengraph-image`, siteUrl).toString();
 }
 
 /** Absolute URL of the digital marketing hub page's own opengraph-image route. */
 export function getDigitalMarketingOgImageUrl(locale: AppLocale): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  const prefix = localePathPrefix(locale);
   return new URL(
     `${prefix}/digital-marknadsforing/opengraph-image`,
     siteUrl,
@@ -55,7 +55,7 @@ export function getDigitalMarketingOgImageUrl(locale: AppLocale): string {
 
 /** Absolute URL of the software development hub page's own opengraph-image route. */
 export function getDevelopmentOgImageUrl(locale: AppLocale): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  const prefix = localePathPrefix(locale);
   return new URL(
     `${prefix}/systemutveckling/opengraph-image`,
     siteUrl,
@@ -70,7 +70,7 @@ export function getSoftwareOgImageUrl(
   locale: AppLocale,
   internalPath: string,
 ): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  const prefix = localePathPrefix(locale);
   return new URL(
     `${prefix}${internalPath}/opengraph-image`,
     siteUrl,
@@ -84,7 +84,7 @@ export function getSoftwareOgImageUrl(
  * not the next-intl-localized pathname.
  */
 export function getArticleOgImageUrl(locale: AppLocale, slug: string): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  const prefix = localePathPrefix(locale);
   return new URL(
     `${prefix}/artiklar/${slug}/opengraph-image`,
     siteUrl,

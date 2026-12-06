@@ -1,4 +1,4 @@
-import { routing } from "@/i18n/routing";
+import { localePathPrefix, routing } from "@/i18n/routing";
 import type { Locale } from "@/content/types";
 import type { ArticleMeta } from "@/content/articles/types";
 import type { ContentBlock, Localized } from "@/content/types";
@@ -93,8 +93,7 @@ export function slugify(text: string): string {
 /** Public path of an article, mirroring the "/artiklar/[slug]" entry in i18n/routing.ts. */
 export function articlePath(locale: Locale, slug: string): string {
   const template = routing.pathnames["/artiklar/[slug]"][locale];
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
-  return `${prefix}${template.replace("[slug]", slug)}`;
+  return `${localePathPrefix(locale)}${template.replace("[slug]", slug)}`;
 }
 
 /** Editor state (the cover image is optional, so this is just ArticleInput). */

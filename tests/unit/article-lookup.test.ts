@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   findArticleBySlug,
   findArticleBySlugInAnyLocale,
+  getArticleLocales,
 } from "@/lib/article-lookup";
 import { articles } from "@/content/articles/meta";
 import type { ArticleMeta } from "@/content/articles/types";
@@ -62,5 +63,31 @@ describe("findArticleBySlugInAnyLocale", () => {
     expect(
       findArticleBySlugInAnyLocale(list, "not-a-real-slug"),
     ).toBeUndefined();
+  });
+});
+
+describe("getArticleLocales", () => {
+  const body = [{ type: "paragraph", text: "Text." }];
+
+  it("lists every language of a fully translated article", () => {
+    expect(getArticleLocales(article)).toEqual(["sv", "en", "ar"]);
+  });
+
+  it("leaves out a language without a translated title or body", () => {
+    const noTitle = { ...article, title: { sv: "Titel", en: " " } };
+    expect(getArticleLocales(noTitle)).toEqual(["sv"]);
+
+    const noArBody = { ...article, body: { sv: body, en: body, ar: [] } };
+    expect(getArticleLocales(noArBody)).toEqual(["sv", "en"]);
+  });
+
+  it("gives an untranslated article no page under another language", () => {
+    const untranslated = { ...svOnly, title: { sv: "Bara svenska" } };
+    expect(
+      findArticleBySlug([untranslated], "en", "bara-svenska"),
+    ).toBeUndefined();
+    expect(findArticleBySlug([untranslated], "sv", "bara-svenska")).toBe(
+      untranslated,
+    );
   });
 });

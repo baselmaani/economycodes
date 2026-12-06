@@ -2,14 +2,15 @@ import NextLink from "next/link";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { business } from "@/content/business";
+import { getBusiness } from "@/lib/cms/site";
 import { buttonVariants } from "@/components/ui/button";
 
 /**
  * Primary call to action plus phone and WhatsApp, the row every offering
- * page uses. The primary action is a real link styled as a button.
+ * page uses. The primary action is a real link styled as a button. Phone
+ * and WhatsApp are the ones set under Business info in the dashboard.
  */
-export function ContactActions({
+export async function ContactActions({
   href,
   label,
   tone = "light",
@@ -27,6 +28,7 @@ export function ContactActions({
   ctaId?: string;
   className?: string;
 }) {
+  const business = await getBusiness();
   const dark = tone === "dark";
   const secondaryLink = cn(
     "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:outline-none",

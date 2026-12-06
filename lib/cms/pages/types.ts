@@ -151,14 +151,22 @@ export function same(value: string): Localized<string> {
   return { sv: value };
 }
 
-/** First ~155 characters, matching what the legal pages previously sliced inline. */
+/** At most `length` characters, cut at the last whole word and closed with "…". */
+function truncateText(text: string, length: number): string {
+  if (text.length <= length) return text;
+  const cut = text.slice(0, length - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : cut.length).replace(/[\s,;:–—-]+$/u, "")}…`;
+}
+
+/** A meta description from longer copy: about 155 characters, never cut mid-word. */
 export function truncate(
   value: Localized<string>,
   length = 155,
 ): Localized<string> {
   return {
-    sv: value.sv.slice(0, length),
-    en: value.en?.slice(0, length),
-    ar: value.ar?.slice(0, length),
+    sv: truncateText(value.sv, length),
+    en: value.en && truncateText(value.en, length),
+    ar: value.ar && truncateText(value.ar, length),
   };
 }

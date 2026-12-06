@@ -4,3 +4,8 @@
  */
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.economycodes.com";
+
+/** Absolute URL of a site path or asset ("/media/x.webp"); absolute URLs pass through. */
+export function absoluteUrl(path: string): string {
+  return new URL(path, siteUrl).toString();
+}

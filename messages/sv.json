@@ -33,6 +33,7 @@
     "lastReviewed": "Senast granskad",
     "published": "Publicerad",
     "relatedArticles": "Läs mer i våra artiklar",
+    "sources": "Källor",
     "readMoreAbout": "Läs mer om {topic}",
     "aboutHadiLink": "Läs mer om Hadi"
   },
@@ -41,7 +42,7 @@
     "heroCtaPrimary": "Osäker? Boka ett första samtal",
     "heroCtaSecondary": "Kontakta oss",
     "heroCtaServices": "Se våra tjänster",
-    "trustTitle": "Verifierad auktorisation",
+    "trustTitle": "Auktorisation",
     "servicesEyebrow": "Våra tjänster",
     "servicesTitle": "Redovisningstjänster för små och medelstora företag",
     "servicesSubtitle": "Från löpande bokföring och lön till bokslut, moms och rådgivning — vi täcker de tjänster som de flesta små och medelstora företag i Sverige behöver.",

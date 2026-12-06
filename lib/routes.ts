@@ -9,21 +9,24 @@ import {
   getServiceHref,
   getServiceRoute,
   getServiceSlug,
-  resolveServiceBySlug,
   type ServiceRoute,
 } from "@/lib/service-lookup";
 import { services, servicesList } from "@/content/services";
-import type { ArticleMeta } from "@/content/articles/types";
 import { locationPages, type LocationPage } from "@/content/location-pages";
+import { getArticleLocales, getArticleSlug } from "@/lib/article-lookup";
 import { getLocationSlug } from "@/lib/location-lookup";
-import type { Service } from "@/content/types";
+import type { Localized, Service } from "@/content/types";
 
-export {
-  resolveServiceBySlug,
-  getServiceSlug,
-  getServiceHref,
-  getServiceRoute,
-};
+export { getServiceHref, getArticleSlug };
+
+/** hreflang alternates of a page that exists in every language. */
+export type AlternateLinks = Record<AppLocale | "x-default", string>;
+
+/**
+ * hreflang alternates of a page that may lack a translation: Swedish and
+ * x-default are always there, English and Arabic only when that page exists.
+ */
+export type PartialAlternateLinks = Localized<string> & { "x-default": string };
 
 /** Absolute, locale-correct URL for a static (non-dynamic) pathname. */
 export function getAbsoluteUrl(
@@ -38,24 +41,27 @@ export function getAbsoluteUrl(
  * hreflang alternates for a static pathname, for every locale plus x-default
  * pointing at the unprefixed Swedish URL.
  */
-export function getAlternateLinks(
-  href: StaticAppPathname,
-): Record<AppLocale | "x-default", string> {
+export function getAlternateLinks(href: StaticAppPathname): AlternateLinks {
   const entries = routing.locales.map(
     (locale) => [locale, getAbsoluteUrl(href, locale)] as const,
   );
   return {
     ...Object.fromEntries(entries),
     "x-default": getAbsoluteUrl(href, routing.defaultLocale),
-  } as Record<AppLocale | "x-default", string>;
+  } as AlternateLinks;
 }
 
-/** hreflang alternates for a dynamic [slug] page, given a function that resolves the slug per locale. */
+/**
+ * hreflang alternates for a dynamic [slug] page, given a function that
+ * resolves the slug per locale. `locales` narrows them to the languages the
+ * page exists in (the default locale is always one of them).
+ */
 function getDynamicAlternateLinks(
   pathname: ServiceRoute | "/artiklar/[slug]" | "/redovisningsbyra/[slug]",
   slugForLocale: (locale: AppLocale) => string,
-): Record<AppLocale | "x-default", string> {
-  const entries = routing.locales.map((locale) => {
+  locales: readonly AppLocale[] = routing.locales,
+): AlternateLinks {
+  const entries = locales.map((locale) => {
     const resolvedPathname = getPathname({
       locale,
       href: { pathname, params: { slug: slugForLocale(locale) } },
@@ -66,49 +72,35 @@ function getDynamicAlternateLinks(
   return {
     ...Object.fromEntries(entries),
     "x-default": sv[1],
-  } as Record<AppLocale | "x-default", string>;
+  } as AlternateLinks;
 }
 
 /** hreflang alternates for a service detail page, under its offering's route and keyed off its own per-locale slug. */
-export function getServiceAlternateLinks(
-  service: Service,
-): Record<AppLocale | "x-default", string> {
+export function getServiceAlternateLinks(service: Service): AlternateLinks {
   return getDynamicAlternateLinks(getServiceRoute(service), (locale) =>
     getServiceSlug(locale, service),
   );
 }
 
-export function getArticleSlug(
-  locale: AppLocale,
-  article: ArticleMeta,
-): string {
-  return article.slug[locale] ?? article.slug.sv;
-}
-
-/** hreflang alternates for an article detail page, keyed off the article's own per-locale slug. */
+/**
+ * hreflang alternates for an article detail page, keyed off the article's own
+ * per-locale slug and limited to the languages it is translated into.
+ */
 export function getArticleAlternateLinks(
-  article: ArticleMeta,
-): Record<AppLocale | "x-default", string> {
-  return getDynamicAlternateLinks("/artiklar/[slug]", (locale) =>
-    getArticleSlug(locale, article),
+  article: Parameters<typeof getArticleLocales>[0],
+): PartialAlternateLinks {
+  return getDynamicAlternateLinks(
+    "/artiklar/[slug]",
+    (locale) => getArticleSlug(locale, article),
+    getArticleLocales(article),
   );
 }
 
 /** hreflang alternates for an office landing page. */
-export function getLocationAlternateLinks(
-  page: LocationPage,
-): Record<AppLocale | "x-default", string> {
+export function getLocationAlternateLinks(page: LocationPage): AlternateLinks {
   return getDynamicAlternateLinks("/redovisningsbyra/[slug]", (locale) =>
     getLocationSlug(locale, page),
   );
-}
-
-/** Absolute, locale-correct URL of a service's detail page. */
-export function getServiceUrl(locale: AppLocale, service: Service): string {
-  return new URL(
-    getPathname({ locale, href: getServiceHref(locale, service) }),
-    siteUrl,
-  ).toString();
 }
 
 export { services, servicesList, locationPages };

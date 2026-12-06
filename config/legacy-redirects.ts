@@ -61,9 +61,11 @@ export const legacyRedirects: LegacyRedirect[] = [
     destination: "/en/services/start-an-association-in-sweden",
     permanent: true,
   },
+  // Arabic paths are matched and sent percent-encoded (see
+  // config/service-redirects.ts); a raw source never matches a request.
   {
-    source: "/ar/الخدمات/تأسيس-جمعية",
-    destination: "/ar/الخدمات/تأسيس-جمعية-في-السويد",
+    source: encodeURI("/ar/الخدمات/تأسيس-جمعية"),
+    destination: encodeURI("/ar/الخدمات/تأسيس-جمعية-في-السويد"),
     permanent: true,
   },
   {

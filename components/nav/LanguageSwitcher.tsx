@@ -48,6 +48,23 @@ export function LanguageSwitcher() {
       return;
     }
 
+    // A detail page whose content isn't translated into the target language
+    // (it has hreflang alternates, but none for that language): go to its
+    // listing page there. Keeping the slug would request a page that doesn't
+    // exist.
+    const untranslated =
+      pathname.includes("[slug]") &&
+      document.querySelector('link[rel="alternate"][hreflang]') !== null;
+    if (untranslated) {
+      const parent = pathname.replace(/\/\[slug\]$/, "");
+      router.replace(
+        // @ts-expect-error -- narrowed to a static pathname by the `in` check
+        parent in routing.pathnames ? parent : "/",
+        { locale: nextLocale },
+      );
+      return;
+    }
+
     router.replace(
       // @ts-expect-error -- next-intl validates params against the resolved pathname at runtime
       { pathname, params },

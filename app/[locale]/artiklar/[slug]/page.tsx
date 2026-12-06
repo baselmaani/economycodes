@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { routing, type AppLocale } from "@/i18n/routing";
+import type { AppLocale } from "@/i18n/routing";
 import { getPathname, Link } from "@/i18n/navigation";
 import {
   getAbsoluteUrl,
@@ -10,6 +10,7 @@ import {
   getArticleSlug,
   getServiceHref,
 } from "@/lib/routes";
+import { getArticleLocales } from "@/lib/article-lookup";
 import { buildMetadata } from "@/lib/seo/metadata";
 import {
   getArticleBySlug,
@@ -17,7 +18,9 @@ import {
   getPublishedArticles,
   getServiceContent,
 } from "@/lib/cms/content";
-import { absoluteImageUrl, getArticleSeo } from "@/lib/cms/metadata";
+import { getArticleSeo } from "@/lib/cms/metadata";
+import { getFaqsByIds, getPerson } from "@/lib/cms/site";
+import { absoluteUrl } from "@/lib/site";
 import { getArticleOgImageUrl } from "@/lib/seo/og-image";
 import { buildArticleJsonLd } from "@/lib/structured-data/article";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
@@ -30,9 +33,7 @@ import { ArticleBody } from "@/components/content/ArticleBody";
 import { PersonProfileCard } from "@/components/marketing/PersonProfileCard";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
 import { Reveal } from "@/components/motion/Reveal";
-import { faqs } from "@/content/faqs";
 import { getRelatedServicesForArticle } from "@/lib/related-content";
-import { hadi } from "@/content/people";
 
 interface ArticlePageParams {
   locale: AppLocale;
@@ -45,7 +46,7 @@ interface ArticlePageParams {
 export async function generateStaticParams() {
   const articles = await getPublishedArticles();
   return articles.flatMap((article) =>
-    routing.locales.map((locale) => ({
+    getArticleLocales(article).map((locale) => ({
       locale,
       slug: getArticleSlug(locale, article),
     })),
@@ -55,14 +56,29 @@ export async function generateStaticParams() {
 /**
  * The article for this locale and slug. A slug that belongs to another
  * language (e.g. /en/insights/<sv-slug>) is permanently redirected to this
- * locale's URL for the same article; an unknown slug resolves to undefined.
+ * locale's URL for the same article. An unknown slug, or an article that
+ * isn't translated into this locale, resolves to undefined (a 404) rather
+ * than serving the Swedish text under another language's URL.
  */
+/** The article's social-sharing image: the one set in the dashboard, or its generated card. */
+function articleOgImage(
+  article: { seo: { ogImage?: { src: string } } },
+  locale: AppLocale,
+  slug: string,
+): string {
+  return article.seo.ogImage
+    ? absoluteUrl(article.seo.ogImage.src)
+    : getArticleOgImageUrl(locale, slug);
+}
+
 async function resolveArticle(locale: AppLocale, slug: string) {
   const exact = await getArticleBySlug(locale, slug);
   if (exact) return exact;
 
   const translated = await getArticleBySlugInAnyLocale(slug);
-  if (!translated) return undefined;
+  if (!translated || !getArticleLocales(translated).includes(locale)) {
+    return undefined;
+  }
 
   const target = getPathname({
     locale,
@@ -90,9 +106,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: getArticleAlternateLinks(article),
-    ogImage: article.seo.ogImage
-      ? absoluteImageUrl(article.seo.ogImage.src)
-      : getArticleOgImageUrl(locale, slug),
+    ogImage: articleOgImage(article, locale, slug),
     noindex: article.seo.noindex,
     article: {
       publishedTime: article.publishedAt,
@@ -117,12 +131,16 @@ export default async function ArticlePage({
 
   const t = await getTranslations({ locale, namespace: "common" });
   const nav = await getTranslations({ locale, namespace: "nav" });
-  const alternates = getArticleAlternateLinks(article);
+  // resolveArticle() only returns an article that exists in this locale.
+  const articleUrl = getArticleAlternateLinks(article)[locale]!;
   const body = article.body;
-  const articleFaqs = faqs.filter((faq) => article.faqIds?.includes(faq.id));
-  const relatedServices = await Promise.all(
-    getRelatedServicesForArticle(article).map(getServiceContent),
-  );
+  // Author, FAQs and services as edited in the dashboard.
+  const [author, articleFaqs, relatedServices] = await Promise.all([
+    getPerson(),
+    getFaqsByIds(article.faqIds ?? []),
+    Promise.all(getRelatedServicesForArticle(article).map(getServiceContent)),
+  ]);
+  const sources = article.sources ?? [];
 
   return (
     <Container
@@ -133,10 +151,11 @@ export default async function ArticlePage({
       <JsonLd
         data={buildArticleJsonLd(
           article,
-          hadi,
+          author,
           locale,
-          alternates[locale],
+          articleUrl,
           getAbsoluteUrl("/om-hadi", locale),
+          articleOgImage(article, locale, slug),
         )}
       />
       <JsonLd
@@ -145,7 +164,7 @@ export default async function ArticlePage({
           { name: nav("insights"), url: getAbsoluteUrl("/artiklar", locale) },
           {
             name: getLocalized(article.title, locale),
-            url: alternates[locale],
+            url: articleUrl,
           },
         ])}
       />
@@ -163,10 +182,10 @@ export default async function ArticlePage({
         <h1>{getLocalized(article.title, locale)}</h1>
         <p className="text-muted-foreground not-prose text-sm">
           <Link href="/om-hadi" className="text-primary hover:underline">
-            {hadi.name}
+            {author.name}
           </Link>
           {" — "}
-          {getLocalized(hadi.title, locale)}
+          {getLocalized(author.title, locale)}
           {" · "}
           {t("published")}:{" "}
           <time dateTime={article.publishedAt}>{article.publishedAt}</time>
@@ -180,6 +199,25 @@ export default async function ArticlePage({
         </p>
         {body && <ArticleBody blocks={getLocalized(body, locale)} />}
       </Reveal>
+      {sources.length > 0 && (
+        <section className="not-prose mt-10">
+          <h2 className="text-lg font-semibold">{t("sources")}</h2>
+          <ul className="text-muted-foreground mt-3 flex list-disc flex-col gap-1.5 ps-5 text-sm">
+            {sources.map((source) => (
+              <li key={source.url}>
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {articleFaqs.length > 0 && (
         <Reveal className="not-prose mt-12">
           <h2 className="text-lg font-semibold">{t("faqTitle")}</h2>
@@ -212,7 +250,7 @@ export default async function ArticlePage({
       )}
       <div className="not-prose border-border mt-12 border-t pt-8">
         <PersonProfileCard
-          person={hadi}
+          person={author}
           locale={locale}
           learnMoreLabel={t("aboutHadiLink")}
           facebookLabel={t("facebook")}

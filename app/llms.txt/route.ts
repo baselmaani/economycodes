@@ -129,9 +129,10 @@ function buildLocaleSection(locale: AppLocale, articles: CmsArticle[]): string {
 
   lines.push(`- [${t.insights}](${getAbsoluteUrl("/artiklar", locale)})`);
   for (const article of articles.filter((a) => !a.seo.noindex)) {
-    const title = getLocalized(article.title, locale);
+    // An article that isn't translated into this language has no page here.
     const url = getArticleAlternateLinks(article)[locale];
-    lines.push(`  - [${title}](${url})`);
+    if (!url) continue;
+    lines.push(`  - [${getLocalized(article.title, locale)}](${url})`);
   }
 
   lines.push(`- ${t.legal}:`);
@@ -150,7 +151,7 @@ export async function GET() {
     .map((locale) => buildLocaleSection(locale, articles))
     .join("\n\n");
 
-  const body = `${llmsIntro()}
+  const body = `${await llmsIntro()}
 
 ${sections}
 

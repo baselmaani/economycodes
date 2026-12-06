@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import type { AppLocale } from "@/i18n/routing";
+import type { PartialAlternateLinks } from "@/lib/routes";
 import { getDefaultOgImageUrl, size as ogImageSize } from "@/lib/seo/og-image";
 import { siteUrl } from "@/lib/site";
 
@@ -16,8 +17,11 @@ export interface BuildMetadataOptions {
   locale: AppLocale;
   title: string;
   description: string;
-  /** Alternates map produced by getAlternateLinks()/getServiceAlternateLinks(). */
-  alternates: Record<AppLocale | "x-default", string>;
+  /**
+   * Alternates map produced by getAlternateLinks()/getServiceAlternateLinks().
+   * A language missing from it (an untranslated article) gets no hreflang.
+   */
+  alternates: PartialAlternateLinks;
   /** Absolute image URL for social sharing; falls back to the default OG image. */
   ogImage?: string;
   /** Set from the admin dashboard: keeps the page out of search results (and the sitemap). */
@@ -39,7 +43,9 @@ export function buildMetadata({
   noindex,
   article,
 }: BuildMetadataOptions): Metadata {
-  const canonical = alternates[locale];
+  // Only reached for a language the page exists in; x-default (Swedish) is
+  // the safe canonical should a caller ever pass another one.
+  const canonical = alternates[locale] ?? alternates["x-default"];
   const images = ogImage
     ? [{ url: ogImage }]
     : [
@@ -64,7 +70,7 @@ export function buildMetadata({
       siteName: "Economy Codes",
       locale: ogLocaleMap[locale],
       alternateLocale: Object.entries(ogLocaleMap)
-        .filter(([other]) => other !== locale)
+        .filter(([other]) => other !== locale && other in alternates)
         .map(([, ogLocale]) => ogLocale),
       images,
       ...(article

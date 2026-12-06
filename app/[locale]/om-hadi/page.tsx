@@ -37,9 +37,7 @@ import { FaqAccordion } from "@/components/faq/FaqAccordion";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { FacebookIcon } from "@/components/icons/FacebookIcon";
-import { hadi } from "@/content/people";
-import { business } from "@/content/business";
-import { faqs } from "@/content/faqs";
+import { getBusiness, getFaqsByIds, getPerson } from "@/lib/cms/site";
 import { servicesList } from "@/content/services";
 import { authorizationContent } from "@/content/home";
 import {
@@ -83,13 +81,17 @@ export default async function AboutHadiPage({
   const t = await getTranslations({ locale, namespace: "common" });
   const tAbout = await getTranslations({ locale, namespace: "about" });
   const nav = await getTranslations({ locale, namespace: "nav" });
-  const page = await getPageContent("om-hadi");
+  // Profile, contact details and FAQs as edited in the dashboard, so the
+  // page and its structured data describe the same thing.
+  const [page, person, business, aboutFaqs] = await Promise.all([
+    getPageContent("om-hadi"),
+    getPerson(),
+    getBusiness(),
+    getFaqsByIds(ABOUT_FAQ_IDS),
+  ]);
 
   const aboutUrl = getAbsoluteUrl("/om-hadi", locale);
-  const personJsonLd = buildPersonJsonLd(hadi, locale, aboutUrl);
-  const aboutFaqs = ABOUT_FAQ_IDS.map((id) =>
-    faqs.find((faq) => faq.id === id),
-  ).filter((faq) => faq !== undefined);
+  const personJsonLd = buildPersonJsonLd(person, locale, aboutUrl);
   const groupedServices = GROUP_ORDER.map((group) => ({
     group,
     label: serviceGroups[group][locale],
@@ -124,12 +126,12 @@ export default async function AboutHadiPage({
               </Reveal>
               <Reveal delay={80}>
                 <h1 className="text-page-h1 font-semibold text-balance text-white">
-                  {hadi.name}
+                  {person.name}
                 </h1>
               </Reveal>
               <Reveal delay={140}>
                 <p className="text-brand-bright text-lg font-medium text-balance">
-                  {getLocalized(hadi.title, locale)}
+                  {getLocalized(person.title, locale)}
                 </p>
               </Reveal>
               <Reveal delay={200}>
@@ -198,7 +200,7 @@ export default async function AboutHadiPage({
                     </a>
                   )}
                   <a
-                    href={hadi.socials.facebook}
+                    href={person.socials.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t("facebook")}

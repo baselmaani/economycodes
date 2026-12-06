@@ -2,7 +2,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { ArticleMeta } from "@/content/articles/types";
 import type { PersonProfile } from "@/content/types";
 import { getLocalized } from "@/lib/i18n-content";
-import { siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 import { PERSON_ID, orgRef } from "@/lib/structured-data/ids";
 
 export function buildArticleJsonLd(
@@ -11,7 +11,12 @@ export function buildArticleJsonLd(
   locale: AppLocale,
   url: string,
   authorUrl: string,
+  /** The page's social-sharing image, used when the article has no cover image. */
+  fallbackImage?: string,
 ) {
+  const image = article.coverImage
+    ? absoluteUrl(article.coverImage.src)
+    : fallbackImage;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -22,9 +27,7 @@ export function buildArticleJsonLd(
     inLanguage: locale,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    ...(article.coverImage && {
-      image: new URL(article.coverImage.src, siteUrl).toString(),
-    }),
+    ...(image && { image }),
     author: {
       "@type": "Person",
       "@id": PERSON_ID,
@@ -32,5 +35,13 @@ export function buildArticleJsonLd(
       url: authorUrl,
     },
     publisher: orgRef,
+    // The sources listed under the article text.
+    ...(article.sources?.length && {
+      citation: article.sources.map((source) => ({
+        "@type": "WebPage",
+        name: source.label,
+        url: source.url,
+      })),
+    }),
   };
 }

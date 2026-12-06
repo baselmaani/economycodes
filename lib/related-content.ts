@@ -1,7 +1,24 @@
 import { faqs } from "@/content/faqs";
 import { services } from "@/content/services";
 import type { ArticleMeta } from "@/content/articles/types";
-import type { Service } from "@/content/types";
+import type { Faq, Service } from "@/content/types";
+
+/**
+ * The FAQs that belong to a service: the ones scoped to it. The service
+ * page, its FAQPage structured data and /llms-full.txt all list these, so
+ * they never disagree.
+ */
+export function getFaqsForService<T extends Pick<Faq, "scope">>(
+  faqs: readonly T[],
+  serviceKey: string,
+): T[] {
+  return faqs.filter(
+    (faq) =>
+      typeof faq.scope === "object" &&
+      "serviceKey" in faq.scope &&
+      faq.scope.serviceKey === serviceKey,
+  );
+}
 
 /**
  * Services and articles are linked through the FAQs they share: an article

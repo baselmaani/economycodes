@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getDevelopmentOgImageUrl } from "@/lib/seo/og-image";
 import { getLocalized } from "@/lib/i18n-content";
 import { cn } from "@/lib/utils";
-import { faqs } from "@/content/faqs";
+import { getFaqsByIds } from "@/lib/cms/site";
 import { offerings } from "@/content/offerings";
 import { services } from "@/content/services";
 import {
@@ -66,9 +66,7 @@ export default async function DevelopmentPage({
   const hubUrl = getAbsoluteUrl("/systemutveckling", locale);
   const t = (key: string) => getLocalized(text[key], locale);
 
-  const hubFaqs = DEVELOPMENT_HUB_FAQ_IDS.map((id) =>
-    faqs.find((faq) => faq.id === id),
-  ).filter((faq) => faq !== undefined);
+  const hubFaqs = await getFaqsByIds(DEVELOPMENT_HUB_FAQ_IDS);
   // Area icons and labels come from the CMS; which services sit in each
   // area is fixed in content/development.ts.
   const areas = developmentAreas.map((area, index) => ({

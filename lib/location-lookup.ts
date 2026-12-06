@@ -1,22 +1,15 @@
 import { routing, type AppLocale } from "@/i18n/routing";
 import { locationPages, type LocationPage } from "@/content/location-pages";
+import { getLocalized } from "@/lib/i18n-content";
+import { decodeSlug } from "@/lib/slug";
 
 /**
  * Pure office-page slug lookup, free of next-intl navigation imports so it
  * can be unit tested under Vitest (see lib/service-lookup.ts).
  */
 
-function decodeSlug(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    // Keep the raw value; it simply won't match.
-    return value;
-  }
-}
-
 export function getLocationSlug(locale: AppLocale, page: LocationPage): string {
-  return page.slug[locale] ?? page.slug.sv;
+  return getLocalized(page.slug, locale);
 }
 
 /** Office landing page for a (possibly percent-encoded) slug in a locale. */

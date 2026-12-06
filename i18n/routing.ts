@@ -11,6 +11,11 @@ export function isRtlLocale(locale: string): boolean {
   return rtlLocales.includes(locale as AppLocale);
 }
 
+/** "" for the default locale (Swedish is served unprefixed), "/en" or "/ar" otherwise. */
+export function localePathPrefix(locale: AppLocale): string {
+  return locale === defaultLocale ? "" : `/${locale}`;
+}
+
 /**
  * Static path segments only. Dynamic segment *values* (service slugs, article
  * slugs) are resolved separately via lib/routes.ts against content/*.ts, since
@@ -23,6 +28,10 @@ export const routing = defineRouting({
     mode: "as-needed",
   },
   localeDetection: false,
+  // next-intl's hreflang `Link` header reuses the current [slug] value for
+  // every language, which is another language's slug on detail pages. The
+  // <link rel="alternate"> tags from buildMetadata() are the one source.
+  alternateLinks: false,
   pathnames: {
     "/": "/",
     "/om-hadi": {

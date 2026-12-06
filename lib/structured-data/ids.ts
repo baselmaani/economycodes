@@ -1,3 +1,4 @@
+import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -14,5 +15,8 @@ export const PERSON_ID = `${siteUrl}/#hadi`;
 export const orgRef = { "@id": ORGANIZATION_ID } as const;
 export const personRef = { "@id": PERSON_ID } as const;
 
-export const AVAILABLE_LANGUAGES = ["sv", "en", "ar"];
+/** The home page's canonical URL (with its trailing slash), used as the site's `url`. */
+export const HOME_URL = `${siteUrl}/`;
+
+export const AVAILABLE_LANGUAGES: string[] = [...routing.locales];
 export const AREA_SERVED = { "@type": "Country", name: "Sweden" } as const;

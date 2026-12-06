@@ -1,7 +1,7 @@
 import type { AppLocale } from "@/i18n/routing";
 import type { PersonProfile } from "@/content/types";
 import { getLocalized } from "@/lib/i18n-content";
-import { siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 import {
   AVAILABLE_LANGUAGES,
   PERSON_ID,
@@ -23,7 +23,7 @@ export function buildPersonJsonLd(
     jobTitle: getLocalized(person.title, locale),
     description: getLocalized(person.bio, locale),
     ...(person.photo && {
-      image: new URL(person.photo.src, siteUrl).toString(),
+      image: absoluteUrl(person.photo.src),
     }),
     sameAs: [person.socials.facebook],
     knowsLanguage: AVAILABLE_LANGUAGES,

@@ -1,11 +1,68 @@
+import type { SourceLink } from "@/content/types";
 import type { ArticleMeta } from "./types";
 
 const PUBLISHED_AT = "2026-09-06";
 const GUIDES_PUBLISHED_AT = "2026-10-19";
 
+/**
+ * Official sources cited under the articles. Each URL was opened and its page
+ * title checked on 2026-12-06; recheck them when an article is revised.
+ */
+const SOURCES = {
+  bfl: {
+    label: "Sveriges riksdag: Bokföringslag (1999:1078)",
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/",
+  },
+  arl: {
+    label: "Sveriges riksdag: Årsredovisningslag (1995:1554)",
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/",
+  },
+  sem: {
+    label: "Sveriges riksdag: Semesterlag (1977:480)",
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/",
+  },
+  bfn: {
+    label: "Bokföringsnämnden: Vägledningar",
+    url: "https://www.bfn.se/redovisningsregler/vagledningar/",
+  },
+  moms: {
+    label: "Skatteverket: Moms",
+    url: "https://www.skatteverket.se/foretag/moms.4.18e1b10334ebe8bc80002497.html",
+  },
+  dmoms: {
+    label: "Skatteverket: Deklarera moms",
+    url: "https://www.skatteverket.se/foretag/moms/deklareramoms.4.7459477810df5bccdd480006935.html",
+  },
+  avg: {
+    label: "Skatteverket: Arbetsgivaravgifter",
+    url: "https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag.4.233f91f71260075abe8800020817.html",
+  },
+  agi: {
+    label: "Skatteverket: Lämna arbetsgivardeklaration",
+    url: "https://www.skatteverket.se/foretag/arbetsgivare/lamnaarbetsgivardeklaration.4.41f1c61d16193087d7fcaeb.html",
+  },
+  fk: {
+    label: "Försäkringskassan: Sjuklön",
+    url: "https://www.forsakringskassan.se/arbetsgivare/sjukdom-och-skada/sjuklon",
+  },
+  bv: {
+    label: "Bolagsverket: Starta aktiebolag",
+    url: "https://bolagsverket.se/foretag/aktiebolag/startaaktiebolag",
+  },
+  vk: {
+    label: "verksamt.se: Starta företag",
+    url: "https://verksamt.se/starta-foretag",
+  },
+  mig: {
+    label: "Migrationsverket",
+    url: "https://www.migrationsverket.se/",
+  },
+} satisfies Record<string, SourceLink>;
+
 export const articles: ArticleMeta[] = [
   {
     id: "accounting-in-sweden-guide",
+    sources: [SOURCES.bfl, SOURCES.arl, SOURCES.bfn, SOURCES.moms],
     slug: {
       sv: "redovisning-i-sverige-guide",
       en: "accounting-in-sweden-guide",
@@ -57,6 +114,7 @@ export const articles: ArticleMeta[] = [
   },
   {
     id: "payroll-sweden-employers",
+    sources: [SOURCES.avg, SOURCES.agi, SOURCES.sem, SOURCES.fk],
     slug: {
       sv: "lon-i-sverige-arbetsgivare",
       en: "payroll-in-sweden-employers",
@@ -78,6 +136,7 @@ export const articles: ArticleMeta[] = [
   },
   {
     id: "bookkeeping-records-sweden",
+    sources: [SOURCES.bfl, SOURCES.bfn],
     slug: {
       sv: "bokforingsunderlag-smaforetag-sverige",
       en: "bookkeeping-records-sweden",
@@ -103,6 +162,7 @@ export const articles: ArticleMeta[] = [
   },
   {
     id: "register-aktiebolag-sweden-foreigner",
+    sources: [SOURCES.bv, SOURCES.vk, SOURCES.mig],
     slug: {
       sv: "registrera-aktiebolag-utlandsk-grundare",
       en: "register-aktiebolag-sweden-foreigner",
@@ -128,6 +188,7 @@ export const articles: ArticleMeta[] = [
   },
   {
     id: "sweden-business-tax-deadlines",
+    sources: [SOURCES.dmoms, SOURCES.agi],
     slug: {
       sv: "skattedeadlines-foretag-sverige",
       en: "sweden-business-tax-deadlines",
@@ -149,6 +210,7 @@ export const articles: ArticleMeta[] = [
   },
   {
     id: "start-business-sweden-without-residence-permit",
+    sources: [SOURCES.bv, SOURCES.vk, SOURCES.mig],
     slug: {
       sv: "starta-foretag-sverige-utan-uppehallstillstand",
       en: "start-business-sweden-without-residence-permit",

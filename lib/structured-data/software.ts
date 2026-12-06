@@ -1,9 +1,9 @@
 import type { AppLocale } from "@/i18n/routing";
 import { APP_LOGIN_URL } from "@/content/software";
-import { AREA_SERVED, AVAILABLE_LANGUAGES, orgRef } from "./ids";
+import { orgRef } from "./ids";
 import { siteUrl } from "@/lib/site";
 
-export const SOFTWARE_ID = `${siteUrl}/#software`;
+const SOFTWARE_ID = `${siteUrl}/#software`;
 
 /**
  * The Economy Codes accounting app as a SoftwareApplication, published by the
@@ -35,8 +35,8 @@ export function buildSoftwareApplicationJsonLd({
     applicationSubCategory: "Accounting software",
     operatingSystem: "Web",
     inLanguage: locale,
-    availableLanguage: AVAILABLE_LANGUAGES,
-    areaServed: AREA_SERVED,
+    // Built for Swedish bookkeeping rules (BAS, SIE, Skatteverket files).
+    countriesSupported: "SE",
     publisher: orgRef,
     provider: orgRef,
     featureList: features,

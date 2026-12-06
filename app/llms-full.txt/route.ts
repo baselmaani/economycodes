@@ -1,6 +1,8 @@
 import type { ContentBlock, Faq } from "@/content/types";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { getArticleLocales } from "@/lib/article-lookup";
 import { getLocalized } from "@/lib/i18n-content";
+import { getFaqsForService } from "@/lib/related-content";
 import {
   getArticleAlternateLinks,
   getServiceAlternateLinks,
@@ -81,10 +83,8 @@ function serviceSection(
       getLocalized(service.whatToPrepare, locale),
     ),
     ...blocksToMarkdown(getLocalized(service.body, locale)),
-    ...faqsToMarkdown(
-      faqs.filter((faq) => service.faqIds.includes(faq.id)),
-      locale,
-    ),
+    // The same FAQs the service page shows.
+    ...faqsToMarkdown(getFaqsForService(faqs, service.key), locale),
   ].join("\n\n");
 }
 
@@ -181,13 +181,13 @@ export async function GET() {
       ...faqsToMarkdown(generalFaqs, locale),
       ...services.map((service) => serviceSection(service, faqs, locale)),
       softwareSection(locale, software),
-      ...indexedArticles.map((article) =>
-        articleSection(article, faqs, locale),
-      ),
+      ...indexedArticles
+        .filter((article) => getArticleLocales(article).includes(locale))
+        .map((article) => articleSection(article, faqs, locale)),
     ].join("\n\n"),
   );
 
-  const body = `${llmsIntro()}\n\n${sections.join("\n\n")}\n`;
+  const body = `${await llmsIntro()}\n\n${sections.join("\n\n")}\n`;
 
   return new Response(body, {
     headers: {

@@ -29,7 +29,6 @@ export function ServiceCatalogJsonLd({
         serviceType,
         description,
         url,
-        locale,
         entries: services.map((service) => ({
           name: getLocalized(service.name, locale),
           description: getLocalized(service.summary, locale),
