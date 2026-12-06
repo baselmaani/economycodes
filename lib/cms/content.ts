@@ -16,6 +16,10 @@ import {
   pageOverridesTable,
   type ArticleRow,
 } from "@/lib/db";
+import {
+  findArticleBySlug,
+  findArticleBySlugInAnyLocale,
+} from "@/lib/article-lookup";
 import { getPageDef, servicePageKey } from "@/lib/cms/pages";
 import { resolvePage, type ResolvedPage } from "@/lib/cms/resolve";
 import type {
@@ -92,24 +96,18 @@ export const getPublishedArticles = cache(async (): Promise<CmsArticle[]> =>
   hasDatabase ? loadPublishedArticles() : getStaticArticles(),
 );
 
-/** Same defensive decoding as lib/service-lookup.ts (Arabic slugs can arrive percent-encoded). */
-function decodeSlug(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
-}
-
 export async function getArticleBySlug(
   locale: AppLocale,
   slugParam: string,
 ): Promise<CmsArticle | undefined> {
-  const decoded = decodeSlug(slugParam);
-  const published = await getPublishedArticles();
-  return published.find(
-    (article) => (article.slug[locale] ?? article.slug.sv) === decoded,
-  );
+  return findArticleBySlug(await getPublishedArticles(), locale, slugParam);
+}
+
+/** Published article whose slug in any locale is `slugParam`. */
+export async function getArticleBySlugInAnyLocale(
+  slugParam: string,
+): Promise<CmsArticle | undefined> {
+  return findArticleBySlugInAnyLocale(await getPublishedArticles(), slugParam);
 }
 
 /**

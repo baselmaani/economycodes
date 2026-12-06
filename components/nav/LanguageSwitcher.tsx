@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter as useNextRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Globe } from "lucide-react";
 
@@ -26,8 +26,28 @@ export function LanguageSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams();
+  const nextRouter = useNextRouter();
 
   function onSelect(nextLocale: AppLocale) {
+    if (nextLocale === locale) return;
+
+    // Detail pages (articles, services, offices) have a different slug in
+    // each language, so swapping only the locale would keep this language's
+    // slug and 404. Their hreflang alternates already hold the right URL
+    // for every language; use it when the page has one.
+    const alternate = document.querySelector<HTMLLinkElement>(
+      `link[rel="alternate"][hreflang="${nextLocale}"]`,
+    );
+    if (alternate?.href) {
+      const target = new URL(alternate.href, window.location.href);
+      // The path already carries its locale prefix, so it bypasses
+      // next-intl's router, which would add another one.
+      nextRouter.replace(
+        `${target.pathname}${window.location.search}${window.location.hash}`,
+      );
+      return;
+    }
+
     router.replace(
       // @ts-expect-error -- next-intl validates params against the resolved pathname at runtime
       { pathname, params },

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { routing, type AppLocale } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import {
   getAbsoluteUrl,
   getArticleAlternateLinks,
@@ -13,6 +13,7 @@ import {
 import { buildMetadata } from "@/lib/seo/metadata";
 import {
   getArticleBySlug,
+  getArticleBySlugInAnyLocale,
   getPublishedArticles,
   getServiceContent,
 } from "@/lib/cms/content";
@@ -51,13 +52,36 @@ export async function generateStaticParams() {
   );
 }
 
+/**
+ * The article for this locale and slug. A slug that belongs to another
+ * language (e.g. /en/insights/<sv-slug>) is permanently redirected to this
+ * locale's URL for the same article; an unknown slug resolves to undefined.
+ */
+async function resolveArticle(locale: AppLocale, slug: string) {
+  const exact = await getArticleBySlug(locale, slug);
+  if (exact) return exact;
+
+  const translated = await getArticleBySlugInAnyLocale(slug);
+  if (!translated) return undefined;
+
+  const target = getPathname({
+    locale,
+    href: {
+      pathname: "/artiklar/[slug]",
+      params: { slug: getArticleSlug(locale, translated) },
+    },
+  });
+  // Arabic paths come back unencoded; the Location header must be ASCII.
+  permanentRedirect(encodeURI(decodeURI(target)));
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<ArticlePageParams>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const article = await getArticleBySlug(locale, slug);
+  const article = await resolveArticle(locale, slug);
   if (!article) return {};
 
   const { title, description } = getArticleSeo(article, locale);
@@ -88,7 +112,7 @@ export default async function ArticlePage({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const article = await getArticleBySlug(locale, slug);
+  const article = await resolveArticle(locale, slug);
   if (!article) notFound();
 
   const t = await getTranslations({ locale, namespace: "common" });
