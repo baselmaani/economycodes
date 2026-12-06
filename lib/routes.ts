@@ -15,6 +15,7 @@ import {
 import { services, servicesList } from "@/content/services";
 import type { ArticleMeta } from "@/content/articles/types";
 import { locationPages, type LocationPage } from "@/content/location-pages";
+import { getLocationSlug } from "@/lib/location-lookup";
 import type { Service } from "@/content/types";
 
 export {
@@ -93,32 +94,12 @@ export function getArticleAlternateLinks(
   );
 }
 
-export function getLocationSlug(locale: AppLocale, page: LocationPage): string {
-  return page.slug[locale] ?? page.slug.sv;
-}
-
 /** hreflang alternates for an office landing page. */
 export function getLocationAlternateLinks(
   page: LocationPage,
 ): Record<AppLocale | "x-default", string> {
   return getDynamicAlternateLinks("/redovisningsbyra/[slug]", (locale) =>
     getLocationSlug(locale, page),
-  );
-}
-
-/** Office landing page for a (possibly percent-encoded) slug in a locale. */
-export function resolveLocationBySlug(
-  locale: AppLocale,
-  slugParam: string,
-): LocationPage | undefined {
-  let decoded = slugParam;
-  try {
-    decoded = decodeURIComponent(slugParam);
-  } catch {
-    // Keep the raw value; it simply won't match.
-  }
-  return locationPages.find(
-    (page) => getLocationSlug(locale, page) === decoded,
   );
 }
 
@@ -131,3 +112,8 @@ export function getServiceUrl(locale: AppLocale, service: Service): string {
 }
 
 export { services, servicesList, locationPages };
+export {
+  getLocationSlug,
+  resolveLocationBySlug,
+  resolveLocationBySlugInAnyLocale,
+} from "@/lib/location-lookup";

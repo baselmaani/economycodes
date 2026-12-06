@@ -12,6 +12,7 @@ import {
   getServiceHref,
   getServiceSlug,
   resolveServiceBySlug,
+  resolveServiceBySlugInAnyLocale,
 } from "@/lib/service-lookup";
 import {
   getServiceOffering,
@@ -45,10 +46,12 @@ export function serviceStaticParams(
 }
 
 /**
- * The service a route's slug points to. Unknown slugs 404. A service that
- * belongs to another offering gets a permanent (308) redirect to its own
- * route -- this is what moves the old /tjanster/<marketing slug> URLs (in
- * every locale) to /digital-marknadsforing/... and /systemutveckling/...
+ * The service a route's slug points to. Unknown slugs 404. Two cases get a
+ * permanent (308) redirect to the service's own URL in this locale:
+ * - a service that belongs to another offering -- this is what moves the old
+ *   /tjanster/<marketing slug> URLs (in every locale) to
+ *   /digital-marknadsforing/... and /systemutveckling/...
+ * - a slug from another language (e.g. /en/services/bokforing).
  * Relies on dynamicParams staying at its default (true), so slugs outside
  * generateStaticParams still reach the page.
  */
@@ -57,9 +60,10 @@ export function resolveServiceForOffering(
   slug: string,
   offering: ServiceOfferingKey,
 ): Service {
-  const service = resolveServiceBySlug(locale, slug);
+  const exact = resolveServiceBySlug(locale, slug);
+  const service = exact ?? resolveServiceBySlugInAnyLocale(slug);
   if (!service) notFound();
-  if (getServiceOffering(service.key) !== offering) {
+  if (!exact || getServiceOffering(service.key) !== offering) {
     const target = getPathname({
       locale,
       href: getServiceHref(locale, service),

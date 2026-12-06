@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MapPin } from "lucide-react";
 
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import {
   getLocationAlternateLinks,
   getLocationSlug,
   locationPages,
   resolveLocationBySlug,
+  resolveLocationBySlugInAnyLocale,
   services,
 } from "@/lib/routes";
 import { getPageContent } from "@/lib/cms/content";
@@ -38,7 +39,31 @@ interface LocationPageParams {
   slug: string;
 }
 
-export const dynamicParams = false;
+// dynamicParams stays at its default (true) so a slug from another language
+// reaches resolveOffice and can be redirected; unknown slugs still 404.
+
+/**
+ * The office page for this locale and slug. A slug that belongs to another
+ * language (e.g. /ar/<office route>/trollhattan) is permanently redirected
+ * to this locale's URL for the same office.
+ */
+function resolveOffice(locale: AppLocale, slug: string) {
+  const exact = resolveLocationBySlug(locale, slug);
+  if (exact) return exact;
+
+  const translated = resolveLocationBySlugInAnyLocale(slug);
+  if (!translated) return undefined;
+
+  const target = getPathname({
+    locale,
+    href: {
+      pathname: "/redovisningsbyra/[slug]",
+      params: { slug: getLocationSlug(locale, translated) },
+    },
+  });
+  // Arabic paths come back unencoded; the Location header must be ASCII.
+  permanentRedirect(encodeURI(decodeURI(target)));
+}
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -55,7 +80,7 @@ export async function generateMetadata({
   params: Promise<LocationPageParams>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const page = resolveLocationBySlug(locale, slug);
+  const page = resolveOffice(locale, slug);
   if (!page) return {};
 
   return buildPageMetadata(locationPageKey(page.locationId), locale, {
@@ -70,7 +95,7 @@ export default async function LocationPage({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const page = resolveLocationBySlug(locale, slug);
+  const page = resolveOffice(locale, slug);
   const location = locations.find((l) => l.id === page?.locationId);
   if (!page || !location) notFound();
 

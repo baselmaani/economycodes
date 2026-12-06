@@ -1,4 +1,4 @@
-import type { AppLocale } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import { servicesList } from "@/content/services";
 import { inquiryTopics, type InquiryTopic } from "@/content/inquiries";
 import {
@@ -38,6 +38,22 @@ export function resolveServiceBySlug(
   const decoded = decodeSlug(slugParam);
   return servicesList.find(
     (service) => (service.slug[locale] ?? service.slug.sv) === decoded,
+  );
+}
+
+/**
+ * Finds a service whose slug in any locale matches the URL param. Lets a URL
+ * carrying another language's slug (e.g. /en/services/bokforing) be
+ * redirected to the right translation instead of 404ing.
+ */
+export function resolveServiceBySlugInAnyLocale(
+  slugParam: string,
+): Service | undefined {
+  const decoded = decodeSlug(slugParam);
+  return servicesList.find((service) =>
+    routing.locales.some(
+      (locale) => (service.slug[locale] ?? service.slug.sv) === decoded,
+    ),
   );
 }
 
