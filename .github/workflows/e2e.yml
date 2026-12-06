@@ -1,0 +1,54 @@
+name: E2E tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch supersedes a running check.
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Turn off the built-in GTM container so test runs never reach the
+      # real analytics (lib/analytics.ts: "" disables tracking).
+      NEXT_PUBLIC_GTM_ID: ""
+      # No DATABASE_URL on purpose: the site serves the built-in content/
+      # data, so results don't depend on what is in the CMS.
+      # CONTACT_FORM_LOG_ONLY=1 is set by playwright.config.ts, so the
+      # contact-form tests never send email.
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # playwright.config.ts uses the system Chrome (channel: "chrome"),
+      # which ubuntu-latest has preinstalled. Its webServer builds the app
+      # and serves it on :4310 (a fresh server, since CI is set).
+      - name: Run Playwright
+        run: npx playwright test --reporter=list,github,html
+
+      - name: Upload Playwright report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
