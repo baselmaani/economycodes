@@ -5,13 +5,13 @@ const livePages: { sv: string; en: string; ar: string; h1: RegExp }[] = [
     sv: "/bokforingsprogram",
     en: "/en/accounting-software",
     ar: "/ar/برنامج-محاسبة",
-    h1: /Bokföringsprogram för småföretag i Sverige/,
+    h1: /Bokföringsprogram för svenska företag/,
   },
   {
     sv: "/bokforingsprogram/fakturering",
     en: "/en/accounting-software/invoicing",
     ar: "/ar/برنامج-محاسبة/الفوترة",
-    h1: /Faktureringsprogram för småföretag/,
+    h1: /Faktureringsprogram för företag/,
   },
   {
     sv: "/bokforingsprogram/bokforing",
@@ -23,7 +23,7 @@ const livePages: { sv: string; en: string; ar: string; h1: RegExp }[] = [
     sv: "/bokforingsprogram/lon",
     en: "/en/accounting-software/payroll",
     ar: "/ar/برنامج-محاسبة/الرواتب",
-    h1: /Löneprogram för småföretag/,
+    h1: /Löneprogram för svenska arbetsgivare/,
   },
 ];
 

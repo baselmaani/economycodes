@@ -77,7 +77,7 @@ test.describe("landing pages", () => {
   for (const { path, h1, cta, topic } of [
     {
       path: "/tjanster",
-      h1: /redovisningsbyrå/i,
+      h1: /redovisningstjänster/i,
       cta: "accounting-hero",
       topic: "redovisning-konsultation",
     },
