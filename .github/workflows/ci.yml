@@ -1,4 +1,4 @@
-name: E2E tests
+name: CI
 
 on:
   push:
@@ -8,14 +8,42 @@ on:
 
 # A newer push to the same branch supersedes a running check.
 concurrency:
-  group: e2e-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  verify:
+    name: Lint, typecheck and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Separate steps (rather than `npm run verify`) so a failure shows
+      # which check broke.
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test
+
   e2e:
+    name: E2E tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
