@@ -15,9 +15,9 @@ export const accountingHero = {
     ar: "مكتب محاسبة معتمد من Srf",
   } satisfies Localized<string>,
   title: {
-    sv: "Redovisningsbyrå för småföretag i hela Sverige",
-    en: "Accounting firm for small businesses across Sweden",
-    ar: "مكتب محاسبة للشركات الصغيرة في جميع أنحاء السويد",
+    sv: "Redovisningstjänster för företag i hela Sverige",
+    en: "Accounting services in Sweden",
+    ar: "خدمات محاسبية للشركات في السويد",
   } satisfies Localized<string>,
   /** Direct answer near the top of the page, for readers and answer engines. */
   lead: {

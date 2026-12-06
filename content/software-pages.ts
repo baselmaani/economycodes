@@ -122,9 +122,9 @@ export const softwareDemoMessage: Localized<string> = {
 export const softwareOverview = {
   hero: {
     title: {
-      sv: "Bokföringsprogram för småföretag i Sverige",
-      en: "Accounting software for small businesses in Sweden",
-      ar: "برنامج محاسبة للشركات الصغيرة في السويد",
+      sv: "Bokföringsprogram för svenska företag",
+      en: "Accounting software for Swedish businesses",
+      ar: "برنامج محاسبة للشركات في السويد",
     },
     lead: {
       sv: "Skapa fakturor, följ upp betalningar och hantera bokföring och lön på ett ställe. Med Economy Codes får du överblick över företagets ekonomi och ser vad du behöver göra härnäst.",
@@ -535,9 +535,9 @@ const fakturering: SoftwareSubpageContent = {
   hero: {
     eyebrow: { sv: "Fakturering", en: "Invoicing", ar: "الفوترة" },
     title: {
-      sv: "Faktureringsprogram för småföretag",
-      en: "Invoicing software for small businesses",
-      ar: "برنامج فوترة للشركات الصغيرة",
+      sv: "Faktureringsprogram för företag",
+      en: "Invoicing software for businesses",
+      ar: "برنامج فوترة للشركات",
     },
     lead: {
       sv: "Skapa fakturor från dina egna artiklar, skicka dem som PDF via e-post och se direkt vad som är betalt, obetalt eller förfallet.",
@@ -1037,9 +1037,9 @@ const lon: SoftwareSubpageContent = {
   hero: {
     eyebrow: { sv: "Lön", en: "Payroll", ar: "الرواتب" },
     title: {
-      sv: "Löneprogram för småföretag",
-      en: "Payroll software for small businesses",
-      ar: "برنامج رواتب للشركات الصغيرة",
+      sv: "Löneprogram för svenska arbetsgivare",
+      en: "Payroll software for employers in Sweden",
+      ar: "برنامج رواتب لأصحاب العمل في السويد",
     },
     lead: {
       sv: "Skapa lönebesked för dina anställda, granska dem innan du godkänner, skicka dem per e-post eller post och se vad som ska betalas ut.",

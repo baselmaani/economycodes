@@ -147,10 +147,10 @@ describe("Redovisning hub", () => {
     }
   });
 
-  it("targets redovisningsbyrå in its Swedish title and H1", () => {
+  // The H1 ("Redovisningstjänster ...") is set in the dashboard and no longer
+  // carries the keyword; the <title> still targets it.
+  it("targets redovisningsbyrå in its Swedish title", () => {
     const def = getPageDef("tjanster")!;
     expect(def.seo!.title.sv.toLowerCase()).toContain("redovisningsbyrå");
-    const heading = def.text.find((f) => f.key === "heading")!;
-    expect(heading.default.sv.toLowerCase()).toContain("redovisningsbyrå");
   });
 });

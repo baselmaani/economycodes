@@ -81,12 +81,11 @@ describe("software pages: SEO", () => {
     }
   });
 
-  it("uses the primary keyword in the overview's Swedish title and H1", () => {
+  // The H1 ("Bokföringsprogram för svenska företag") is set in the dashboard
+  // and no longer carries the keyword; the <title> still targets it.
+  it("uses the primary keyword in the overview's Swedish title", () => {
     const def = getPageDef(softwarePages.overview.cmsKey)!;
     expect(def.seo!.title.sv.toLowerCase()).toContain(
-      "bokföringsprogram för småföretag",
-    );
-    expect(softwareOverview.hero.title.sv.toLowerCase()).toContain(
       "bokföringsprogram för småföretag",
     );
   });
