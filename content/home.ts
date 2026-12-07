@@ -133,9 +133,9 @@ export const authorizationContent = {
       } satisfies Localized<string>,
     },
     note: {
-      sv: "De flesta små och medelstora aktiebolag i Sverige har inte revisionsplikt, men kan ändå ha nytta av en auktoriserad redovisningskonsult för sin löpande ekonomi. Auktorisationen ger dig som kund en tydlig referenspunkt: du kan alltid kontrollera en konsults auktorisation direkt hos Srf konsulterna.",
-      en: "Most small and medium-sized Swedish limited companies aren't required to have an auditor, but can still benefit from an authorized accounting consultant for their day-to-day finances. The authorization gives you, as a customer, a clear reference point — you can always verify a consultant's authorization directly with Srf konsulterna.",
-      ar: "ولا تخضع معظم الشركات المحدودة الصغيرة والمتوسطة في السويد لالتزام إلزامي بالتدقيق، لكنها قد تستفيد رغم ذلك من مستشار محاسبة معتمد لإدارة شؤونها المالية اليومية. ويمنحك هذا الاعتماد كعميل نقطة مرجعية واضحة، إذ يمكنك دائمًا التحقق من اعتماد أي مستشار مباشرة لدى منظمة Srf konsulterna.",
+      sv: "De flesta små aktiebolag i Sverige har inte revisionsplikt, men kan ändå ha nytta av en auktoriserad redovisningskonsult för sin löpande ekonomi. Auktorisationen ger dig som kund en tydlig referenspunkt: du kan alltid kontrollera en konsults auktorisation direkt hos Srf konsulterna.",
+      en: "Most small Swedish limited companies aren't required to have an auditor, but can still benefit from an authorized accounting consultant for their day-to-day finances. The authorization gives you, as a customer, a clear reference point — you can always verify a consultant's authorization directly with Srf konsulterna.",
+      ar: "ولا تخضع معظم الشركات المحدودة الصغيرة في السويد لالتزام إلزامي بالتدقيق، لكنها قد تستفيد رغم ذلك من مستشار محاسبة معتمد لإدارة شؤونها المالية اليومية. ويمنحك هذا الاعتماد كعميل نقطة مرجعية واضحة، إذ يمكنك دائمًا التحقق من اعتماد أي مستشار مباشرة لدى منظمة Srf konsulterna.",
     } satisfies Localized<string>,
   },
 };
@@ -195,7 +195,7 @@ export const whoWeHelp: Localized<string[]> = {
     "المنشآت الفردية",
     "الشركات المحدودة وأشكال الأعمال الأخرى",
     "الجمعيات غير الربحية",
-    "المؤسسون الأجانب الذين يتأسسون في السويد",
+    "المؤسسون القادمون من خارج السويد لتأسيس شركة فيها",
     "أصحاب الأعمال الناطقون بالعربية",
   ],
 };

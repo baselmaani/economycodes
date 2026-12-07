@@ -374,9 +374,9 @@ export const faqs: Faq[] = [
       ar: "ما الفرق بين الحسابات الختامية والقوائم المالية السنوية؟",
     },
     answer: {
-      sv: "Ett bokslut sammanställer räkenskapsåret internt, medan en årsredovisning är den formella handling som aktiebolag ska upprätta och i de flesta fall skicka in till Bolagsverket.",
-      en: "Annual accounts compile the financial year internally, while an annual report is the formal document limited companies must prepare and, in most cases, submit to Bolagsverket.",
-      ar: "تُجمّع الحسابات الختامية بيانات السنة المالية داخليًا، بينما تُعد القوائم المالية السنوية المستند الرسمي الذي يجب على الشركات المحدودة إعداده وتقديمه في معظم الحالات إلى مكتب تسجيل الشركات.",
+      sv: "Bokslutet sammanställer räkenskapsårets bokföring och är underlaget för deklarationen. Årsredovisningen är den formella handling som alla aktiebolag ska upprätta och skicka in till Bolagsverket, senast sju månader efter räkenskapsårets slut.",
+      en: "The annual accounts (bokslut) compile the financial year's bookkeeping and are the basis for the tax return. The annual report (årsredovisning) is the formal document every limited company must prepare and file with Bolagsverket, no later than seven months after the end of its financial year.",
+      ar: "تجمع الحسابات الختامية (bokslut) محاسبة السنة المالية، وهي الأساس الذي يُبنى عليه الإقرار الضريبي. أما التقرير السنوي (årsredovisning) فهو المستند الرسمي الذي يجب على كل شركة محدودة (AB) إعداده وتقديمه إلى هيئة تسجيل الشركات (Bolagsverket) خلال سبعة أشهر من نهاية سنتها المالية.",
     },
   },
   {

@@ -42,4 +42,22 @@ export const OVERRIDE_RESETS: OverrideReset[] = [
     fields: ["seo.title", "seo.description"],
     reason: "Title and description shortened to fit results (2026-12-06).",
   },
+  {
+    page: "home",
+    fields: ["text.whyNote", "lists.whoWeHelp"],
+    reason:
+      "Audit exemption is for small companies, not medium-sized; Arabic audience line rewritten (2026-12-07).",
+  },
+  {
+    page: "service:annual-closing",
+    fields: ["blocks.body"],
+    reason:
+      "Every aktiebolag files an årsredovisning, within seven months (2026-12-07).",
+  },
+  {
+    page: "settings:faqs",
+    fields: ["collections.items"],
+    reason:
+      "Code FAQs corrected and extended; a saved list hides every FAQ added in code (2026-12-07).",
+  },
 ];

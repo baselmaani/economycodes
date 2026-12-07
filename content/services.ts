@@ -1294,7 +1294,7 @@ export const services: Record<string, Service> = {
         },
         {
           type: "paragraph",
-          text: "Ett bokslut är sammanställningen av räkenskapsårets bokföring och ligger till grund för både den interna uppföljningen och deklarationen. En årsredovisning är den formella handling som aktiebolag i de flesta fall ska upprätta enligt årsredovisningslagen och lämna in till Bolagsverket.",
+          text: "Ett bokslut är sammanställningen av räkenskapsårets bokföring och ligger till grund för både den interna uppföljningen och deklarationen. En årsredovisning är den formella handling som alla aktiebolag ska upprätta enligt årsredovisningslagen och lämna in till Bolagsverket, senast sju månader efter räkenskapsårets slut.",
         },
         { type: "heading", level: 2, text: "Ett bra underlag för framtiden" },
         {
@@ -1310,7 +1310,7 @@ export const services: Record<string, Service> = {
         },
         {
           type: "paragraph",
-          text: "Annual accounts are the compilation of the financial year's bookkeeping, forming the basis for both internal follow-up and your tax return. An annual report is the formal document that limited companies in Sweden are, in most cases, required to prepare under the Annual Accounts Act and submit to Bolagsverket.",
+          text: "Annual accounts are the compilation of the financial year's bookkeeping, forming the basis for both internal follow-up and your tax return. An annual report is the formal document every Swedish limited company must prepare under the Annual Accounts Act and file with Bolagsverket, no later than seven months after the end of its financial year.",
         },
         { type: "heading", level: 2, text: "A solid basis for the future" },
         {
@@ -1326,7 +1326,7 @@ export const services: Record<string, Service> = {
         },
         {
           type: "paragraph",
-          text: "الحسابات الختامية هي تجميع لمحاسبة السنة المالية، وتشكّل الأساس للمتابعة الداخلية والإقرار الضريبي. أما القوائم المالية السنوية فهي المستند الرسمي الذي يجب على الشركات المحدودة في معظم الحالات إعداده وفق قانون القوائم المالية السنوية وتقديمه إلى مكتب تسجيل الشركات.",
+          text: "الحسابات الختامية هي تجميع لمحاسبة السنة المالية، وتشكّل الأساس للمتابعة الداخلية والإقرار الضريبي. أما التقرير السنوي (årsredovisning) فهو المستند الرسمي الذي يجب على كل شركة محدودة (AB) إعداده وفق قانون التقارير السنوية وتقديمه إلى هيئة تسجيل الشركات (Bolagsverket) خلال سبعة أشهر من نهاية سنتها المالية.",
         },
         { type: "heading", level: 2, text: "أساس جيد للمستقبل" },
         {
