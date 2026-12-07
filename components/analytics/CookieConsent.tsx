@@ -7,17 +7,17 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import {
   OPEN_CONSENT_EVENT,
+  applyConsent,
   readConsent,
   storeConsent,
-  updateConsent,
   type ConsentChoice,
 } from "@/lib/analytics";
 
 /**
- * Analytics consent banner (Google Consent Mode v2). GTM loads with every
- * storage type denied; GA only sets cookies after "Accept". Accept and
- * Decline have the same size and placement, as IMY expects. Reopened from
- * the Footer's "Cookie settings" button.
+ * Analytics consent banner. Google Tag Manager is only requested after
+ * "Accept" (see GtmLoader for returning visitors). Accept and Decline have
+ * the same size and placement, as IMY expects. Reopened from the Footer's
+ * "Cookie settings" button.
  */
 export function CookieConsent() {
   const t = useTranslations("consent");
@@ -35,9 +35,8 @@ export function CookieConsent() {
   if (!open) return null;
 
   function choose(choice: ConsentChoice) {
-    const previous = readConsent();
     storeConsent(choice);
-    updateConsent(choice, previous);
+    applyConsent(choice);
     setOpen(false);
   }
 

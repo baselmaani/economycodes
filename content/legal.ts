@@ -167,7 +167,7 @@ export const privacyPolicy = {
 };
 
 export const cookiePolicy = {
-  lastUpdated: LAST_UPDATED,
+  lastUpdated: "2026-12-07",
   title: {
     sv: "Cookies",
     en: "Cookies",
@@ -184,9 +184,9 @@ export const cookiePolicy = {
     ar: "ملفات تعريف الارتباط الضرورية",
   } satisfies Localized<string>,
   necessaryBody: {
-    sv: "Webbplatsen kan använda enstaka nödvändiga cookies för att komma ihåg ditt val av språk och för grundläggande säkerhetsfunktioner. Dessa krävs för att webbplatsen ska fungera och kan inte stängas av.",
-    en: "This website may use a small number of necessary cookies to remember your language choice and for basic security functions. These are required for the website to function and cannot be turned off.",
-    ar: "قد يستخدم هذا الموقع عددًا محدودًا من ملفات تعريف الارتباط الضرورية لتذكّر اختيارك للغة ولوظائف أمان أساسية. هذه الملفات ضرورية لعمل الموقع ولا يمكن إيقافها.",
+    sv: "Webbplatsen sätter inga cookies för att fungera. Språket framgår av adressen (till exempel /en och /ar), och ditt val i cookie-rutan sparas i webbläsarens lokala lagring, inte i en cookie.",
+    en: "The website sets no cookies in order to work. The language is part of the address (for example /en and /ar), and your choice in the cookie banner is saved in your browser's local storage, not in a cookie.",
+    ar: "لا يضع الموقع أي ملفات تعريف ارتباط لكي يعمل. تُحدَّد اللغة من عنوان الصفحة (مثل ‎/en و‎/ar)، ويُحفظ اختيارك في نافذة ملفات تعريف الارتباط في التخزين المحلي لمتصفحك، لا في ملف تعريف ارتباط.",
   } satisfies Localized<string>,
   analyticsHeading: {
     sv: "Analys och statistik",
@@ -194,9 +194,9 @@ export const cookiePolicy = {
     ar: "التحليلات والإحصاءات",
   } satisfies Localized<string>,
   analyticsBody: {
-    sv: "Med ditt samtycke använder vi Google Analytics 4 (via Google Tag Manager) för att se hur webbplatsen används och hur många som ringer, skriver på WhatsApp eller skickar kontaktformuläret. Då sätts cookies som _ga och _ga_<id>, som lagras i upp till 2 år. Innan du har gjort ett val, och om du avböjer, sätts inga statistikcookies. Ditt val sparas i webbläsarens lokala lagring (ec-consent) så att frågan inte visas igen. Du kan ändra eller återkalla ditt samtycke när som helst under ”Cookie-inställningar” längst ned på sidan. Läs mer i vår integritetspolicy.",
-    en: "With your consent, we use Google Analytics 4 (via Google Tag Manager) to see how the website is used and how many people call, message us on WhatsApp, or submit the contact form. This sets cookies such as _ga and _ga_<id>, which are stored for up to 2 years. Before you make a choice, and if you decline, no statistics cookies are set. Your choice is saved in your browser's local storage (ec-consent) so you are not asked again. You can change or withdraw your consent at any time under “Cookie settings” at the bottom of the page. Read more in our privacy policy.",
-    ar: "بموافقتك، نستخدم Google Analytics 4 (عبر Google Tag Manager) لمعرفة كيفية استخدام الموقع وعدد من يتصلون بنا أو يراسلوننا عبر واتساب أو يرسلون نموذج التواصل. ويؤدي ذلك إلى تعيين ملفات تعريف ارتباط مثل _ga و_ga_<id>، تُخزَّن لمدة تصل إلى سنتين. قبل أن تختار، وإذا رفضت، لا يتم تعيين أي ملفات تعريف ارتباط للإحصاءات. يُحفظ اختيارك في التخزين المحلي لمتصفحك (ec-consent) حتى لا يُطرح عليك السؤال مرة أخرى. يمكنك تغيير موافقتك أو سحبها في أي وقت من خلال «إعدادات ملفات تعريف الارتباط» أسفل الصفحة. اقرأ المزيد في سياسة الخصوصية الخاصة بنا.",
+    sv: "Med ditt samtycke använder vi Google Analytics 4 (via Google Tag Manager) för att se hur webbplatsen används och hur många som ringer, skriver på WhatsApp eller skickar kontaktformuläret. Då sätts cookies som _ga och _ga_<id>, som lagras i upp till 2 år. Google Tag Manager laddas först när du klickar på ”Godkänn”: innan du har gjort ett val, och om du avböjer, hämtas ingenting från Google och inga statistikcookies sätts. Ditt val sparas i webbläsarens lokala lagring (ec-consent) så att frågan inte visas igen. Du kan ändra eller återkalla ditt samtycke när som helst under ”Cookie-inställningar” längst ned på sidan; återkallar du det raderar vi cookierna _ga och _ga_<id>. Läs mer i vår integritetspolicy.",
+    en: "With your consent, we use Google Analytics 4 (via Google Tag Manager) to see how the website is used and how many people call, message us on WhatsApp, or submit the contact form. This sets cookies such as _ga and _ga_<id>, which are stored for up to 2 years. Google Tag Manager is only loaded once you click “Accept”: before you make a choice, and if you decline, nothing is loaded from Google and no statistics cookies are set. Your choice is saved in your browser's local storage (ec-consent) so you are not asked again. You can change or withdraw your consent at any time under “Cookie settings” at the bottom of the page; if you withdraw it, we delete the _ga and _ga_<id> cookies. Read more in our privacy policy.",
+    ar: "بموافقتك، نستخدم Google Analytics 4 (عبر Google Tag Manager) لمعرفة كيفية استخدام الموقع وعدد من يتصلون بنا أو يراسلوننا عبر واتساب أو يرسلون نموذج التواصل. ويؤدي ذلك إلى تعيين ملفات تعريف ارتباط مثل _ga و_ga_<id>، تُخزَّن لمدة تصل إلى سنتين. لا يُحمَّل Google Tag Manager إلا بعد أن تنقر على «موافقة»: قبل أن تختار، وإذا رفضت، لا يُحمَّل أي شيء من Google ولا يتم تعيين أي ملفات تعريف ارتباط للإحصاءات. يُحفظ اختيارك في التخزين المحلي لمتصفحك (ec-consent) حتى لا يُطرح عليك السؤال مرة أخرى. يمكنك تغيير موافقتك أو سحبها في أي وقت من خلال «إعدادات ملفات تعريف الارتباط» أسفل الصفحة، وعند سحبها نحذف ملفات _ga و_ga_<id>. اقرأ المزيد في سياسة الخصوصية الخاصة بنا.",
   } satisfies Localized<string>,
   manageHeading: {
     sv: "Hantera cookies i din webbläsare",

@@ -69,7 +69,8 @@ A remote [MCP](https://modelcontextprotocol.io) server that lets ChatGPT, Claude
 
 The GTM container `GTM-P4CWFGX8` is built in (`lib/analytics.ts`), so every deploy, including previews, loads it. `NEXT_PUBLIC_GTM_ID` overrides it; set it to an empty value (e.g. `NEXT_PUBLIC_GTM_ID=` in your local `.env`) to render no tracking script, consent banner or "Cookie settings" link. Code: `lib/analytics.ts`, `components/analytics/`.
 
-- **Consent:** Google Consent Mode v2. Everything starts denied; the banner (`CookieConsent`) grants `analytics_storage` only after "Accept" and stores the choice in localStorage (`ec-consent`). Ad storage stays denied. The Footer's "Cookie settings" reopens the banner.
+- **Consent first:** no page includes GTM. The banner (`CookieConsent`) loads it on "Accept", and `GtmLoader` loads it for a visitor who accepted on an earlier visit; the choice is stored in localStorage (`ec-consent`). Before consent nothing is requested from Google, and `pushDataLayer()` drops events, so none are sent once GTM arrives. Consent Mode v2 is set ahead of gtm.js (analytics granted, ad storage always denied). "Decline" after an earlier accept updates the running container to denied and deletes the `_ga` cookies. The Footer's "Cookie settings" reopens the banner.
+- **Page views:** the Google tag sends the page_view for the page GTM loads on; later pages are client-side navigations, counted by GA4's enhanced measurement ("Page changes based on browser history events", on by default; keep it on).
 - **dataLayer events:** `phone_click`, `whatsapp_click`, `email_click` (param `link_location`: `sticky_bar`, `floating`, `hero`, `cta`, `contact_methods`, `menu`, `footer`, `about_hero`, `about_cta`, or `content`), `generate_lead` (params `form_name`, `inquiry_topic`) and `consent_update`. Clicks are caught by one delegated listener (`ContactClickTracker`); mark a new button area with `data-track-location="…"`.
 
 GTM / GA4 setup:

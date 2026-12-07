@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
@@ -16,7 +15,8 @@ import { FloatingContactButtons } from "@/components/marketing/FloatingContactBu
 import { SkipLink } from "@/components/common/SkipLink";
 import { ContactClickTracker } from "@/components/analytics/ContactClickTracker";
 import { CookieConsent } from "@/components/analytics/CookieConsent";
-import { GTM_ID, consentDefaultScript, gtmLoaderScript } from "@/lib/analytics";
+import { GtmLoader } from "@/components/analytics/GtmLoader";
+import { GTM_ID } from "@/lib/analytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildSiteGraphJsonLd } from "@/lib/structured-data/organization";
 import { getLocalized } from "@/lib/i18n-content";
@@ -99,16 +99,6 @@ export default async function RootLayout({
         // under the footer (not just under <main>), so nothing is hidden behind it.
         className={`flex min-h-full flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${isArabic ? "font-arabic" : "font-sans"}`}
       >
-        {GTM_ID ? (
-          // Consent Mode defaults run first in the same script, so they are
-          // queued before gtm.js is requested. Not a beforeInteractive Script:
-          // that renders a <script> element into the React tree, which React
-          // warns about whenever it re-creates it on the client (e.g. when the
-          // [locale] layout remounts on a language switch).
-          <Script id="gtm" strategy="afterInteractive">
-            {consentDefaultScript + gtmLoaderScript(GTM_ID)}
-          </Script>
-        ) : null}
         {/* Organization, WebSite and the consultant on every page, so each
             page's Service, Article and Breadcrumb nodes resolve to the same
             entities. */}
@@ -150,6 +140,8 @@ export default async function RootLayout({
             <FloatingContactButtons business={business} />
             {GTM_ID ? (
               <>
+                {/* No GTM until the visitor accepts analytics. */}
+                <GtmLoader />
                 <ContactClickTracker />
                 <CookieConsent />
               </>

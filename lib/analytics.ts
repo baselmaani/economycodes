@@ -1,8 +1,9 @@
 /**
  * Google Tag Manager + GA4 wiring. The production container is built in;
  * NEXT_PUBLIC_GTM_ID overrides it, and setting it to "" turns tracking off
- * (e.g. local dev). GTM itself decides which events reach GA4 -- see README
- * "Analytics".
+ * (e.g. local dev). GTM is only requested once the visitor has accepted
+ * analytics; until then nothing is sent to Google. GTM itself decides which
+ * events reach GA4 -- see README "Analytics".
  */
 
 const DEFAULT_GTM_ID = "GTM-P4CWFGX8";
@@ -52,47 +53,6 @@ export const contactEventNames: Record<ContactChannel, string> = {
   email: "email_click",
 };
 
-/** Push to GTM's dataLayer. Safe to call before GTM loads or when it never will. */
-export function pushDataLayer(
-  event: string,
-  params: Record<string, unknown> = {},
-) {
-  if (typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...params });
-}
-
-/**
- * Consent Mode v2 update for analytics; ad storage always stays denied.
- * `previous` is the stored choice before this one: on a first "Accept" the
- * landing page's page_view already went out as a cookieless ping, so it is
- * sent again with consent, or GA never counts the page the visitor came in on.
- */
-export function updateConsent(
-  choice: ConsentChoice,
-  previous: ConsentChoice | null = null,
-) {
-  if (typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  const dataLayer = window.dataLayer;
-  // gtag() must push the `arguments` object itself: GTM ignores consent
-  // commands pushed as a plain array.
-  const gtag: Gtag = function () {
-    // eslint-disable-next-line prefer-rest-params
-    dataLayer.push(arguments);
-  };
-  gtag("consent", "update", {
-    analytics_storage: choice,
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
-  pushDataLayer("consent_update", { analytics_consent: choice });
-  if (choice === "granted" && previous !== "granted") {
-    gtag("event", "page_view");
-  }
-}
-
 export function readConsent(): ConsentChoice | null {
   try {
     const value = window.localStorage.getItem(CONSENT_STORAGE_KEY);
@@ -110,14 +70,96 @@ export function storeConsent(choice: ConsentChoice) {
   }
 }
 
-/**
- * Runs at the start of the GTM loader script: Consent Mode defaults
- * (everything denied), then the stored choice, so a returning visitor who
- * accepted is measured from the first hit. Kept as a string so it stays in
- * the same inline script as, and ahead of, the gtm.js request.
- */
-export const consentDefaultScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});try{if(localStorage.getItem('${CONSENT_STORAGE_KEY}')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}`;
+function dataLayer(): unknown[] {
+  window.dataLayer = window.dataLayer || [];
+  return window.dataLayer;
+}
 
-export function gtmLoaderScript(id: string) {
-  return `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`;
+/** gtag() must push the `arguments` object itself: GTM ignores consent
+ *  commands pushed as a plain array. */
+const gtag: Gtag = function () {
+  // eslint-disable-next-line prefer-rest-params
+  dataLayer().push(arguments);
+};
+
+const GTM_SRC = "https://www.googletagmanager.com/gtm.js";
+
+function isGtmLoaded(): boolean {
+  return document.querySelector(`script[src^="${GTM_SRC}"]`) !== null;
+}
+
+/**
+ * Requests gtm.js, with Consent Mode v2 set first: analytics granted (this
+ * only runs after "Accept"), ads always denied. The Google tag in the
+ * container sends the page_view for the page the visitor is on.
+ */
+export function loadGtm(id: string | undefined = GTM_ID) {
+  if (typeof window === "undefined" || !id || isGtmLoaded()) return;
+  gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  gtag("consent", "update", { analytics_storage: "granted" });
+  dataLayer().push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `${GTM_SRC}?id=${encodeURIComponent(id)}`;
+  document.head.appendChild(script);
+}
+
+/** For a visitor who accepted analytics on an earlier visit. */
+export function loadGtmIfGranted() {
+  if (typeof window !== "undefined" && readConsent() === "granted") loadGtm();
+}
+
+/** GA4's cookies (_ga, _ga_<id>), on every domain level they may be set on. */
+function clearAnalyticsCookies() {
+  const names = document.cookie
+    .split(";")
+    .map((pair) => pair.split("=")[0].trim())
+    .filter((name) => name === "_ga" || name.startsWith("_ga_"));
+  const parts = window.location.hostname.split(".");
+  const domains = [""];
+  for (let i = 0; i < parts.length - 1; i++) {
+    domains.push(`;domain=.${parts.slice(i).join(".")}`);
+  }
+  for (const name of names) {
+    for (const domain of domains) {
+      document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${domain}`;
+    }
+  }
+}
+
+/**
+ * Acts on a choice made in the banner. "Accept" loads GTM (or, if it is
+ * already running, grants analytics again); "Decline" after an earlier
+ * accept denies analytics in the running container and deletes GA's
+ * cookies.
+ */
+export function applyConsent(choice: ConsentChoice) {
+  if (typeof window === "undefined") return;
+  const loaded = isGtmLoaded();
+  if (choice === "granted" && !loaded) {
+    loadGtm();
+  } else if (loaded) {
+    gtag("consent", "update", { analytics_storage: choice });
+  }
+  if (loaded || choice === "granted") {
+    dataLayer().push({ event: "consent_update", analytics_consent: choice });
+  }
+  if (choice === "denied") clearAnalyticsCookies();
+}
+
+/**
+ * Push an event to GTM's dataLayer, only with analytics consent: an event
+ * queued before "Accept" would otherwise be sent once GTM loads.
+ */
+export function pushDataLayer(
+  event: string,
+  params: Record<string, unknown> = {},
+) {
+  if (typeof window === "undefined" || readConsent() !== "granted") return;
+  dataLayer().push({ event, ...params });
 }
