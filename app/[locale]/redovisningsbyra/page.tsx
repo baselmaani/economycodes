@@ -142,7 +142,7 @@ export default async function SwedenHubPage({
                 {/* Names as SCB writes them, in every language. */}
                 <ul
                   lang={locale === "sv" ? undefined : "sv"}
-                  className="text-muted-foreground mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm"
+                  className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
                 >
                   {county.municipalities.map((municipality) => {
                     const office = officeByCode.get(municipality.code);
@@ -154,7 +154,7 @@ export default async function SwedenHubPage({
                               pathname: "/redovisningsbyra/[slug]",
                               params: { slug: getLocationSlug(locale, office) },
                             }}
-                            className="text-primary inline-flex min-h-11 items-center gap-1 font-semibold hover:underline"
+                            className="text-primary bg-primary/5 inline-flex min-h-11 items-center gap-1 rounded-md px-2 font-semibold whitespace-nowrap hover:underline lg:min-h-8"
                           >
                             <MapPin size={14} aria-hidden="true" />
                             {municipality.name}
