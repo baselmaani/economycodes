@@ -124,7 +124,7 @@ test.describe("landing pages", () => {
     const hrefs = await page
       .locator("#tjanster a[href^='/tjanster/']")
       .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
-    expect(hrefs.length).toBe(14);
+    expect(hrefs.length).toBe(15);
     expect(hrefs).not.toContain("/tjanster/sokmotoroptimering-seo");
     await expect(
       page.getByRole("link", { name: "Se bokföringsprogrammet" }),

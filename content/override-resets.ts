@@ -19,6 +19,37 @@ export interface OverrideReset {
   reason: string;
 }
 
+/** Every field of an accounting service page rewritten in Phase 12. */
+const SERVICE_REWRITE_FIELDS = [
+  "seo.title",
+  "seo.description",
+  "text.heading",
+  "text.summary",
+  "text.teaser",
+  "lists.whoItsFor",
+  "lists.whatsIncluded",
+  "lists.process",
+  "lists.whatToPrepare",
+  "blocks.body",
+];
+
+const REWRITTEN_SERVICES = [
+  "bookkeeping",
+  "tax-reporting",
+  "payroll",
+  "annual-closing",
+  "business-registration",
+  "investment-establishment",
+  "association-formation",
+  "feasibility-budget",
+  "advisory",
+  "contracts",
+  "bookkeeping-correction",
+  "fortnox-support",
+  "car-dealership-accounting",
+  "arabic-speaking-accounting",
+];
+
 export const OVERRIDE_RESETS: OverrideReset[] = [
   {
     page: "home",
@@ -49,15 +80,17 @@ export const OVERRIDE_RESETS: OverrideReset[] = [
       "Audit exemption is for small companies, not medium-sized; Arabic audience line rewritten (2026-12-07).",
   },
   {
-    page: "service:annual-closing",
-    fields: ["blocks.body"],
-    reason:
-      "Every aktiebolag files an årsredovisning, within seven months (2026-12-07).",
-  },
-  {
     page: "settings:faqs",
     fields: ["collections.items"],
     reason:
       "Code FAQs corrected and extended; a saved list hides every FAQ added in code (2026-12-07).",
   },
+  ...REWRITTEN_SERVICES.map((key) => ({
+    page: `service:${key}`,
+    fields: SERVICE_REWRITE_FIELDS,
+    reason:
+      key === "tax-reporting"
+        ? "Retargeted to income tax returns (NE, INK2, K10); VAT moved to /tjanster/momsdeklaration (2026-12-07)."
+        : "Rewritten with verified 2026–2027 rules, tables, sources and FAQs (2026-12-07).",
+  })),
 ];

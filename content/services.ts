@@ -1,5 +1,6 @@
 import type { Service } from "./types";
 import { bookkeeping } from "./accounting-services/bookkeeping";
+import { vatReporting } from "./accounting-services/vat-reporting";
 import { taxReporting } from "./accounting-services/tax-reporting";
 import { businessRegistration } from "./accounting-services/business-registration";
 import { associationFormation } from "./accounting-services/association-formation";
@@ -22,6 +23,7 @@ import { digitalServices } from "./services-digital";
  */
 export const services: Record<string, Service> = {
   bookkeeping: bookkeeping,
+  "vat-reporting": vatReporting,
   "tax-reporting": taxReporting,
   "business-registration": businessRegistration,
   "association-formation": associationFormation,

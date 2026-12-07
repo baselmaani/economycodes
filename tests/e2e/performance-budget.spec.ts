@@ -11,7 +11,9 @@ import { test, expect } from "@playwright/test";
 const BUDGETS: [path: string, rawKb: number, gzipKb: number][] = [
   ["/", 455, 60],
   ["/ar", 495, 66],
-  ["/tjanster/bokforing", 225, 35],
+  // ~1 300 words of body, table and FAQs since the 2026-12-07 rewrite
+  // (was ~300): the text is in the HTML, the RSC payload and the FAQ JSON-LD.
+  ["/tjanster/bokforing", 290, 45],
   ["/kontakt", 170, 28],
 ];
 

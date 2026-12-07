@@ -1,5 +1,6 @@
 import type { Faq } from "./types";
 import { bookkeepingFaqs } from "./accounting-services/bookkeeping";
+import { vatReportingFaqs } from "./accounting-services/vat-reporting";
 import { taxReportingFaqs } from "./accounting-services/tax-reporting";
 import { businessRegistrationFaqs } from "./accounting-services/business-registration";
 import { associationFormationFaqs } from "./accounting-services/association-formation";
@@ -156,6 +157,7 @@ export const faqs: Faq[] = [
     },
   },
   ...bookkeepingFaqs,
+  ...vatReportingFaqs,
   ...taxReportingFaqs,
   ...businessRegistrationFaqs,
   ...associationFormationFaqs,
