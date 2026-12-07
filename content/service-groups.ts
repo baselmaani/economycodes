@@ -43,6 +43,7 @@ export const serviceGroupOf: Record<string, ServiceGroup> = {
   bookkeeping: "core",
   payroll: "core",
   "annual-closing": "core",
+  "vat-reporting": "core",
   "tax-reporting": "core",
   advisory: "advisory",
   "business-registration": "advisory",

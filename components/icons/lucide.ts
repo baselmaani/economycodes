@@ -37,6 +37,7 @@ import { __iconNode as expandNode } from "lucide-react/dist/esm/icons/expand.mjs
 import { __iconNode as fileCheckCornerNode } from "lucide-react/dist/esm/icons/file-check-corner.mjs";
 import { __iconNode as filePenLineNode } from "lucide-react/dist/esm/icons/file-pen-line.mjs";
 import { __iconNode as fileTextNode } from "lucide-react/dist/esm/icons/file-text.mjs";
+import { __iconNode as receiptTextNode } from "lucide-react/dist/esm/icons/receipt-text.mjs";
 import { __iconNode as globeNode } from "lucide-react/dist/esm/icons/globe.mjs";
 import { __iconNode as handshakeNode } from "lucide-react/dist/esm/icons/handshake.mjs";
 import { __iconNode as heartHandshakeNode } from "lucide-react/dist/esm/icons/heart-handshake.mjs";
@@ -114,6 +115,7 @@ export const Expand = createIcon("Expand", expandNode);
 export const FileCheck2 = createIcon("FileCheck2", fileCheckCornerNode);
 export const FileSignature = createIcon("FileSignature", filePenLineNode);
 export const FileText = createIcon("FileText", fileTextNode);
+export const ReceiptText = createIcon("ReceiptText", receiptTextNode);
 export const Globe = createIcon("Globe", globeNode);
 export const Globe2 = createIcon("Globe2", earthNode);
 export const Handshake = createIcon("Handshake", handshakeNode);

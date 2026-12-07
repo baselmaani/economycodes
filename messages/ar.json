@@ -80,7 +80,9 @@
     "processTitle": "كيف تسير العملية",
     "prepareTitle": "ما الذي ينبغي تجهيزه",
     "ctaQuestion": "هل تريد البدء؟",
-    "relatedServicesTitle": "خدمات ذات صلة"
+    "relatedServicesTitle": "خدمات ذات صلة",
+    "sourcesTitle": "المصادر",
+    "reviewedBy": "مراجعة المحتوى:"
   },
   "digital": {
     "eyebrow": "التسويق الرقمي",

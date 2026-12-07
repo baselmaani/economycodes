@@ -114,6 +114,11 @@ export interface Service {
   faqIds: string[];
   heroImage?: MediaRef;
   lastReviewed: string;
+  /**
+   * Official pages behind the page's rules, rates and deadlines, listed
+   * under the body. Kept in code with the facts they back.
+   */
+  sources?: SourceLink[];
 }
 
 export interface Faq {

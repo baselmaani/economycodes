@@ -80,7 +80,9 @@
     "processTitle": "How it works",
     "prepareTitle": "What to prepare",
     "ctaQuestion": "Ready to get started?",
-    "relatedServicesTitle": "Related services"
+    "relatedServicesTitle": "Related services",
+    "sourcesTitle": "Sources",
+    "reviewedBy": "Reviewed by"
   },
   "digital": {
     "eyebrow": "Digital marketing",

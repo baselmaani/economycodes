@@ -74,6 +74,11 @@ function serviceSection(
     }),
     // The same FAQs the service page shows.
     ...faqsToMarkdown(getFaqsForService(faqs, service.key), locale),
+    ...bulletList(
+      "Sources",
+      (service.sources ?? []).map(({ label, url }) => `[${label}](${url})`),
+    ),
+    `Last reviewed: ${service.lastReviewed}`,
   ].join("\n\n");
 }
 

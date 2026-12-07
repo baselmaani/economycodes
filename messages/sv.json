@@ -80,7 +80,9 @@
     "processTitle": "Så går det till",
     "prepareTitle": "Förbered gärna",
     "ctaQuestion": "Vill du komma igång?",
-    "relatedServicesTitle": "Relaterade tjänster"
+    "relatedServicesTitle": "Relaterade tjänster",
+    "sourcesTitle": "Källor",
+    "reviewedBy": "Granskad av"
   },
   "digital": {
     "eyebrow": "Digital marknadsföring",

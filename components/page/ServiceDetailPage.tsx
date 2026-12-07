@@ -117,7 +117,10 @@ export async function ServiceDetailPage({
         url={canonicalUrl}
         breadcrumb
         mainEntity={`${canonicalUrl}#service`}
-        lastReviewed={service.lastReviewed}
+        // lastReviewed names Hadi as reviewer: only the accounting pages.
+        lastReviewed={
+          offeringKey === "redovisning" ? service.lastReviewed : undefined
+        }
       />
 
       <PageHero
@@ -276,6 +279,27 @@ export async function ServiceDetailPage({
             return null;
           })}
         </section>
+        {service.sources?.length ? (
+          <section className="mt-10">
+            <h2 className="text-xl font-semibold">{s("sourcesTitle")}</h2>
+            <ul className="mt-2 flex flex-col">
+              {service.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    // The authorities' pages are in Swedish.
+                    lang="sv"
+                    className="text-primary inline-flex min-h-11 items-center text-sm font-medium hover:underline"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </Container>
 
       <div className="mt-12">
@@ -356,6 +380,18 @@ export async function ServiceDetailPage({
         )}
 
         <p className="text-muted-foreground mt-10 mb-16 text-xs">
+          {/* The accounting pages state rules and deadlines that Hadi, as
+              the authorized consultant, checks; the JSON-LD names him as
+              reviewedBy too. */}
+          {offeringKey === "redovisning" && (
+            <>
+              {s("reviewedBy")}{" "}
+              <Link href="/om-hadi" className="underline underline-offset-2">
+                {person.name}
+              </Link>
+              {" · "}
+            </>
+          )}
           {t("lastReviewed")}: {service.lastReviewed}
         </p>
       </Container>
