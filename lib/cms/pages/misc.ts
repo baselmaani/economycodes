@@ -8,13 +8,13 @@ export const servicesOverviewPage = definePage({
   routeKey: "/tjanster",
   seo: {
     title: {
-      sv: "Redovisningsbyrå för småföretag i hela Sverige",
-      en: "Accounting firm for small businesses in Sweden",
-      ar: "مكتب محاسبة للشركات الصغيرة في السويد",
+      sv: "Redovisningstjänster för företag i Sverige",
+      en: "Accounting services for businesses in Sweden",
+      ar: "خدمات محاسبية للشركات في السويد",
     },
     description: {
       sv: "Srf-auktoriserad redovisningsbyrå för småföretag: bokföring, lön, moms, bokslut och deklaration. Digitalt i hela Sverige, kontor i Mellerud och Trollhättan.",
-      en: "Srf-authorized accounting firm for small businesses: bookkeeping, payroll, VAT, annual accounts and tax returns. Digital across Sweden, in English and Arabic too.",
+      en: "Bookkeeping, payroll, VAT, annual accounts and tax returns from an Srf-authorized accounting firm. Digital across Sweden, in English and Arabic too.",
       ar: "مكتب محاسبة معتمد من Srf للشركات الصغيرة: مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية، رقميًا في كل السويد وبالعربية.",
     },
   },

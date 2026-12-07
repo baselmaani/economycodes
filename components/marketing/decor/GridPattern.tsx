@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -5,7 +7,9 @@ import { cn } from "@/lib/utils";
  * presentational (aria-hidden), no data, no layout impact.
  */
 export function GridPattern({ className }: { className?: string }) {
-  const id = "eco-grid-pattern";
+  // Unique per instance: with a fixed id, a second grid on the page resolved
+  // url(#…) to the first one's pattern (and its colour).
+  const id = `eco-grid-${useId().replace(/:/g, "")}`;
 
   return (
     <svg

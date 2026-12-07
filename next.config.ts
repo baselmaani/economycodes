@@ -38,6 +38,18 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      {
+        // Site images in public/media. next/image passes this max-age on to
+        // its optimized copies; without it they were revalidated on every
+        // view. A replaced file shows within a week.
+        source: "/media/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+      },
     ];
   },
 };

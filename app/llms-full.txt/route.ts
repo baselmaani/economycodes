@@ -6,10 +6,9 @@ import { getFaqsForService } from "@/lib/related-content";
 import {
   getArticleAlternateLinks,
   getServiceAlternateLinks,
-  servicesList,
 } from "@/lib/routes";
+import { getIndexablePages } from "@/lib/seo/indexable";
 import {
-  getPublishedArticles,
   getServiceContent,
   getSoftwareOverviewContent,
   getSoftwareSubpageContent,
@@ -164,13 +163,15 @@ function softwareSection(
  * per language, so answer engines can quote the site without crawling it.
  */
 export async function GET() {
-  const [services, articles, faqs, software] = await Promise.all([
-    Promise.all(servicesList.map((service) => getServiceContent(service))),
-    getPublishedArticles(),
+  const indexable = await getIndexablePages();
+  const [services, faqs, software] = await Promise.all([
+    Promise.all(
+      indexable.services.map((service) => getServiceContent(service)),
+    ),
     getFaqs(),
     loadSoftware(),
   ]);
-  const indexedArticles = articles.filter((article) => !article.seo.noindex);
+  const indexedArticles = indexable.articles;
   const generalFaqs = faqs.filter(
     (faq) => faq.scope === "global" || faq.scope === "digital",
   );
@@ -192,6 +193,9 @@ export async function GET() {
   return new Response(body, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      // The whole site's text in one file: answer engines may fetch it, but
+      // it must not compete with the pages themselves in search results.
+      "X-Robots-Tag": "noindex",
     },
   });
 }

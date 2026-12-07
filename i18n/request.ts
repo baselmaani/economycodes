@@ -11,6 +11,8 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
+    // Dates are Swedish dates (deadlines, publish dates), wherever the server runs.
+    timeZone: "Europe/Stockholm",
     messages: (await import(`../messages/${locale}.json`)).default,
   };
 });

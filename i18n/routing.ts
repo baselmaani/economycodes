@@ -28,6 +28,9 @@ export const routing = defineRouting({
     mode: "as-needed",
   },
   localeDetection: false,
+  // Nothing reads a remembered locale (detection is off), so the cookie only
+  // added a Set-Cookie to every page and a config object to every link.
+  localeCookie: false,
   // next-intl's hreflang `Link` header reuses the current [slug] value for
   // every language, which is another language's slug on detail pages. The
   // <link rel="alternate"> tags from buildMetadata() are the one source.

@@ -19,8 +19,8 @@ import type { Benefit, ProcessStep } from "./home";
  */
 export const digitalMeta = {
   title: {
-    sv: "Digital marknadsföring för småföretag i Sverige",
-    en: "Digital marketing for small businesses in Sweden",
+    sv: "Digital marknadsföring för företag i Sverige",
+    en: "Digital marketing for businesses in Sweden",
     ar: "التسويق الرقمي للشركات الصغيرة في السويد",
   } satisfies Localized<string>,
   description: {

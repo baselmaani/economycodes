@@ -22,7 +22,9 @@ export function getArticleSlug(
 
 /**
  * The languages an article actually exists in. Swedish always does; English
- * and Arabic only when both the title and the body are translated. A
+ * and Arabic only when the title, excerpt and body are all translated (the
+ * excerpt is the meta description, which would otherwise fall back to
+ * Swedish). A
  * language without a translation has no page, so it must stay out of the
  * sitemap, hreflang and the language switcher instead of serving the Swedish
  * text under another language's URL.
@@ -31,6 +33,7 @@ export function getArticleLocales(article: TranslatableArticle): AppLocale[] {
   return routing.locales.filter((locale) => {
     if (locale === routing.defaultLocale) return true;
     if (!article.title[locale]?.trim()) return false;
+    if (!article.excerpt[locale]?.trim()) return false;
     return !article.body || Boolean(article.body[locale]?.length);
   });
 }

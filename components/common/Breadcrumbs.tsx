@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import type { StaticAppPathname } from "@/i18n/routing";
@@ -11,14 +12,18 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({
   items,
-  label = "Breadcrumb",
+  label,
 }: {
   items: BreadcrumbItem[];
-  /** Localized landmark name (messages nav.breadcrumb). */
+  /** Landmark name; defaults to messages nav.breadcrumb in the page's language. */
   label?: string;
 }) {
+  const t = useTranslations("nav");
   return (
-    <nav aria-label={label} className="not-prose text-muted-foreground text-sm">
+    <nav
+      aria-label={label ?? t("breadcrumb")}
+      className="not-prose text-muted-foreground text-sm"
+    >
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((item, index) => (
           <li key={index} className="flex items-center gap-1.5">

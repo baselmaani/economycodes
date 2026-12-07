@@ -147,10 +147,14 @@ describe("Redovisning hub", () => {
     }
   });
 
-  // The H1 ("Redovisningstjänster ...") is set in the dashboard and no longer
-  // carries the keyword; the <title> still targets it.
-  it("targets redovisningsbyrå in its Swedish title", () => {
-    const def = getPageDef("tjanster")!;
-    expect(def.seo!.title.sv.toLowerCase()).toContain("redovisningsbyrå");
+  // One page per search (keyword map): the homepage owns "auktoriserad
+  // redovisningsbyrå", the accounting hub "redovisningstjänster", so the two
+  // don't compete for the same query.
+  it("targets redovisningstjänster, leaving redovisningsbyrå to the homepage", () => {
+    const hub = getPageDef("tjanster")!.seo!.title.sv.toLowerCase();
+    const home = getPageDef("home")!.seo!.title.sv.toLowerCase();
+    expect(hub).toContain("redovisningstjänster");
+    expect(hub).not.toContain("redovisningsbyrå");
+    expect(home).toContain("redovisningsbyrå");
   });
 });

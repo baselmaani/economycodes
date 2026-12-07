@@ -34,6 +34,8 @@ export interface BuildMetadataOptions {
   };
 }
 
+const BRAND_AT_END = /Economy Codes\s*$/i;
+
 export function buildMetadata({
   locale,
   title,
@@ -57,7 +59,10 @@ export function buildMetadata({
       ];
 
   return {
-    title,
+    // The layout's template appends " | Economy Codes"; a title that already
+    // ends with the brand (typed in the dashboard, or "… med Economy Codes")
+    // is used as is instead of naming the brand twice.
+    title: BRAND_AT_END.test(title) ? { absolute: title } : title,
     description,
     alternates: {
       canonical,

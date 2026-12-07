@@ -87,3 +87,35 @@ for (const locale of ["sv", "en", "ar"] as const) {
     }
   });
 }
+
+test.describe("social preview images", () => {
+  // Regression: "/en/tjanster/opengraph-image" was read as a service slug
+  // and redirected, so shared links had no preview on the en/ar hubs.
+  for (const path of [
+    "/en/services",
+    "/ar/الخدمات",
+    "/en/digital-marketing-agency-sweden",
+    "/ar/تطوير-البرمجيات",
+  ]) {
+    test(`og:image of ${path} is served directly`, async ({ request }) => {
+      const html = await (await request.get(encodeURI(path))).text();
+      const image = html.match(
+        /<meta property="og:image" content="([^"]+)"/,
+      )?.[1];
+      expect(image, "og:image").toBeTruthy();
+      const res = await request.get(new URL(image!).pathname, {
+        maxRedirects: 0,
+      });
+      expect(res.status(), image).toBe(200);
+      expect(res.headers()["content-type"]).toContain("image/png");
+    });
+  }
+});
+
+test("llms files are fetchable but not indexable", async ({ request }) => {
+  for (const path of ["/llms.txt", "/llms-full.txt"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    expect(res.headers()["x-robots-tag"], path).toBe("noindex");
+  }
+});

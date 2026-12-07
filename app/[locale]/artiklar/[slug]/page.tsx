@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -197,6 +198,18 @@ export default async function ArticlePage({
             </>
           )}
         </p>
+        {article.coverImage && (
+          <div className="not-prose relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl">
+            <Image
+              src={article.coverImage.src}
+              alt={getLocalized(article.coverImage.alt, locale)}
+              fill
+              priority
+              sizes="(min-width: 768px) 720px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
         {body && <ArticleBody blocks={getLocalized(body, locale)} />}
       </Reveal>
       {sources.length > 0 && (

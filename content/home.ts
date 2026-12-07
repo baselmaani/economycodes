@@ -10,14 +10,14 @@ import type { Localized } from "./types";
 
 export const homeMeta = {
   title: {
-    sv: "Redovisning, bokföringsprogram och marknadsföring | Economy Codes",
-    en: "Accounting, accounting software and marketing | Economy Codes",
-    ar: "المحاسبة وبرنامج المحاسبة والتسويق | Economy Codes",
+    sv: "Auktoriserad redovisningsbyrå i Sverige | Economy Codes",
+    en: "Authorized accounting firm in Sweden | Economy Codes",
+    ar: "مكتب محاسبة معتمد في السويد | Economy Codes",
   } satisfies Localized<string>,
   description: {
-    sv: "Srf-auktoriserad redovisningsbyrå med eget bokföringsprogram och digital marknadsföring. Vi sköter ekonomin åt dig – eller så bokför du själv i vårt program.",
-    en: "Srf-authorized accounting firm with its own accounting software and digital marketing. We handle your books for you – or you do them yourself in our software.",
-    ar: "مكتب محاسبة معتمد من Srf لديه برنامج محاسبة خاص وخدمات تسويق رقمي. نتولى حساباتك نيابةً عنك، أو تمسك دفاترك بنفسك في برنامجنا.",
+    sv: "Srf-auktoriserad redovisningsbyrå för småföretag i hela Sverige: bokföring, lön, moms och bokslut. Kontor i Trollhättan och Mellerud, service även på arabiska.",
+    en: "Srf-authorized accounting firm for small businesses across Sweden: bookkeeping, payroll, VAT and annual accounts. Offices in Trollhättan and Mellerud.",
+    ar: "مكتب محاسبة معتمد من Srf للشركات الصغيرة في كل السويد: مسك الدفاتر والرواتب وضريبة القيمة المضافة (moms) والحسابات الختامية، بالعربية والسويدية.",
   } satisfies Localized<string>,
 };
 

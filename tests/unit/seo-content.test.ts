@@ -6,6 +6,7 @@ import { faqs } from "@/content/faqs";
 import { locationPages } from "@/content/location-pages";
 import { locations } from "@/content/locations";
 import { services } from "@/content/services";
+import { pageDefs } from "@/lib/cms/pages";
 import {
   getRelatedArticlesForService,
   getRelatedServicesForArticle,
@@ -124,5 +125,44 @@ describe("related content", () => {
         article.id,
       ).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("dashboard page defaults", () => {
+  // Every page with its own URL: title as shown in results (with the layout's
+  // " | Economy Codes" unless the title is absolute) and description length.
+  const pages = pageDefs.filter((page) => page.seo);
+  const MAX_TITLE = 60;
+
+  it("keeps default titles within search-result limits", () => {
+    const tooLong: string[] = [];
+    for (const page of pages) {
+      for (const locale of LOCALES) {
+        const title = page.seo!.title[locale];
+        if (!title) continue;
+        const shown =
+          page.seo!.absoluteTitle || /Economy Codes\s*$/.test(title)
+            ? title
+            : `${title} | Economy Codes`;
+        if (shown.length > MAX_TITLE) {
+          tooLong.push(`${page.key}.${locale} (${shown.length}): ${shown}`);
+        }
+      }
+    }
+    expect(tooLong).toEqual([]);
+  });
+
+  it("keeps default descriptions between 70 and 160 characters", () => {
+    const outside: string[] = [];
+    for (const page of pages) {
+      for (const locale of LOCALES) {
+        const description = page.seo!.description[locale];
+        if (!description) continue;
+        if (description.length < 70 || description.length > 160) {
+          outside.push(`${page.key}.${locale} (${description.length})`);
+        }
+      }
+    }
+    expect(outside).toEqual([]);
   });
 });

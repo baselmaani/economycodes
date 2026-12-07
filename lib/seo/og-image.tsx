@@ -1,5 +1,6 @@
 import { localePathPrefix, type AppLocale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
+import { getAbsoluteUrl } from "@/lib/routes";
 import { getServiceRoute, getServiceSlug } from "@/lib/service-lookup";
 import type { Service } from "@/content/types";
 
@@ -38,28 +39,32 @@ export function getServiceOgImageUrl(
   ).toString();
 }
 
+/**
+ * Absolute URL of a hub page's own opengraph-image route, under the hub's
+ * localized pathname ("/en/services/opengraph-image"). Hubs with a [slug]
+ * child can't use the internal segment like the builders above: next-intl
+ * reads "/en/tjanster/opengraph-image" as a service slug and redirects it.
+ */
+function getHubOgImageUrl(
+  hub: "/tjanster" | "/digital-marknadsforing" | "/systemutveckling",
+  locale: AppLocale,
+): string {
+  return `${getAbsoluteUrl(hub, locale)}/opengraph-image`;
+}
+
 /** Absolute URL of the services listing page's own opengraph-image route. */
 export function getServicesListOgImageUrl(locale: AppLocale): string {
-  const prefix = localePathPrefix(locale);
-  return new URL(`${prefix}/tjanster/opengraph-image`, siteUrl).toString();
+  return getHubOgImageUrl("/tjanster", locale);
 }
 
 /** Absolute URL of the digital marketing hub page's own opengraph-image route. */
 export function getDigitalMarketingOgImageUrl(locale: AppLocale): string {
-  const prefix = localePathPrefix(locale);
-  return new URL(
-    `${prefix}/digital-marknadsforing/opengraph-image`,
-    siteUrl,
-  ).toString();
+  return getHubOgImageUrl("/digital-marknadsforing", locale);
 }
 
 /** Absolute URL of the software development hub page's own opengraph-image route. */
 export function getDevelopmentOgImageUrl(locale: AppLocale): string {
-  const prefix = localePathPrefix(locale);
-  return new URL(
-    `${prefix}/systemutveckling/opengraph-image`,
-    siteUrl,
-  ).toString();
+  return getHubOgImageUrl("/systemutveckling", locale);
 }
 
 /**

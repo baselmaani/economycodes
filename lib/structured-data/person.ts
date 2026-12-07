@@ -25,7 +25,7 @@ export function buildPersonJsonLd(
     ...(person.photo && {
       image: absoluteUrl(person.photo.src),
     }),
-    sameAs: [person.socials.facebook],
+    sameAs: [person.socials.facebook].filter(Boolean),
     knowsLanguage: AVAILABLE_LANGUAGES,
     worksFor: orgRef,
     hasCredential: [

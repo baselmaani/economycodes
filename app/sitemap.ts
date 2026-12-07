@@ -1,23 +1,14 @@
 import type { MetadataRoute } from "next";
 
-import { routing, type StaticAppPathname } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
 import {
   type PartialAlternateLinks,
   getAlternateLinks,
   getArticleAlternateLinks,
   getLocationAlternateLinks,
   getServiceAlternateLinks,
-  locationPages,
-  servicesList,
 } from "@/lib/routes";
-import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
-import { locationPageKey, servicePageKey } from "@/lib/cms/pages";
-import { liveSoftwarePages } from "@/content/software";
-
-/** Pages set to noindex in the admin dashboard are left out of the sitemap. */
-async function isNoindex(pageKey: string): Promise<boolean> {
-  return (await getPageContent(pageKey)).seo.noindex;
-}
+import { STATIC_ROUTES, getIndexablePages } from "@/lib/seo/indexable";
 
 // Bumped whenever a static (non-content-dated) page's copy changes materially.
 const STATIC_LAST_MODIFIED = "2026-12-06";
@@ -43,42 +34,14 @@ function localizedEntries(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticEntries: StaticAppPathname[] = [
-    "/",
-    "/tjanster",
-    "/digital-marknadsforing",
-    "/systemutveckling",
-    "/om-hadi",
-    "/kontakt",
-    "/artiklar",
-    "/integritetspolicy",
-    "/cookies",
-    "/villkor",
-  ];
-
-  const staticNoindex = await Promise.all(
-    staticEntries.map((href) =>
-      isNoindex(href === "/" ? "home" : href.slice(1)),
-    ),
+  const indexable = await getIndexablePages();
+  const indexedStatic = STATIC_ROUTES.filter((href) =>
+    indexable.staticRoutes.has(href),
   );
-  const indexedStatic = staticEntries.filter((_, i) => !staticNoindex[i]);
-  const serviceNoindex = await Promise.all(
-    servicesList.map((service) => isNoindex(servicePageKey(service.key))),
-  );
-  const indexedServices = servicesList.filter((_, i) => !serviceNoindex[i]);
-  const locationNoindex = await Promise.all(
-    locationPages.map((page) => isNoindex(locationPageKey(page.locationId))),
-  );
-  const indexedLocations = locationPages.filter((_, i) => !locationNoindex[i]);
-  // Pending software pages are never listed, whatever their CMS setting.
-  const softwarePages = liveSoftwarePages();
-  const softwareNoindex = await Promise.all(
-    softwarePages.map((page) => isNoindex(page.cmsKey)),
-  );
-  const indexedSoftware = softwarePages.filter((_, i) => !softwareNoindex[i]);
-  const articles = (await getPublishedArticles()).filter(
-    (article) => !article.seo.noindex,
-  );
+  const indexedLocations = indexable.locations;
+  const indexedServices = indexable.services;
+  const indexedSoftware = indexable.software;
+  const articles = indexable.articles;
 
   const staticUrls = indexedStatic.flatMap((href) =>
     localizedEntries(getAlternateLinks(href), STATIC_LAST_MODIFIED),

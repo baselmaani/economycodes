@@ -19,13 +19,13 @@ import type { Benefit, ProcessStep } from "./home";
  */
 export const developmentMeta = {
   title: {
-    sv: "Systemutveckling, appar och SaaS för företag i Sverige",
-    en: "Software, app and SaaS development for businesses in Sweden",
-    ar: "تطوير الأنظمة والتطبيقات ومنصات SaaS للشركات في السويد",
+    sv: "Systemutveckling och appar för företag",
+    en: "Software and app development in Sweden",
+    ar: "تطوير الأنظمة والتطبيقات للشركات في السويد",
   } satisfies Localized<string>,
   description: {
-    sv: "Systemutveckling för företag i Sverige: skräddarsydda system, SaaS-produkter, mobilappar för iOS och Android och UI/UX-design – från en byrå som också är redovisningsbyrå.",
-    en: "Software development for businesses in Sweden: custom systems, SaaS products, iOS and Android apps and UI/UX design – from a firm that is also an accounting firm.",
+    sv: "Systemutveckling för företag i Sverige: skräddarsydda system, SaaS, appar för iOS och Android och UI/UX-design – från en byrå som också är redovisningsbyrå.",
+    en: "Software development for businesses in Sweden: custom systems, SaaS, iOS and Android apps and UI/UX design – from a firm that is also an accounting firm.",
     ar: "تطوير البرمجيات للشركات في السويد: أنظمة مخصصة ومنتجات SaaS وتطبيقات iOS وAndroid وتصميم UI/UX – من شركة هي أيضًا مكتب محاسبة.",
   } satisfies Localized<string>,
 };

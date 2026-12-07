@@ -11,12 +11,12 @@ import {
   getArticleAlternateLinks,
   getLocationAlternateLinks,
   getServiceAlternateLinks,
-  locationPages,
-  servicesList,
 } from "@/lib/routes";
-import { getPublishedArticles, type CmsArticle } from "@/lib/cms/content";
 import { LLMS_FULL_URL, llmsIntro } from "@/lib/llms";
-import { liveSoftwarePages } from "@/content/software";
+import {
+  getIndexablePages,
+  type IndexableStaticRoute,
+} from "@/lib/seo/indexable";
 
 // Regenerated hourly so articles published from the dashboard show up
 // without a rebuild.
@@ -79,14 +79,22 @@ const LABELS: Record<
   },
 };
 
-function buildLocaleSection(locale: AppLocale, articles: CmsArticle[]): string {
+type Indexable = Awaited<ReturnType<typeof getIndexablePages>>;
+
+/** Noindexed pages are left out here, as in the sitemap. */
+function buildLocaleSection(locale: AppLocale, indexable: Indexable): string {
   const t = LABELS[locale];
   const lines: string[] = [`## ${t.heading}`, ""];
+  const link = (label: string, href: IndexableStaticRoute, indent = "") => {
+    if (indexable.staticRoutes.has(href)) {
+      lines.push(`${indent}- [${label}](${getAbsoluteUrl(href, locale)})`);
+    }
+  };
 
-  lines.push(`- [${t.home}](${getAbsoluteUrl("/", locale)})`);
+  link(t.home, "/");
 
   const pushServiceLinks = (offering: ServiceOfferingKey) => {
-    for (const service of servicesList) {
+    for (const service of indexable.services) {
       if (getServiceOffering(service.key) !== offering) continue;
       const name = getLocalized(service.name, locale);
       const url = getServiceAlternateLinks(service)[locale];
@@ -95,40 +103,32 @@ function buildLocaleSection(locale: AppLocale, articles: CmsArticle[]): string {
     }
   };
 
-  lines.push(`- [${t.services}](${getAbsoluteUrl("/tjanster", locale)})`);
+  link(t.services, "/tjanster");
   pushServiceLinks("redovisning");
 
-  lines.push(
-    `- [${t.digital}](${getAbsoluteUrl("/digital-marknadsforing", locale)})`,
-  );
+  link(t.digital, "/digital-marknadsforing");
   pushServiceLinks("marknadsforing");
 
-  lines.push(
-    `- [${getLocalized(offerings.utveckling.label, locale)}](${getAbsoluteUrl("/systemutveckling", locale)})`,
-  );
+  link(getLocalized(offerings.utveckling.label, locale), "/systemutveckling");
   pushServiceLinks("utveckling");
 
   // Accounting software: live pages only (pending pages stay out).
-  const [softwareHub, ...softwareSubpages] = liveSoftwarePages();
-  lines.push(
-    `- [${getLocalized(softwareHub.navLabel, locale)}](${getAbsoluteUrl(softwareHub.route, locale)}): ${getLocalized(softwareHub.summary, locale)}`,
-  );
-  for (const page of softwareSubpages) {
+  indexable.software.forEach((page, i) => {
     lines.push(
-      `  - [${getLocalized(page.navLabel, locale)}](${getAbsoluteUrl(page.route, locale)}): ${getLocalized(page.summary, locale)}`,
+      `${i === 0 ? "" : "  "}- [${getLocalized(page.navLabel, locale)}](${getAbsoluteUrl(page.route, locale)}): ${getLocalized(page.summary, locale)}`,
     );
-  }
+  });
 
-  lines.push(`- [${t.about}](${getAbsoluteUrl("/om-hadi", locale)})`);
-  lines.push(`- [${t.contact}](${getAbsoluteUrl("/kontakt", locale)})`);
-  for (const page of locationPages) {
+  link(t.about, "/om-hadi");
+  link(t.contact, "/kontakt");
+  for (const page of indexable.locations) {
     const title = getLocalized(page.title, locale);
     const url = getLocationAlternateLinks(page)[locale];
     lines.push(`  - [${title}](${url}): ${getLocalized(page.intro, locale)}`);
   }
 
-  lines.push(`- [${t.insights}](${getAbsoluteUrl("/artiklar", locale)})`);
-  for (const article of articles.filter((a) => !a.seo.noindex)) {
+  link(t.insights, "/artiklar");
+  for (const article of indexable.articles) {
     // An article that isn't translated into this language has no page here.
     const url = getArticleAlternateLinks(article)[locale];
     if (!url) continue;
@@ -136,19 +136,17 @@ function buildLocaleSection(locale: AppLocale, articles: CmsArticle[]): string {
   }
 
   lines.push(`- ${t.legal}:`);
-  lines.push(
-    `  - [${t.privacy}](${getAbsoluteUrl("/integritetspolicy", locale)})`,
-  );
-  lines.push(`  - [${t.cookies}](${getAbsoluteUrl("/cookies", locale)})`);
-  lines.push(`  - [${t.terms}](${getAbsoluteUrl("/villkor", locale)})`);
+  link(t.privacy, "/integritetspolicy", "  ");
+  link(t.cookies, "/cookies", "  ");
+  link(t.terms, "/villkor", "  ");
 
   return lines.join("\n");
 }
 
 export async function GET() {
-  const articles = await getPublishedArticles();
+  const indexable = await getIndexablePages();
   const sections = routing.locales
-    .map((locale) => buildLocaleSection(locale, articles))
+    .map((locale) => buildLocaleSection(locale, indexable))
     .join("\n\n");
 
   const body = `${await llmsIntro()}
@@ -163,6 +161,8 @@ ${sections}
   return new Response(body, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      // For answer engines to fetch, not a page to show in search results.
+      "X-Robots-Tag": "noindex",
     },
   });
 }
