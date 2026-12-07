@@ -102,6 +102,11 @@ export const routing = defineRouting({
       en: "/accounting-software/integrations/ai-mcp",
       ar: "/برنامج-محاسبة/التكاملات/ai-mcp",
     },
+    "/redovisningsbyra": {
+      sv: "/redovisningsbyra",
+      en: "/accounting-firm",
+      ar: "/مكتب-محاسبة",
+    },
     "/redovisningsbyra/[slug]": {
       sv: "/redovisningsbyra/[slug]",
       en: "/accounting-firm/[slug]",

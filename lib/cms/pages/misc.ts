@@ -1,4 +1,10 @@
 import { accountingHero } from "@/content/accounting";
+import {
+  swedenHubBody,
+  swedenHubFaqs,
+  swedenHubSeo,
+  swedenHubText,
+} from "@/content/sweden-hub";
 import { definePage, message } from "./types";
 
 export const servicesOverviewPage = definePage({
@@ -110,6 +116,73 @@ export const articlesPage = definePage({
         en: "Guides to accounting, tax and marketing in Sweden",
         ar: "مقالات عن المحاسبة والضرائب والتسويق في السويد",
       },
+    },
+  ],
+});
+
+export const swedenHubPage = definePage({
+  key: "redovisningsbyra",
+  label: "Redovisningsbyrå i hela Sverige (hub)",
+  group: "Pages",
+  routeKey: "/redovisningsbyra",
+  updated: "2026-12-07",
+  seo: swedenHubSeo,
+  sections: [
+    { key: "hero", label: "Heading and intro" },
+    { key: "body", label: "Body text" },
+    { key: "directory", label: "Counties and municipalities" },
+    { key: "faq", label: "FAQ" },
+  ],
+  text: [
+    {
+      key: "heading",
+      label: "Page heading (H1)",
+      kind: "text",
+      section: "hero",
+      default: swedenHubText.heading,
+    },
+    {
+      key: "intro",
+      label: "Intro under the heading (answers what the firm does)",
+      kind: "textarea",
+      section: "hero",
+      default: swedenHubText.intro,
+    },
+    {
+      key: "directoryTitle",
+      label: "Heading",
+      kind: "text",
+      section: "directory",
+      default: swedenHubText.directoryTitle,
+    },
+    {
+      key: "directoryLead",
+      label: "Text under the heading",
+      kind: "textarea",
+      section: "directory",
+      hint: "The list itself comes from SCB (content/municipalities.ts).",
+      default: swedenHubText.directoryLead,
+    },
+  ],
+  collections: [
+    {
+      key: "faqs",
+      label: "Questions",
+      itemLabel: "Question",
+      section: "faq",
+      fields: [
+        { key: "question", label: "Question", kind: "text" },
+        { key: "answer", label: "Answer", kind: "textarea" },
+      ],
+      default: swedenHubFaqs,
+    },
+  ],
+  blocks: [
+    {
+      key: "body",
+      label: "Body text",
+      section: "body",
+      default: swedenHubBody,
     },
   ],
 });

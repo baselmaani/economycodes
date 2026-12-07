@@ -12,6 +12,7 @@ import { FacebookIcon } from "@/components/icons/FacebookIcon";
 import { getLocalized } from "@/lib/i18n-content";
 import { getBusiness, getLocations } from "@/lib/cms/site";
 import { locationPages } from "@/content/location-pages";
+import { swedenHubSeo } from "@/content/sweden-hub";
 import { getLocationSlug } from "@/lib/routes";
 import { localeNames } from "@/i18n/locale-names";
 import { footerLegalNav, footerNav } from "@/content/nav";
@@ -107,6 +108,14 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href="/redovisningsbyra"
+                  className={`${TAP} font-medium text-white/90 hover:text-white`}
+                >
+                  {getLocalized(swedenHubSeo.title, locale)}
+                </Link>
+              </li>
             </ul>
           </div>
 

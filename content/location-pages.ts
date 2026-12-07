@@ -13,6 +13,8 @@ import type { ContentBlock, Faq, Localized } from "./types";
 export interface LocationPage {
   /** Matches Location.id in content/locations.ts. */
   locationId: string;
+  /** SCB code of the office's municipality (content/municipalities.ts). */
+  municipalityCode: string;
   slug: Localized<string>;
   /** City as written in running text per locale. */
   cityName: Localized<string>;
@@ -44,6 +46,7 @@ const SERVICE_KEYS = [
 export const locationPages: LocationPage[] = [
   {
     locationId: "trollhattan",
+    municipalityCode: "1488",
     slug: { sv: "trollhattan", en: "trollhattan", ar: "ترولهتان" },
     cityName: { sv: "Trollhättan", en: "Trollhättan", ar: "ترولهتان" },
     metaTitle: {
@@ -294,6 +297,7 @@ export const locationPages: LocationPage[] = [
   },
   {
     locationId: "mellerud",
+    municipalityCode: "1461",
     slug: { sv: "mellerud", en: "mellerud", ar: "ميلرود" },
     cityName: { sv: "Mellerud", en: "Mellerud", ar: "ميلرود" },
     metaTitle: {

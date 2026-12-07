@@ -15,6 +15,7 @@ import { servicesList } from "@/content/services";
 export const STATIC_ROUTES = [
   "/",
   "/tjanster",
+  "/redovisningsbyra",
   "/digital-marknadsforing",
   "/systemutveckling",
   "/om-hadi",

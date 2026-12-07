@@ -133,6 +133,7 @@ export async function Header({ locale }: { locale: AppLocale }) {
                   params: { slug: getLocationSlug(locale, page) },
                 },
               })),
+              allSwedenLabel: tNav("allSweden"),
               insightsLabel: tNav("insights"),
             }}
             flatMenus={flatMenus.map((menu, index) => ({

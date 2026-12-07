@@ -1,5 +1,10 @@
 import { aboutPage } from "./about";
-import { contactPage, articlesPage, servicesOverviewPage } from "./misc";
+import {
+  contactPage,
+  articlesPage,
+  servicesOverviewPage,
+  swedenHubPage,
+} from "./misc";
 import { developmentPage } from "./development";
 import { digitalPage } from "./digital";
 import { homePage } from "./home";
@@ -24,6 +29,7 @@ export const pageDefs: PageDef[] = [
   homePage,
   aboutPage,
   servicesOverviewPage,
+  swedenHubPage,
   digitalPage,
   developmentPage,
   ...softwarePageDefs,

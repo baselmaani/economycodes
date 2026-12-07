@@ -30,6 +30,7 @@ import { FaqBlock } from "@/components/page/FaqBlock";
 import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
 import { PageHero } from "@/components/page/PageHero";
 import { accountingHero } from "@/content/accounting";
+import { swedenHubText } from "@/content/sweden-hub";
 import { offerings } from "@/content/offerings";
 import { getLocations } from "@/lib/cms/site";
 
@@ -143,6 +144,10 @@ export default async function LocationPage({
               {
                 label: getLocalized(offering.label, locale),
                 routeKey: offering.route,
+              },
+              {
+                label: getLocalized(swedenHubText.heading, locale),
+                routeKey: "/redovisningsbyra",
               },
               { label: title },
             ]}

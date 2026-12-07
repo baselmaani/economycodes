@@ -41,6 +41,8 @@ export interface DesktopNavProps {
       label: string;
       href: { pathname: "/redovisningsbyra/[slug]"; params: { slug: string } };
     }[];
+    /** Link text for /redovisningsbyra, the all-of-Sweden page. */
+    allSwedenLabel: string;
     insightsLabel: string;
   };
   /** Marketing and development: one flat dropdown of services each. */
@@ -151,6 +153,16 @@ export function DesktopNav({
                     {office.label}
                   </NavigationMenuLink>
                 ))}
+                <NavigationMenuLink
+                  render={
+                    <Link
+                      href="/redovisningsbyra"
+                      className="text-foreground/80 hover:text-primary rounded-md px-2 py-1 text-xs font-medium"
+                    />
+                  }
+                >
+                  {accounting.allSwedenLabel}
+                </NavigationMenuLink>
                 <NavigationMenuLink
                   render={
                     <Link
