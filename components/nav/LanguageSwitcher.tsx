@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import NextLink from "next/link";
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Globe } from "lucide-react";
 
@@ -54,6 +55,30 @@ function readAlternate(target: AppLocale): string | null {
   return `${url.pathname}${window.location.search}${window.location.hash}`;
 }
 
+/**
+ * Resolves once the page's hreflang alternates are in the head. Right after a
+ * client-side navigation the new page's metadata arrives a moment after its
+ * content, and the head briefly has none.
+ */
+function whenAlternatesReady(timeoutMs = 1500): Promise<void> {
+  const ready = () =>
+    document.head.querySelector('link[rel="alternate"][hreflang]') !== null;
+  if (ready()) return Promise.resolve();
+  return new Promise((resolve) => {
+    const observer = new MutationObserver(() => {
+      if (!ready()) return;
+      observer.disconnect();
+      clearTimeout(timer);
+      resolve();
+    });
+    const timer = setTimeout(() => {
+      observer.disconnect();
+      resolve();
+    }, timeoutMs);
+    observer.observe(document.head, { childList: true, subtree: true });
+  });
+}
+
 /** All alternates as one string, so the snapshot compares by value. */
 function readAlternates(): string {
   return JSON.stringify(routing.locales.map(readAlternate));
@@ -94,9 +119,27 @@ export function LanguageSwitcher() {
     ]),
   ) as Hrefs;
 
+  const router = useRouter();
+
   function close() {
     setOpen(false);
     setOpenedAlternates(null);
+  }
+
+  /**
+   * The rendered href serves crawlers and new tabs. A plain click follows the
+   * alternate the head holds once the page's metadata is in, which after a
+   * client-side navigation can be a moment after the list was opened.
+   */
+  function onLinkClick(event: React.MouseEvent, code: AppLocale) {
+    close();
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    void whenAlternatesReady().then(() => {
+      router.push(readAlternate(code) ?? fallbackHref(pathname, code));
+    });
   }
 
   useEffect(() => {
@@ -157,7 +200,7 @@ export function LanguageSwitcher() {
               lang={code}
               prefetch={false}
               aria-current={code === locale ? "page" : undefined}
-              onClick={close}
+              onClick={(event) => onLinkClick(event, code)}
               className="hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:ring-ring flex min-h-11 items-center rounded-md px-3 text-sm outline-none focus-visible:ring-2 aria-[current=page]:font-semibold"
             >
               {localeNames[code]}
