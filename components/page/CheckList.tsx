@@ -1,4 +1,4 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/components/icons/lucide";
 
 import { cn } from "@/lib/utils";
 import type { LinkContext } from "@/lib/content/links";

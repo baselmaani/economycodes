@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Languages } from "lucide-react";
+import { Languages } from "@/components/icons/lucide";
 
 import { Link } from "@/i18n/navigation";
 import { getLocalized } from "@/lib/i18n-content";

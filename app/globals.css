@@ -114,6 +114,16 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Server-rendered lucide icons (components/icons/create-icon.tsx): the
+     attributes lucide-react puts on every <svg>, once. Utilities such as
+     fill-current or stroke-[1.5] still override them. */
+  .icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   body {
     @apply bg-background text-foreground;
   }

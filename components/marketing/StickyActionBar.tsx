@@ -1,4 +1,4 @@
-import { MessageCircle, Phone, Send } from "lucide-react";
+import { MessageCircle, Phone, Send } from "@/components/icons/lucide";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";

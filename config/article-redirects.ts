@@ -1,6 +1,6 @@
 import { routing, type AppLocale } from "../i18n/routing";
 import { servicesList } from "../content/services";
-import { getServiceOffering } from "../content/service-icons";
+import { getServiceOffering } from "../content/service-groups";
 import type { LegacyRedirect } from "./legacy-redirects";
 import { localizedPath } from "./service-redirects";
 

@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { ArrowDown, ArrowRight, LogIn } from "lucide-react";
+import { ArrowDown, ArrowRight, LogIn } from "@/components/icons/lucide";
 
 import type { AppLocale } from "@/i18n/routing";
 import { getInquiryHref } from "@/lib/contact-links";

@@ -1,4 +1,4 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/components/icons/lucide";
 
 import { getLocalized } from "@/lib/i18n-content";
 import { Container } from "@/components/layout/Container";

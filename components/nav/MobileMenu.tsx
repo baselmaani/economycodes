@@ -15,8 +15,8 @@ import {
   Phone,
   TrendingUp,
   UserRound,
-  type LucideIcon,
-} from "lucide-react";
+} from "@/components/icons/lucide";
+import type { IconComponent } from "@/components/icons/create-icon";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -51,7 +51,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const navIcons: Record<string, LucideIcon> = {
+const navIcons: Record<string, IconComponent> = {
   "/": Home,
   "/digital-marknadsforing": TrendingUp,
   "/artiklar": BookOpen,
@@ -72,7 +72,7 @@ function RowChevron() {
   );
 }
 
-function NavRowIcon({ icon: Icon }: { icon: LucideIcon }) {
+function NavRowIcon({ icon: Icon }: { icon: IconComponent }) {
   return (
     <span className="bg-secondary text-primary group-data-[active]:bg-primary group-data-[active]:text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors">
       <Icon size={16} aria-hidden="true" />

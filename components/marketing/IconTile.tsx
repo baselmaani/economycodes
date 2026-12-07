@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons/create-icon";
 
 import { cn } from "@/lib/utils";
 
@@ -21,7 +21,7 @@ export function IconTile({
   size = "default",
   className,
 }: {
-  icon: LucideIcon;
+  icon: IconComponent;
   tone?: keyof typeof tones;
   size?: keyof typeof sizes;
   className?: string;

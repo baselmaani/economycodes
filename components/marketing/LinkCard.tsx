@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "@/components/icons/lucide";
+import type { IconComponent } from "@/components/icons/create-icon";
 
 import { Link } from "@/i18n/navigation";
 import { IconTile } from "@/components/marketing/IconTile";
@@ -18,7 +19,7 @@ export function LinkCard({
   readMoreLabel,
 }: {
   href: ComponentProps<typeof Link>["href"];
-  icon: LucideIcon;
+  icon: IconComponent;
   title: string;
   text: string;
   readMoreLabel: string;

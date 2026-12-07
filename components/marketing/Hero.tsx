@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons/create-icon";
 import {
   ArrowDown,
   ArrowRight,
@@ -7,7 +7,7 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/icons/lucide";
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
@@ -29,7 +29,7 @@ export interface HeroEntry {
   label: string;
   /** Who does the work / who it's for, in a few words. */
   description: string;
-  icon: LucideIcon;
+  icon: IconComponent;
 }
 
 /**

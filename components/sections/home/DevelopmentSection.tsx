@@ -1,4 +1,4 @@
-import { ArrowRight, Code2 } from "lucide-react";
+import { ArrowRight, Code2 } from "@/components/icons/lucide";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";

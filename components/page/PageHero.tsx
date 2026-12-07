@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons/create-icon";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ export function PageHero({
   /** Shown under the breadcrumbs, e.g. a preview banner. */
   notice?: ReactNode;
   eyebrow?: string;
-  eyebrowIcon?: LucideIcon;
+  eyebrowIcon?: IconComponent;
   title: string;
   lead?: ReactNode;
   actions?: ReactNode;

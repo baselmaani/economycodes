@@ -1,10 +1,10 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons/create-icon";
 import {
   CheckCircle2,
   Globe2,
   MessagesSquare,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/icons/lucide";
 
 import type { Localized } from "./types";
 
@@ -257,7 +257,7 @@ export const processSteps: ProcessStep[] = [
 ];
 
 export interface Benefit {
-  icon: LucideIcon;
+  icon: IconComponent;
   title: Localized<string>;
   body: Localized<string>;
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp } from "@/components/icons/lucide";
 
 import type { AppLocale } from "@/i18n/routing";
 import { getAbsoluteUrl, getAlternateLinks } from "@/lib/routes";

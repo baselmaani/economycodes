@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Expand } from "lucide-react";
+import { Expand } from "@/components/icons/lucide";
 
 import type { AppLocale } from "@/i18n/routing";
 import { getLocalized } from "@/lib/i18n-content";

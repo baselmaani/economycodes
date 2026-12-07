@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { Phone } from "@/components/icons/lucide";
 import { getTranslations } from "next-intl/server";
 
 import type { ContactLinks } from "@/content/types";

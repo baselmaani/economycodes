@@ -3,7 +3,7 @@ import { servicesList } from "../content/services";
 import {
   getServiceOffering,
   type ServiceOfferingKey,
-} from "../content/service-icons";
+} from "../content/service-groups";
 import type { LegacyRedirect } from "./legacy-redirects";
 
 /**

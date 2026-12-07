@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight, Calculator, LayoutDashboard } from "lucide-react";
+import {
+  ArrowRight,
+  Calculator,
+  LayoutDashboard,
+} from "@/components/icons/lucide";
 
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";

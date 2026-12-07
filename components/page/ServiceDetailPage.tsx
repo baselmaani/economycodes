@@ -1,6 +1,11 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ClipboardCheck, FileCheck2, Info, Users } from "lucide-react";
+import {
+  ClipboardCheck,
+  FileCheck2,
+  Info,
+  Users,
+} from "@/components/icons/lucide";
 
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";

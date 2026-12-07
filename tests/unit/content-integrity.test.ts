@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { servicesList } from "@/content/services";
 import { faqs } from "@/content/faqs";
-import { serviceIcons } from "@/content/service-icons";
+import { serviceGroupOf, serviceIcons } from "@/content/service-icons";
 import { serviceMeta } from "@/content/service-meta";
 import { DIGITAL_HUB_FAQ_IDS, digitalAreas } from "@/content/digital-marketing";
 
@@ -104,7 +104,7 @@ describe("service content", () => {
 describe("digital marketing hub content", () => {
   it("places every digital service in exactly one hub area", () => {
     const digitalKeys = servicesList
-      .filter((s) => serviceIcons[s.key]?.group === "digital")
+      .filter((s) => serviceGroupOf[s.key] === "digital")
       .map((s) => s.key)
       .sort();
     const areaKeys = digitalAreas.flatMap((area) => area.serviceKeys).sort();

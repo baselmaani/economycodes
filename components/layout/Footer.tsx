@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "@/components/icons/lucide";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";

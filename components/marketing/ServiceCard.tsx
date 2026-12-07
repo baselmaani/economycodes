@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "@/components/icons/lucide";
+import type { IconComponent } from "@/components/icons/create-icon";
 
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -14,7 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 /** Oversized, low-opacity corner watermark for "lg" cards. Takes the icon as
  * a prop (rather than resolving it inline) so it can safely render it as JSX. */
-function CardWatermark({ icon: Icon }: { icon: LucideIcon }) {
+function CardWatermark({ icon: Icon }: { icon: IconComponent }) {
   return (
     <Icon
       aria-hidden="true"

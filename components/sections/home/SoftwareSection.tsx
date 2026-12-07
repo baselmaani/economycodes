@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons/create-icon";
 import {
   ArrowRight,
   BookOpenCheck,
@@ -6,7 +6,7 @@ import {
   FileText,
   Landmark,
   Users,
-} from "lucide-react";
+} from "@/components/icons/lucide";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
@@ -19,7 +19,7 @@ import { SoftwareScreenshot } from "@/components/software/SoftwareScreenshot";
 import type { SectionProps } from "../types";
 import { OfferingImage, OfferingSection } from "./OfferingSection";
 
-const FEATURE_ICONS: Partial<Record<SoftwarePageKey, LucideIcon>> = {
+const FEATURE_ICONS: Partial<Record<SoftwarePageKey, IconComponent>> = {
   fakturering: FileText,
   bokforing: BookOpenCheck,
   lon: Users,

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Clock } from "lucide-react";
+import { Clock } from "@/components/icons/lucide";
 
 import { getLocalized } from "@/lib/i18n-content";
 import { Container } from "@/components/layout/Container";

@@ -1,4 +1,4 @@
-import { Scale, Users } from "lucide-react";
+import { Scale, Users } from "@/components/icons/lucide";
 
 import { getLocalized } from "@/lib/i18n-content";
 import { Container } from "@/components/layout/Container";

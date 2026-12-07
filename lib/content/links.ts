@@ -1,6 +1,6 @@
 import { localePathPrefix, routing, type AppLocale } from "@/i18n/routing";
 import { SERVICE_ROUTES } from "@/config/service-redirects";
-import { getServiceOffering } from "@/content/service-icons";
+import { getServiceOffering } from "@/content/service-groups";
 import { locationPages } from "@/content/location-pages";
 import { servicesList } from "@/content/services";
 import type { Localized } from "@/content/types";

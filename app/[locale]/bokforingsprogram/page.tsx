@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { ArrowRight, Building2, Calculator } from "lucide-react";
+import { ArrowRight, Building2, Calculator } from "@/components/icons/lucide";
 
 import NextLink from "next/link";
 

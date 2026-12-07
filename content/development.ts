@@ -5,7 +5,7 @@ import {
   Layers,
   Rocket,
   Wrench,
-} from "lucide-react";
+} from "@/components/icons/lucide";
 
 import type { Localized } from "./types";
 import type { Benefit, ProcessStep } from "./home";

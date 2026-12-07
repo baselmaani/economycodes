@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "@/components/icons/lucide";
 
 import { getBusiness } from "@/lib/cms/site";
 import { cn } from "@/lib/utils";

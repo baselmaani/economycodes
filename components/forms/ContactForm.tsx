@@ -9,7 +9,7 @@ import {
   Mail,
   Phone,
   Send,
-} from "lucide-react";
+} from "@/components/icons/lucide";
 
 import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";

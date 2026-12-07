@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Building2, Info, UserCheck } from "lucide-react";
+import { Building2, Info, UserCheck } from "@/components/icons/lucide";
 
 import { getLocalized } from "@/lib/i18n-content";
 import { Container } from "@/components/layout/Container";

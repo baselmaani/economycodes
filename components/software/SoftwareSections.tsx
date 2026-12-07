@@ -1,4 +1,4 @@
-import { ArrowRight, Info, Lightbulb } from "lucide-react";
+import { ArrowRight, Info, Lightbulb } from "@/components/icons/lucide";
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";

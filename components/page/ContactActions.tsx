@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "@/components/icons/lucide";
 
 import { cn } from "@/lib/utils";
 import { getBusiness } from "@/lib/cms/site";

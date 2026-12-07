@@ -37,8 +37,8 @@ import {
   Users,
   Wallet,
   Wrench,
-  type LucideIcon,
-} from "lucide-react";
+} from "@/components/icons/lucide";
+import type { IconComponent } from "@/components/icons/create-icon";
 
 /**
  * Icons an editor can choose for collection items (benefits, process steps).
@@ -83,19 +83,19 @@ export const CMS_ICONS = {
   Users,
   Wallet,
   Wrench,
-} satisfies Record<string, LucideIcon>;
+} satisfies Record<string, IconComponent>;
 
 export type CmsIconName = keyof typeof CMS_ICONS;
 
 export const CMS_ICON_NAMES = Object.keys(CMS_ICONS) as CmsIconName[];
 
 /** The icon for a stored name; unknown or empty names get a neutral check mark. */
-export function getCmsIcon(name: string | undefined): LucideIcon {
+export function getCmsIcon(name: string | undefined): IconComponent {
   return (name && CMS_ICONS[name as CmsIconName]) || CheckCircle2;
 }
 
 /** Reverse lookup for content/ defaults that reference icon components directly. */
-export function cmsIconName(icon: LucideIcon): CmsIconName {
+export function cmsIconName(icon: IconComponent): CmsIconName {
   const entry = Object.entries(CMS_ICONS).find(([, value]) => value === icon);
   if (!entry) throw new Error("Icon is missing from CMS_ICONS");
   return entry[0] as CmsIconName;

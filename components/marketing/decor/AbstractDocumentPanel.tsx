@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons/create-icon";
 
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,7 @@ export function AbstractDocumentPanel({
   tone = "light",
   className,
 }: {
-  icon: LucideIcon;
+  icon: IconComponent;
   tone?: "light" | "dark";
   className?: string;
 }) {
