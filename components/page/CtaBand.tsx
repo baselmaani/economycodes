@@ -29,7 +29,7 @@ export function CtaBand({
         </Reveal>
         {body ? (
           <Reveal delay={80}>
-            <p className="text-body max-w-prose text-white/85">{body}</p>
+            <p className="text-body max-w-prose text-white/90">{body}</p>
           </Reveal>
         ) : null}
         <Reveal delay={160}>{actions}</Reveal>

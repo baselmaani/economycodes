@@ -107,12 +107,15 @@
   --brand-secondary-text: #5f6878;
   --brand-offwhite: #f4f7fb;
   --brand-tint: #edf3fa;
-  --whatsapp: #25d366;
+  /* WhatsApp green darkened from #25d366 (1.98:1 against white) to pass
+     WCAG contrast both as a button fill under a white icon and as an icon
+     colour on light backgrounds (5.4:1). */
+  --whatsapp: #0f7a3d;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   /* Server-rendered lucide icons (components/icons/create-icon.tsx): the
      attributes lucide-react puts on every <svg>, once. Utilities such as

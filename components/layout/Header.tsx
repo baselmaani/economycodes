@@ -105,7 +105,7 @@ export async function Header({ locale }: { locale: AppLocale }) {
         <div className="flex h-16 items-center justify-between gap-3 lg:h-20 xl:gap-4">
           <Link
             href="/"
-            className="focus-visible:ring-ring/50 flex shrink-0 items-center gap-2 rounded-md transition-opacity hover:opacity-80 focus-visible:ring-3 focus-visible:outline-none"
+            className="focus-visible:ring-ring flex min-h-11 shrink-0 items-center gap-2 rounded-md transition-opacity hover:opacity-80 focus-visible:ring-3 focus-visible:outline-none"
           >
             <Image
               src="/media/optimized/logo-horizontal.webp"

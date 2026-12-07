@@ -154,7 +154,7 @@ export default async function AccountingHubPage({
               />
               <Link
                 href="/bokforingsprogram"
-                className="text-primary focus-visible:ring-ring/50 mt-auto inline-flex min-h-11 items-center gap-1.5 self-start rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
+                className="text-primary focus-visible:ring-ring mt-auto inline-flex min-h-11 items-center gap-1.5 self-start rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
               >
                 {getLocalized(accountingFit.software.link, locale)}
                 <ArrowRight

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Manrope, Noto_Sans_Arabic } from "next/font/google";
 import Script from "next/script";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -9,6 +8,7 @@ import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { routing, isRtlLocale, type AppLocale } from "@/i18n/routing";
 import { pickClientMessages } from "@/i18n/client-messages";
 import { defaultMetadataBase } from "@/lib/seo/metadata";
+import { manrope, notoSansArabic } from "@/lib/fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StickyActionBar } from "@/components/marketing/StickyActionBar";
@@ -26,22 +26,6 @@ import { locationPageKey } from "@/lib/cms/pages";
 import { getBusiness, getLocations, getPerson } from "@/lib/cms/site";
 import { getAbsoluteUrl, getLocationAlternateLinks } from "@/lib/routes";
 import "../globals.css";
-
-const manrope = Manrope({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: "variable",
-});
-
-const notoSansArabic = Noto_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: "variable",
-  // Not preloaded: sv/en pages (most traffic) only use it for the short
-  // "العربية" labels, so a preload there would compete with the LCP image.
-  // Arabic pages still fetch it as soon as the CSS is parsed.
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: defaultMetadataBase,

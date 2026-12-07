@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Languages } from "@/components/icons/lucide";
 
 import { Link } from "@/i18n/navigation";
+import { localeNameList } from "@/i18n/locale-names";
 import { getLocalized } from "@/lib/i18n-content";
 import { getServiceHref } from "@/lib/routes";
 import { services } from "@/content/services";
@@ -10,8 +11,6 @@ import { Section } from "@/components/layout/Section";
 import { IconTile } from "@/components/marketing/IconTile";
 import { Reveal } from "@/components/motion/Reveal";
 import type { SectionProps } from "../types";
-
-const LANGUAGE_LABELS = ["Svenska", "English", "العربية"];
 
 /** Swedish, English and Arabic support, linking to the Arabic service. */
 export async function LanguagesSection({ locale, content }: SectionProps) {
@@ -31,20 +30,20 @@ export async function LanguagesSection({ locale, content }: SectionProps) {
           </h2>
         </Reveal>
         <Reveal delay={140}>
-          <p className="text-body mx-auto mt-4 max-w-2xl text-white/80">
+          <p className="text-body mx-auto mt-4 max-w-2xl text-white/90">
             {getLocalized(text.languagesBody, locale)}
           </p>
         </Reveal>
         <div
           dir="ltr"
-          className="mt-5 flex justify-center gap-2 text-sm font-medium text-white/70"
+          className="mt-5 flex justify-center gap-2 text-sm font-medium text-white/90"
         >
-          {LANGUAGE_LABELS.map((label, index) => (
-            <span key={label} className="inline-flex items-center gap-2">
+          {localeNameList.map(({ code, name }, index) => (
+            <span key={code} className="inline-flex items-center gap-2">
               <Reveal delay={200 + index * 80} className="inline-block">
-                <span>{label}</span>
+                <span lang={code}>{name}</span>
               </Reveal>
-              {index < LANGUAGE_LABELS.length - 1 && (
+              {index < localeNameList.length - 1 && (
                 <span aria-hidden="true">·</span>
               )}
             </span>

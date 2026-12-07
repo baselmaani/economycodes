@@ -80,20 +80,21 @@ export function PersonProfileCard({
         <p className="text-muted-foreground text-body max-w-prose">
           {getLocalized(person.bio, locale)}
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <a
             href={person.socials.facebook}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={facebookLabel}
-            className="text-muted-foreground hover:text-primary"
+            // A 44px target around the 18px icon, aligned with the text.
+            className="text-muted-foreground hover:text-primary -ms-3 inline-flex size-11 items-center justify-center"
           >
             <FacebookIcon size={18} />
           </a>
           {showLink && learnMoreLabel && (
             <Link
               href="/om-hadi"
-              className="text-primary text-sm font-medium hover:underline"
+              className="text-primary inline-flex min-h-11 items-center text-sm font-medium hover:underline"
             >
               {learnMoreLabel}
             </Link>

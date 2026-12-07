@@ -65,7 +65,7 @@ export async function ArticlesSection({ locale, content }: SectionProps) {
         <div className="mt-8 text-center">
           <Link
             href="/artiklar"
-            className="text-primary group/all inline-flex items-center gap-1.5 font-semibold hover:underline"
+            className="text-primary group/all inline-flex min-h-11 items-center gap-1.5 font-semibold hover:underline"
           >
             {nav("insights")}
             <ArrowRight

@@ -37,7 +37,8 @@ export function Breadcrumbs({
             {item.routeKey ? (
               <Link
                 href={item.routeKey}
-                className="hover:text-foreground focus-visible:ring-ring/50 rounded-sm transition-colors focus-visible:ring-3 focus-visible:outline-none"
+                // The padding makes a 44px tap target without moving the row.
+                className="hover:text-foreground focus-visible:ring-ring -my-3 inline-flex items-center rounded-sm py-3 transition-colors focus-visible:ring-3 focus-visible:outline-none"
               >
                 {item.label}
               </Link>

@@ -179,7 +179,7 @@ export default async function LocationPage({
               href={location.mapsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary mt-4 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+              className="text-primary mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:underline"
             >
               <MapPin size={16} aria-hidden="true" />
               {t("getDirections")}
@@ -240,7 +240,7 @@ export default async function LocationPage({
             <h2 className="text-xl font-semibold">
               {text("otherOfficeTitle")}
             </h2>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-2 flex flex-col">
               {otherOffices.map((other) => (
                 <li key={other.locationId}>
                   <Link
@@ -248,7 +248,7 @@ export default async function LocationPage({
                       pathname: "/redovisningsbyra/[slug]",
                       params: { slug: getLocationSlug(locale, other) },
                     }}
-                    className="text-primary font-medium hover:underline"
+                    className="text-primary inline-flex min-h-11 items-center font-medium hover:underline"
                   >
                     {getLocalized(other.title, locale)}
                   </Link>

@@ -36,6 +36,8 @@ import { RadialGlow } from "@/components/marketing/decor/RadialGlow";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { localeNameList } from "@/i18n/locale-names";
+import { LanguageNames } from "@/components/common/LanguageNames";
 import { FacebookIcon } from "@/components/icons/FacebookIcon";
 import { getBusiness, getFaqsByIds, getPerson } from "@/lib/cms/site";
 import { servicesList } from "@/content/services";
@@ -60,8 +62,6 @@ const ABOUT_FAQ_IDS = [
   "faq-global-arabic-support",
 ];
 const CREDENTIAL_ICONS = [UserCheck, Wallet];
-const LANGUAGE_LABELS = ["Svenska", "English", "العربية"];
-
 export async function generateMetadata({
   params,
 }: {
@@ -143,7 +143,7 @@ export default async function AboutHadiPage({
                 </p>
               </Reveal>
               <Reveal delay={200}>
-                <p className="text-body max-w-prose text-white/80">
+                <p className="text-body max-w-prose text-white/90">
                   {getLocalized(page.text.bio, locale)}
                 </p>
               </Reveal>
@@ -185,7 +185,7 @@ export default async function AboutHadiPage({
                   </Button>
                   <a
                     href={business.phoneHref}
-                    className="inline-flex items-center gap-2 px-2 text-sm font-medium text-white/90 transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-white/90 transition-colors hover:text-white"
                   >
                     <Phone
                       size={16}
@@ -197,7 +197,7 @@ export default async function AboutHadiPage({
                   {business.whatsappHref && (
                     <a
                       href={business.whatsappHref}
-                      className="inline-flex items-center gap-2 px-2 text-sm font-medium text-white/90 transition-colors hover:text-white"
+                      className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-white/90 transition-colors hover:text-white"
                     >
                       <MessageCircle
                         size={16}
@@ -212,7 +212,7 @@ export default async function AboutHadiPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t("facebook")}
-                    className="inline-flex items-center px-2 text-white/90 transition-colors hover:text-white"
+                    className="inline-flex size-11 items-center justify-center text-white/90 transition-colors hover:text-white"
                   >
                     <FacebookIcon size={18} />
                   </a>
@@ -269,7 +269,7 @@ export default async function AboutHadiPage({
                   dir="ltr"
                   className="bg-brand-navy/90 absolute -end-4 bottom-8 animate-[eco-float_4.5s_ease-in-out_infinite] rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white shadow-md [animation-delay:-1.3s]"
                 >
-                  Svenska · English · العربية
+                  <LanguageNames />
                 </div>
               </div>
             </RevealScale>
@@ -337,7 +337,7 @@ export default async function AboutHadiPage({
                       <Link
                         key={service.key}
                         href={getServiceHref(locale, service)}
-                        className="border-border bg-card hover:border-primary/40 hover:text-primary flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 ease-(--ease-standard) hover:-translate-y-0.5 hover:shadow-md"
+                        className="border-border bg-card hover:border-primary/40 hover:text-primary flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium shadow-sm transition-all duration-200 ease-(--ease-standard) hover:-translate-y-0.5 hover:shadow-md"
                       >
                         <Icon
                           size={16}
@@ -384,14 +384,14 @@ export default async function AboutHadiPage({
           </Reveal>
           <div
             dir="ltr"
-            className="mt-6 flex justify-center gap-2 text-sm font-medium text-white/70"
+            className="mt-6 flex justify-center gap-2 text-sm font-medium text-white/90"
           >
-            {LANGUAGE_LABELS.map((label, index) => (
-              <span key={label} className="inline-flex items-center gap-2">
+            {localeNameList.map(({ code, name }, index) => (
+              <span key={code} className="inline-flex items-center gap-2">
                 <Reveal delay={160 + index * 80} className="inline-block">
-                  <span>{label}</span>
+                  <span lang={code}>{name}</span>
                 </Reveal>
-                {index < LANGUAGE_LABELS.length - 1 && (
+                {index < localeNameList.length - 1 && (
                   <span aria-hidden="true">·</span>
                 )}
               </span>
@@ -455,7 +455,7 @@ export default async function AboutHadiPage({
             </h2>
           </Reveal>
           <Reveal delay={140}>
-            <p className="text-body max-w-prose text-white/85">
+            <p className="text-body max-w-prose text-white/90">
               {tAbout("ctaSubtitle")}
             </p>
           </Reveal>

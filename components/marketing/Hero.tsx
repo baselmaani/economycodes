@@ -11,6 +11,7 @@ import {
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
+import { LanguageNames } from "@/components/common/LanguageNames";
 import type { StaticAppPathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/layout/Container";
@@ -87,7 +88,7 @@ export async function Hero({
             <h1 className="text-page-h1 font-semibold text-balance hyphens-manual text-white">
               {title}
             </h1>
-            <p className="text-body max-w-prose text-white/80">{subtitle}</p>
+            <p className="text-body max-w-prose text-white/90">{subtitle}</p>
 
             <nav aria-label={entriesLabel} className="pt-1">
               <ul className="flex flex-col gap-3">
@@ -109,7 +110,7 @@ export async function Hero({
                           <span className="text-lg font-semibold text-white">
                             {label}
                           </span>
-                          <span className="text-sm text-white/75">
+                          <span className="text-sm text-white/90">
                             {description}
                           </span>
                         </span>
@@ -212,7 +213,7 @@ export async function Hero({
                 dir="ltr"
                 className="bg-brand-navy/90 absolute -start-4 top-6 animate-[eco-float_5s_ease-in-out_infinite] rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white shadow-md [animation-delay:-3.5s]"
               >
-                Svenska · English · العربية
+                <LanguageNames />
               </div>
             </div>
           </div>

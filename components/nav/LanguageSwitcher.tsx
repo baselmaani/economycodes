@@ -14,13 +14,8 @@ import { Globe } from "@/components/icons/lucide";
 
 import { getPathname, usePathname } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { localeNames } from "@/i18n/locale-names";
 import { Button } from "@/components/ui/button";
-
-const localeNames: Record<AppLocale, string> = {
-  sv: "Svenska",
-  en: "English",
-  ar: "العربية",
-};
 
 type Hrefs = Record<AppLocale, string>;
 
@@ -174,7 +169,8 @@ export function LanguageSwitcher() {
         aria-label={`${localeNames[locale]} – ${t("languageLabel")}`}
         aria-expanded={open}
         aria-controls={listId}
-        className="gap-1.5"
+        // 44px tall on touch screens, the compact size beside the desktop nav.
+        className="h-11 gap-1.5 lg:h-9"
         onClick={() => {
           if (open) {
             close();

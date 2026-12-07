@@ -78,7 +78,7 @@ export async function AreasSection({ locale, content }: SectionProps) {
                   </NextLink>
                   <Link
                     href={offering.route}
-                    className="text-primary focus-visible:ring-ring/50 inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
+                    className="text-primary focus-visible:ring-ring inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
                   >
                     {common("readMoreAbout", { topic: label.toLowerCase() })}
                   </Link>

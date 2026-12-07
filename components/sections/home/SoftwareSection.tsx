@@ -48,7 +48,7 @@ export async function SoftwareSection({ locale, content }: SectionProps) {
           <SoftwareCtas locale={locale} />
           <Link
             href={overview.route}
-            className="text-primary group/more focus-visible:ring-ring/50 mt-4 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm font-semibold focus-visible:ring-3 focus-visible:outline-none"
+            className="text-primary group/more focus-visible:ring-ring mt-4 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm font-semibold focus-visible:ring-3 focus-visible:outline-none"
           >
             {getLocalized(text.softwareCta, locale)}
             <ArrowRight

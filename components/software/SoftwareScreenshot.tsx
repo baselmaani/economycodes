@@ -38,7 +38,7 @@ export function SoftwareScreenshot({
         target="_blank"
         rel="noopener"
         aria-label={`${openLabel}: ${shot.alt}`}
-        className="group border-border bg-card focus-visible:ring-ring/50 relative block overflow-hidden rounded-2xl border shadow-xl outline-none focus-visible:ring-3"
+        className="group border-border bg-card focus-visible:ring-ring relative block overflow-hidden rounded-2xl border shadow-xl outline-none focus-visible:ring-3"
       >
         <span
           aria-hidden="true"

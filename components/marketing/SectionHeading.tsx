@@ -33,7 +33,7 @@ export function SectionHeading({
         <span
           className={cn(
             "text-sm font-semibold tracking-wide uppercase",
-            tone === "inverted" ? "text-white/70" : "text-primary",
+            tone === "inverted" ? "text-white/90" : "text-primary",
           )}
         >
           {eyebrow}
@@ -52,7 +52,7 @@ export function SectionHeading({
         <p
           className={cn(
             "text-body",
-            tone === "inverted" ? "text-white/80" : "text-muted-foreground",
+            tone === "inverted" ? "text-white/90" : "text-muted-foreground",
           )}
         >
           {lead}

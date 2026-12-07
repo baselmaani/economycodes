@@ -41,7 +41,7 @@ const initialState: ContactFormState = { status: "idle" };
 // text-base below md keeps iOS Safari from zooming in on focus (it zooms on
 // any form control under 16px).
 const SELECT_CLASS_NAME =
-  "border-input bg-transparent focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 h-10 w-full appearance-none rounded-lg border ps-3 pe-9 text-base transition-colors outline-none focus-visible:ring-3 aria-invalid:ring-3 md:text-sm";
+  "border-input bg-transparent focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive/20 h-11 w-full appearance-none rounded-lg border ps-3 pe-9 text-base transition-colors outline-none focus-visible:ring-3 aria-invalid:ring-3 md:text-sm";
 
 const PREFERRED_CONTACT_OPTIONS = [
   { value: "email", icon: Mail, labelKey: "preferredEmail" },
@@ -264,7 +264,7 @@ function ContactFormFields({
               required
               maxLength={200}
               autoComplete="name"
-              className="h-10"
+              className="h-11"
               defaultValue={values.name}
               {...errorProps("name")}
             />
@@ -285,7 +285,7 @@ function ContactFormFields({
               required
               dir="ltr"
               autoComplete="email"
-              className="h-10"
+              className="h-11"
               defaultValue={values.email}
               {...errorProps("email")}
             />
@@ -304,7 +304,7 @@ function ContactFormFields({
               ({ value, icon: Icon, labelKey }) => (
                 <label
                   key={value}
-                  className="border-input text-muted-foreground has-checked:border-primary has-checked:bg-primary/5 has-checked:text-primary has-focus-visible:border-ring has-focus-visible:ring-ring/50 hover:bg-muted/50 flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-colors has-focus-visible:ring-3"
+                  className="border-input text-muted-foreground has-checked:border-primary has-checked:bg-primary/5 has-checked:text-primary has-focus-visible:border-ring has-focus-visible:ring-ring hover:bg-muted/50 flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-colors has-focus-visible:ring-3"
                 >
                   <input
                     type="radio"
@@ -336,7 +336,7 @@ function ContactFormFields({
               required={preferred === "phone"}
               maxLength={50}
               autoComplete="tel"
-              className="h-10"
+              className="h-11"
               defaultValue={values.phone}
               {...errorProps("phone")}
             />

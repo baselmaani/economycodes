@@ -46,7 +46,7 @@ export function ContactSection({ locale, content }: SectionProps) {
             >
               {getLocalized(text.contactTitle, locale)}
             </h2>
-            <p className="text-body mt-4 max-w-prose text-white/85">
+            <p className="text-body mt-4 max-w-prose text-white/90">
               {getLocalized(text.contactLead, locale)}
             </p>
           </Reveal>
@@ -54,7 +54,7 @@ export function ContactSection({ locale, content }: SectionProps) {
             <ContactMethods tone="onDark" className="max-w-sm" />
           </Reveal>
           <Reveal delay={120}>
-            <p className="flex items-center gap-2 text-sm text-white/75">
+            <p className="flex items-center gap-2 text-sm text-white/90">
               <Clock
                 size={16}
                 aria-hidden="true"

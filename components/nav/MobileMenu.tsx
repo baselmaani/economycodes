@@ -144,7 +144,7 @@ export function MobileMenu({
             variant="outline"
             size="icon"
             aria-label={t("openMenu")}
-            className="lg:hidden"
+            className="size-11 lg:hidden"
           />
         }
       >

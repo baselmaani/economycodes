@@ -210,7 +210,7 @@ export default async function SoftwareOverviewPage({
                   </p>
                   <NextLink
                     href={`${getPathname({ locale, href: target.route })}${item.anchor ? `#${item.anchor}` : ""}`}
-                    className="text-primary focus-visible:ring-ring/50 mt-auto inline-flex min-h-11 items-center gap-1 self-start rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
+                    className="text-primary focus-visible:ring-ring mt-auto inline-flex min-h-11 items-center gap-1 self-start rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
                   >
                     {getLocalized(softwareCommon.readMore, locale)}:{" "}
                     {getLocalized(item.name, locale)}
@@ -253,7 +253,7 @@ export default async function SoftwareOverviewPage({
                 </p>
                 <Link
                   href="/tjanster"
-                  className="text-primary focus-visible:ring-ring/50 mt-3 inline-flex min-h-11 items-center gap-1 self-start rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
+                  className="text-primary focus-visible:ring-ring mt-3 inline-flex min-h-11 items-center gap-1 self-start rounded-sm text-sm font-semibold hover:underline focus-visible:ring-3 focus-visible:outline-none"
                 >
                   {getLocalized(softwareOrAccounting.link, locale)}
                   <ArrowRight

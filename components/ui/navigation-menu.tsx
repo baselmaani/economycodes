@@ -55,7 +55,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground/80 transition-colors outline-none hover:bg-secondary hover:text-secondary-foreground focus:bg-secondary focus:text-secondary-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-secondary data-popup-open:text-secondary-foreground data-popup-open:hover:bg-secondary data-open:bg-secondary data-open:text-secondary-foreground data-open:hover:bg-secondary data-open:focus:bg-secondary",
+  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground/80 transition-colors outline-none hover:bg-secondary hover:text-secondary-foreground focus:bg-secondary focus:text-secondary-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-secondary data-popup-open:text-secondary-foreground data-popup-open:hover:bg-secondary data-open:bg-secondary data-open:text-secondary-foreground data-open:hover:bg-secondary data-open:focus:bg-secondary",
 );
 
 function NavigationMenuTrigger({
@@ -134,7 +134,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "hover:bg-secondary hover:text-secondary-foreground focus:bg-secondary focus:text-secondary-foreground focus-visible:ring-ring/50 data-active:bg-secondary/60 data-active:hover:bg-secondary data-active:focus:bg-secondary flex items-center gap-2 rounded-lg p-2 text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md [&_svg:not([class*='size-'])]:size-4",
+        "hover:bg-secondary hover:text-secondary-foreground focus:bg-secondary focus:text-secondary-foreground focus-visible:ring-ring data-active:bg-secondary/60 data-active:hover:bg-secondary data-active:focus:bg-secondary flex items-center gap-2 rounded-lg p-2 text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

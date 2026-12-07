@@ -13,16 +13,14 @@ import { getLocalized } from "@/lib/i18n-content";
 import { getBusiness, getLocations } from "@/lib/cms/site";
 import { locationPages } from "@/content/location-pages";
 import { getLocationSlug } from "@/lib/routes";
+import { localeNames } from "@/i18n/locale-names";
 import { footerLegalNav, footerNav } from "@/content/nav";
 import { Container } from "@/components/layout/Container";
 import { CookieSettingsButton } from "@/components/analytics/CookieSettingsButton";
 import { GTM_ID } from "@/lib/analytics";
 
-const LANGUAGE_NAMES: Record<AppLocale, string> = {
-  sv: "Svenska",
-  en: "English",
-  ar: "العربية",
-};
+// 44px tall tap targets on touch screens; the desktop layout stays compact.
+const TAP = "inline-flex min-h-11 items-center lg:min-h-0";
 
 export async function Footer({ locale }: { locale: AppLocale }) {
   const [business, locations] = await Promise.all([
@@ -59,12 +57,12 @@ export async function Footer({ locale }: { locale: AppLocale }) {
             <h2 className="mb-3 text-sm font-semibold text-white/90">
               {t("navTitle")}
             </h2>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col lg:gap-2">
               {footerNav.map((link) => (
                 <li key={link.routeKey}>
                   <Link
                     href={link.routeKey as StaticAppPathname}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className={`${TAP} text-sm text-white/70 transition-colors hover:text-white`}
                   >
                     {getLocalized(link.label, locale)}
                   </Link>
@@ -77,14 +75,14 @@ export async function Footer({ locale }: { locale: AppLocale }) {
             <h2 className="mb-3 text-sm font-semibold text-white/90">
               {t("officesTitle")}
             </h2>
-            <ul className="flex flex-col gap-4 text-sm text-white/70">
+            <ul className="flex flex-col gap-2 text-sm text-white/70 lg:gap-4">
               {locations.map((location) => {
                 const page = locationPages.find(
                   (p) => p.locationId === location.id,
                 );
                 const address = `${location.streetAddress}, ${location.postalCode} ${location.city}`;
                 return (
-                  <li key={location.id} className="flex flex-col gap-1">
+                  <li key={location.id} className="flex flex-col lg:gap-1">
                     {/* Keyword link text ("Redovisningsbyrå i Trollhättan")
                         to the office's local landing page. */}
                     {page ? (
@@ -93,7 +91,7 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                           pathname: "/redovisningsbyra/[slug]",
                           params: { slug: getLocationSlug(locale, page) },
                         }}
-                        className="font-medium text-white/90 hover:text-white"
+                        className={`${TAP} font-medium text-white/90 hover:text-white`}
                       >
                         {getLocalized(page.title, locale)}
                       </Link>
@@ -102,7 +100,7 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                       href={location.mapsHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white"
+                      className={`${TAP} hover:text-white`}
                     >
                       <bdi>{address}</bdi>
                     </a>
@@ -116,10 +114,13 @@ export async function Footer({ locale }: { locale: AppLocale }) {
             <h2 className="mb-3 text-sm font-semibold text-white/90">
               {t("contactTitle")}
             </h2>
-            <ul className="flex flex-col gap-2 text-sm text-white/70">
+            <ul className="flex flex-col text-sm text-white/70 lg:gap-2">
               <li className="flex items-center gap-2">
                 <Phone size={14} aria-hidden="true" />
-                <a href={business.phoneHref} className="hover:text-white">
+                <a
+                  href={business.phoneHref}
+                  className={`${TAP} hover:text-white`}
+                >
                   <span dir="ltr">{business.phone}</span>
                 </a>
               </li>
@@ -127,7 +128,7 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                 <Mail size={14} aria-hidden="true" />
                 <a
                   href={`mailto:${business.email}`}
-                  className="hover:text-white"
+                  className={`${TAP} hover:text-white`}
                 >
                   {business.email}
                 </a>
@@ -151,12 +152,12 @@ export async function Footer({ locale }: { locale: AppLocale }) {
             <h2 className="mb-3 text-sm font-semibold text-white/90">
               {t("legalTitle")}
             </h2>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col lg:gap-2">
               {footerLegalNav.map((link) => (
                 <li key={link.routeKey}>
                   <Link
                     href={link.routeKey as StaticAppPathname}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className={`${TAP} text-sm text-white/70 transition-colors hover:text-white`}
                   >
                     {getLocalized(link.label, locale)}
                   </Link>
@@ -166,7 +167,7 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                 <li>
                   <CookieSettingsButton
                     label={t("cookieSettings")}
-                    className="text-start text-sm text-white/70 transition-colors hover:text-white"
+                    className={`${TAP} text-start text-sm text-white/70 transition-colors hover:text-white`}
                   />
                 </li>
               ) : null}
@@ -179,7 +180,8 @@ export async function Footer({ locale }: { locale: AppLocale }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={common("facebook")}
-              className="inline-flex text-white/70 hover:text-white"
+              // A 44px target around the 20px icon, aligned with the text.
+              className="-ms-3 inline-flex size-11 items-center justify-center text-white/70 hover:text-white"
             >
               <FacebookIcon size={20} />
             </a>
@@ -188,7 +190,7 @@ export async function Footer({ locale }: { locale: AppLocale }) {
             </h2>
             {/* Crawlable links to each language's homepage; the header
                 switcher points at the current page's translation. */}
-            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <ul className="flex flex-wrap gap-x-4 text-sm lg:gap-y-2">
               {routing.locales.map((code) => (
                 <li key={code}>
                   <Link
@@ -197,9 +199,9 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                     hrefLang={code}
                     lang={code}
                     aria-current={code === locale ? "true" : undefined}
-                    className="text-white/70 transition-colors hover:text-white aria-[current=true]:text-white"
+                    className={`${TAP} text-white/70 transition-colors hover:text-white aria-[current=true]:text-white`}
                   >
-                    {LANGUAGE_NAMES[code]}
+                    {localeNames[code]}
                   </Link>
                 </li>
               ))}

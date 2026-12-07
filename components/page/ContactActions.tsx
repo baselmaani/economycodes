@@ -34,7 +34,7 @@ export async function ContactActions({
     "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:outline-none",
     dark
       ? "text-white/85 hover:text-white focus-visible:ring-white/60"
-      : "text-muted-foreground hover:text-primary focus-visible:ring-ring/50",
+      : "text-muted-foreground hover:text-primary focus-visible:ring-ring",
   );
   const iconClass = dark ? "text-white" : "text-primary";
 
