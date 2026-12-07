@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { articleRedirects } from "./config/article-redirects";
 import { legacyRedirects } from "./config/legacy-redirects";
 import { serviceRedirects } from "./config/service-redirects";
 
@@ -23,7 +24,7 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async redirects() {
-    return [...legacyRedirects, ...serviceRedirects];
+    return [...legacyRedirects, ...serviceRedirects, ...articleRedirects];
   },
   async headers() {
     return [

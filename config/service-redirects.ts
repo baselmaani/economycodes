@@ -26,7 +26,7 @@ export const SERVICE_ROUTES = {
 
 const OFFERINGS = Object.keys(SERVICE_ROUTES) as ServiceOfferingKey[];
 
-function localizedPath(
+export function localizedPath(
   offering: ServiceOfferingKey,
   locale: AppLocale,
   slug: string,

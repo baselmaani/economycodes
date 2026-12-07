@@ -7,6 +7,7 @@ import { desc, eq } from "drizzle-orm";
 import type { AppLocale } from "@/i18n/routing";
 import type { ArticleMeta } from "@/content/articles/types";
 import type { ContentBlock, Localized, Service } from "@/content/types";
+import { isMergedArticle } from "@/config/article-redirects";
 import { articles as staticArticles } from "@/content/articles/meta";
 import { articleBodies } from "@/content/articles/body";
 import {
@@ -104,11 +105,15 @@ const loadPublishedArticles = unstable_cache(
   { tags: [CMS_TAGS.articles] },
 );
 
-/** Published articles, newest first. */
+/**
+ * Published articles, newest first. Articles merged into another page
+ * (config/article-redirects.ts) are left out: their URLs redirect.
+ */
 export const getPublishedArticles = cache(async (): Promise<CmsArticle[]> =>
-  hasDatabase
+  (hasDatabase
     ? (await loadPublishedArticles()).map(withStaticSources)
-    : getStaticArticles(),
+    : getStaticArticles()
+  ).filter((article) => !isMergedArticle(article)),
 );
 
 export async function getArticleBySlug(
