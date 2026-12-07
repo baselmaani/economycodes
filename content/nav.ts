@@ -21,6 +21,12 @@ export const primaryNav: NavLink[] = [
     routeKey: "/bokforingsprogram",
     label: offerings.bokforingsprogram.navLabel,
   },
+  // Desktop shows articles inside the accounting dropdown (Header.tsx); the
+  // mobile menu lists it as a plain row.
+  {
+    routeKey: "/artiklar",
+    label: { sv: "Artiklar", en: "Insights", ar: "مقالات" },
+  },
   {
     routeKey: "/om-hadi",
     label: { sv: "Om Hadi", en: "About Hadi", ar: "عن هادي" },
@@ -40,6 +46,10 @@ export const footerNav: NavLink[] = [
   },
   { routeKey: "/systemutveckling", label: offerings.utveckling.label },
   { routeKey: "/bokforingsprogram", label: offerings.bokforingsprogram.label },
+  {
+    routeKey: "/artiklar",
+    label: { sv: "Artiklar", en: "Insights", ar: "مقالات" },
+  },
   {
     routeKey: "/om-hadi",
     label: { sv: "Om Hadi", en: "About Hadi", ar: "عن هادي" },

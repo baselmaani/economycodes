@@ -3,7 +3,11 @@ import { Mail, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
-import type { AppLocale, StaticAppPathname } from "@/i18n/routing";
+import {
+  routing,
+  type AppLocale,
+  type StaticAppPathname,
+} from "@/i18n/routing";
 import { FacebookIcon } from "@/components/icons/FacebookIcon";
 import { getLocalized } from "@/lib/i18n-content";
 import { getBusiness, getLocations } from "@/lib/cms/site";
@@ -13,6 +17,12 @@ import { footerLegalNav, footerNav } from "@/content/nav";
 import { Container } from "@/components/layout/Container";
 import { CookieSettingsButton } from "@/components/analytics/CookieSettingsButton";
 import { GTM_ID } from "@/lib/analytics";
+
+const LANGUAGE_NAMES: Record<AppLocale, string> = {
+  sv: "Svenska",
+  en: "English",
+  ar: "العربية",
+};
 
 export async function Footer({ locale }: { locale: AppLocale }) {
   const [business, locations] = await Promise.all([
@@ -33,8 +43,8 @@ export async function Footer({ locale }: { locale: AppLocale }) {
         className="via-brand-bright absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent to-transparent"
       />
       <Container size="wide">
-        <div className="grid gap-10 py-14 sm:py-16 md:grid-cols-4 lg:gap-16">
-          <div className="flex flex-col gap-4 md:col-span-1">
+        <div className="grid gap-10 py-14 sm:grid-cols-2 sm:py-16 lg:grid-cols-5 lg:gap-12">
+          <div className="flex flex-col gap-4">
             <Image
               src="/media/optimized/logo-stacked.webp"
               alt={business.brandName}
@@ -46,9 +56,9 @@ export async function Footer({ locale }: { locale: AppLocale }) {
           </div>
 
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-white/90">
+            <h2 className="mb-3 text-sm font-semibold text-white/90">
               {t("navTitle")}
-            </h3>
+            </h2>
             <ul className="flex flex-col gap-2">
               {footerNav.map((link) => (
                 <li key={link.routeKey}>
@@ -64,9 +74,48 @@ export async function Footer({ locale }: { locale: AppLocale }) {
           </div>
 
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-white/90">
+            <h2 className="mb-3 text-sm font-semibold text-white/90">
+              {t("officesTitle")}
+            </h2>
+            <ul className="flex flex-col gap-4 text-sm text-white/70">
+              {locations.map((location) => {
+                const page = locationPages.find(
+                  (p) => p.locationId === location.id,
+                );
+                const address = `${location.streetAddress}, ${location.postalCode} ${location.city}`;
+                return (
+                  <li key={location.id} className="flex flex-col gap-1">
+                    {/* Keyword link text ("Redovisningsbyrå i Trollhättan")
+                        to the office's local landing page. */}
+                    {page ? (
+                      <Link
+                        href={{
+                          pathname: "/redovisningsbyra/[slug]",
+                          params: { slug: getLocationSlug(locale, page) },
+                        }}
+                        className="font-medium text-white/90 hover:text-white"
+                      >
+                        {getLocalized(page.title, locale)}
+                      </Link>
+                    ) : null}
+                    <a
+                      href={location.mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white"
+                    >
+                      <bdi>{address}</bdi>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-3 text-sm font-semibold text-white/90">
               {t("contactTitle")}
-            </h3>
+            </h2>
             <ul className="flex flex-col gap-2 text-sm text-white/70">
               <li className="flex items-center gap-2">
                 <Phone size={14} aria-hidden="true" />
@@ -83,40 +132,6 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                   {business.email}
                 </a>
               </li>
-              {locations.map((location) => {
-                const page = locationPages.find(
-                  (p) => p.locationId === location.id,
-                );
-                const address = `${location.streetAddress}, ${location.postalCode} ${location.city}`;
-                return (
-                  <li key={location.id}>
-                    {/* The office page carries the map link, and gives local
-                        searches ("redovisningsbyrå Trollhättan") a landing page. */}
-                    {page ? (
-                      <Link
-                        href={{
-                          pathname: "/redovisningsbyra/[slug]",
-                          params: { slug: getLocationSlug(locale, page) },
-                        }}
-                        dir="ltr"
-                        className="block text-start hover:text-white"
-                      >
-                        {address}
-                      </Link>
-                    ) : (
-                      <a
-                        href={location.mapsHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        dir="ltr"
-                        className="block text-start hover:text-white"
-                      >
-                        {address}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
               {business.orgNumber && (
                 <li className="flex flex-wrap items-center gap-2 pt-1">
                   <span>Org.nr:</span>
@@ -133,9 +148,9 @@ export async function Footer({ locale }: { locale: AppLocale }) {
           </div>
 
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-white/90">
+            <h2 className="mb-3 text-sm font-semibold text-white/90">
               {t("legalTitle")}
-            </h3>
+            </h2>
             <ul className="flex flex-col gap-2">
               {footerLegalNav.map((link) => (
                 <li key={link.routeKey}>
@@ -156,9 +171,9 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                 </li>
               ) : null}
             </ul>
-            <h3 className="mt-6 mb-3 text-sm font-semibold text-white/90">
+            <h2 className="mt-6 mb-3 text-sm font-semibold text-white/90">
               {t("followTitle")}
-            </h3>
+            </h2>
             <a
               href={business.socials.facebook}
               target="_blank"
@@ -168,6 +183,27 @@ export async function Footer({ locale }: { locale: AppLocale }) {
             >
               <FacebookIcon size={20} />
             </a>
+            <h2 className="mt-6 mb-3 text-sm font-semibold text-white/90">
+              {t("languagesTitle")}
+            </h2>
+            {/* Crawlable links to each language's homepage; the header
+                switcher points at the current page's translation. */}
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {routing.locales.map((code) => (
+                <li key={code}>
+                  <Link
+                    href="/"
+                    locale={code}
+                    hrefLang={code}
+                    lang={code}
+                    aria-current={code === locale ? "true" : undefined}
+                    className="text-white/70 transition-colors hover:text-white aria-[current=true]:text-white"
+                  >
+                    {LANGUAGE_NAMES[code]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>

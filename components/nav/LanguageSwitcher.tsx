@@ -1,18 +1,19 @@
 "use client";
 
-import { useParams, useRouter as useNextRouter } from "next/navigation";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Globe } from "lucide-react";
 
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 const localeNames: Record<AppLocale, string> = {
   sv: "Svenska",
@@ -20,85 +21,150 @@ const localeNames: Record<AppLocale, string> = {
   ar: "العربية",
 };
 
+type Hrefs = Record<AppLocale, string>;
+
+/**
+ * The same page in another language, as far as the router alone can tell.
+ * Detail pages ([slug]) have a different slug in each language, which only
+ * the page knows; until the hreflang alternates are read on the client they
+ * link to the listing page, which is never a 404.
+ */
+function fallbackHref(pathname: string, target: AppLocale): string {
+  const pathnames = routing.pathnames as Record<string, unknown>;
+  const href = pathname.includes("[")
+    ? pathname.replace(/\/\[[^\]]+\](?:\/.*)?$/, "")
+    : pathname;
+  return getPathname({
+    locale: target,
+    // @ts-expect-error -- narrowed to a static pathname by the `in` check
+    href: href in pathnames ? href : "/",
+  });
+}
+
+/**
+ * The hreflang alternates the page itself declares hold the right URL for
+ * every language it exists in, slug included.
+ */
+function readAlternate(target: AppLocale): string | null {
+  const link = document.querySelector<HTMLLinkElement>(
+    `link[rel="alternate"][hreflang="${target}"]`,
+  );
+  if (!link?.href) return null;
+  const url = new URL(link.href, window.location.href);
+  return `${url.pathname}${window.location.search}${window.location.hash}`;
+}
+
+/** All alternates as one string, so the snapshot compares by value. */
+function readAlternates(): string {
+  return JSON.stringify(routing.locales.map(readAlternate));
+}
+
+// The <head> alternates change with the page, which re-renders this
+// component anyway (usePathname), so there is nothing to subscribe to.
+function subscribe(): () => void {
+  return () => {};
+}
+
+/**
+ * Language links as real <a href hreflang> elements, rendered on the server
+ * so crawlers that only follow links still reach /en and /ar. A disclosure
+ * rather than a menu: it holds links, not commands.
+ */
 export function LanguageSwitcher() {
   const t = useTranslations("nav");
-  const locale = useLocale();
-  const router = useRouter();
+  const locale = useLocale() as AppLocale;
   const pathname = usePathname();
-  const params = useParams();
-  const nextRouter = useNextRouter();
+  const listId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  // Read again when the list opens: after a client-side navigation the head
+  // may have been updated after this component last rendered.
+  const [openedAlternates, setOpenedAlternates] = useState<string | null>(null);
+  const alternates = useSyncExternalStore(subscribe, readAlternates, () =>
+    JSON.stringify(routing.locales.map(() => null)),
+  );
+  const resolved = JSON.parse(openedAlternates ?? alternates) as (
+    string | null
+  )[];
+  const hrefs = Object.fromEntries(
+    routing.locales.map((code, i) => [
+      code,
+      resolved[i] ?? fallbackHref(pathname, code),
+    ]),
+  ) as Hrefs;
 
-  function onSelect(nextLocale: AppLocale) {
-    if (nextLocale === locale) return;
-
-    // Detail pages (articles, services, offices) have a different slug in
-    // each language, so swapping only the locale would keep this language's
-    // slug and 404. Their hreflang alternates already hold the right URL
-    // for every language; use it when the page has one.
-    const alternate = document.querySelector<HTMLLinkElement>(
-      `link[rel="alternate"][hreflang="${nextLocale}"]`,
-    );
-    if (alternate?.href) {
-      const target = new URL(alternate.href, window.location.href);
-      // The path already carries its locale prefix, so it bypasses
-      // next-intl's router, which would add another one.
-      nextRouter.replace(
-        `${target.pathname}${window.location.search}${window.location.hash}`,
-      );
-      return;
-    }
-
-    // A detail page whose content isn't translated into the target language
-    // (it has hreflang alternates, but none for that language): go to its
-    // listing page there. Keeping the slug would request a page that doesn't
-    // exist.
-    const untranslated =
-      pathname.includes("[slug]") &&
-      document.querySelector('link[rel="alternate"][hreflang]') !== null;
-    if (untranslated) {
-      const parent = pathname.replace(/\/\[slug\]$/, "");
-      router.replace(
-        // @ts-expect-error -- narrowed to a static pathname by the `in` check
-        parent in routing.pathnames ? parent : "/",
-        { locale: nextLocale },
-      );
-      return;
-    }
-
-    router.replace(
-      // @ts-expect-error -- next-intl validates params against the resolved pathname at runtime
-      { pathname, params },
-      { locale: nextLocale },
-    );
+  function close() {
+    setOpen(false);
+    setOpenedAlternates(null);
   }
 
+  useEffect(() => {
+    if (!open) return;
+    function dismiss() {
+      setOpen(false);
+      setOpenedAlternates(null);
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) dismiss();
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      dismiss();
+      buttonRef.current?.focus();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="outline"
-            size="sm"
-            // Starts with the visible text so voice-control users can say it.
-            aria-label={`${localeNames[locale as AppLocale]} – ${t("languageLabel")}`}
-            className="gap-1.5"
-          />
-        }
+    <div ref={rootRef} className="relative">
+      <Button
+        ref={buttonRef}
+        variant="outline"
+        size="sm"
+        // Starts with the visible text so voice-control users can say it.
+        aria-label={`${localeNames[locale]} – ${t("languageLabel")}`}
+        aria-expanded={open}
+        aria-controls={listId}
+        className="gap-1.5"
+        onClick={() => {
+          if (open) {
+            close();
+          } else {
+            setOpenedAlternates(readAlternates());
+            setOpen(true);
+          }
+        }}
       >
         <Globe size={16} aria-hidden="true" />
-        {localeNames[locale as AppLocale]}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+        <span lang={locale}>{localeNames[locale]}</span>
+      </Button>
+      <ul
+        id={listId}
+        hidden={!open}
+        className="bg-popover text-popover-foreground ring-foreground/10 absolute end-0 top-full z-50 mt-2 flex min-w-40 flex-col gap-0.5 rounded-lg p-1 shadow-lg ring-1"
+      >
         {routing.locales.map((code) => (
-          <DropdownMenuItem
-            key={code}
-            onClick={() => onSelect(code)}
-            aria-current={code === locale ? "true" : undefined}
-          >
-            {localeNames[code]}
-          </DropdownMenuItem>
+          <li key={code}>
+            <NextLink
+              href={hrefs[code]}
+              hrefLang={code}
+              lang={code}
+              prefetch={false}
+              aria-current={code === locale ? "page" : undefined}
+              onClick={close}
+              className="hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:ring-ring flex min-h-11 items-center rounded-md px-3 text-sm outline-none focus-visible:ring-2 aria-[current=page]:font-semibold"
+            >
+              {localeNames[code]}
+            </NextLink>
+          </li>
         ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </ul>
+    </div>
   );
 }

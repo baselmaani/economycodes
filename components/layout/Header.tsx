@@ -6,6 +6,8 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale, StaticAppPathname } from "@/i18n/routing";
 import { getLocalized } from "@/lib/i18n-content";
 import { getOfferingServices, getServiceHref } from "@/lib/service-lookup";
+import { getLocationSlug } from "@/lib/location-lookup";
+import { locationPages } from "@/content/location-pages";
 import { getInquiryHref } from "@/lib/contact-links";
 import { servicesList } from "@/content/services";
 import {
@@ -146,7 +148,7 @@ export async function Header({ locale }: { locale: AppLocale }) {
                 <NavigationMenuTrigger className={TRIGGER_CLASS}>
                   {accountingLabel}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
+                <NavigationMenuContent keepMounted>
                   <div className="w-[700px]">
                     <div className="border-border/70 flex items-center justify-between border-b px-5 py-3">
                       <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
@@ -201,6 +203,39 @@ export async function Header({ locale }: { locale: AppLocale }) {
                         </div>
                       ))}
                     </div>
+                    {/* Offices and guides: local landing pages and articles
+                        need a sitewide link, not only the footer address. */}
+                    <div className="border-border/70 flex flex-wrap items-center gap-x-1 gap-y-1 border-t px-5 py-2.5">
+                      <span className="text-muted-foreground me-1 text-xs font-semibold tracking-wide uppercase">
+                        {tNav("offices")}
+                      </span>
+                      {locationPages.map((page) => (
+                        <NavigationMenuLink
+                          key={page.locationId}
+                          render={
+                            <Link
+                              href={{
+                                pathname: "/redovisningsbyra/[slug]",
+                                params: { slug: getLocationSlug(locale, page) },
+                              }}
+                              className="text-foreground/80 hover:text-primary rounded-md px-2 py-1 text-xs font-medium"
+                            />
+                          }
+                        >
+                          {getLocalized(page.title, locale)}
+                        </NavigationMenuLink>
+                      ))}
+                      <NavigationMenuLink
+                        render={
+                          <Link
+                            href="/artiklar"
+                            className="text-primary ms-auto rounded-md px-2 py-1 text-xs font-semibold"
+                          />
+                        }
+                      >
+                        {tNav("insights")}
+                      </NavigationMenuLink>
+                    </div>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -209,7 +244,7 @@ export async function Header({ locale }: { locale: AppLocale }) {
                   <NavigationMenuTrigger className={TRIGGER_CLASS}>
                     {menu.label}
                   </NavigationMenuTrigger>
-                  <NavigationMenuContent>
+                  <NavigationMenuContent keepMounted>
                     <div className="w-[560px]">
                       <div className="border-border/70 flex items-center justify-between border-b px-5 py-3">
                         <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
@@ -262,7 +297,7 @@ export async function Header({ locale }: { locale: AppLocale }) {
                 <NavigationMenuTrigger className={TRIGGER_CLASS}>
                   {softwareLabel}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
+                <NavigationMenuContent keepMounted>
                   <div className="w-[420px] p-2">
                     <ul className="flex flex-col gap-0.5">
                       {softwareLinks.map((link) => (
@@ -328,6 +363,7 @@ export async function Header({ locale }: { locale: AppLocale }) {
                   (l) =>
                     l.routeKey !== "/" &&
                     !DROPDOWN_ROUTES.has(l.routeKey) &&
+                    l.routeKey !== "/artiklar" &&
                     l.routeKey !== "/kontakt",
                 )
                 .map((link) => (

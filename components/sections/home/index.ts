@@ -4,6 +4,7 @@ import type { HomeSectionKey } from "@/lib/cms/pages/home";
 import type { SectionProps } from "../types";
 import { AboutSection } from "./AboutSection";
 import { AreasSection } from "./AreasSection";
+import { ArticlesSection } from "./ArticlesSection";
 import { BenefitsSection } from "./BenefitsSection";
 import { ContactSection } from "./ContactSection";
 import { DevelopmentSection } from "./DevelopmentSection";
@@ -38,6 +39,7 @@ export const homeSections = {
   about: AboutSection,
   languages: LanguagesSection,
   benefits: BenefitsSection,
+  articles: ArticlesSection,
   faq: FaqSection,
   contact: ContactSection,
 } satisfies Record<HomeSectionKey, ComponentType<SectionProps>>;

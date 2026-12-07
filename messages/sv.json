@@ -12,7 +12,8 @@
     "digitalMarketing": "Digital marknadsföring",
     "breadcrumb": "Brödsmulor",
     "allAccounting": "Se alla redovisningstjänster",
-    "allDevelopment": "Se alla utvecklingstjänster"
+    "allDevelopment": "Se alla utvecklingstjänster",
+    "offices": "Kontor"
   },
   "common": {
     "callUs": "Ring oss",
@@ -105,7 +106,9 @@
     "legalTitle": "Juridiskt",
     "followTitle": "Följ oss",
     "rightsReserved": "Alla rättigheter förbehållna.",
-    "cookieSettings": "Cookie-inställningar"
+    "cookieSettings": "Cookie-inställningar",
+    "officesTitle": "Våra kontor",
+    "languagesTitle": "Språk"
   },
   "form": {
     "nameLabel": "Namn",

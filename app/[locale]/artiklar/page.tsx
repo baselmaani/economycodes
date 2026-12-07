@@ -45,9 +45,11 @@ export default async function ArticlesIndexPage({
   setRequestLocale(locale);
   const nav = await getTranslations({ locale, namespace: "nav" });
   const common = await getTranslations({ locale, namespace: "common" });
-  // Only the articles translated into this language have a page to link to.
-  const articles = (await getPublishedArticles()).filter((article) =>
-    getArticleLocales(article).includes(locale),
+  // Only the articles translated into this language have a page to link to;
+  // ones set to noindex stay reachable by URL but aren't promoted here.
+  const articles = (await getPublishedArticles()).filter(
+    (article) =>
+      !article.seo.noindex && getArticleLocales(article).includes(locale),
   );
   const page = await getPageContent("artiklar");
 

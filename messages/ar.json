@@ -12,7 +12,8 @@
     "digitalMarketing": "التسويق الرقمي",
     "breadcrumb": "مسار التنقل",
     "allAccounting": "عرض جميع خدمات المحاسبة",
-    "allDevelopment": "عرض جميع خدمات التطوير"
+    "allDevelopment": "عرض جميع خدمات التطوير",
+    "offices": "المكاتب"
   },
   "common": {
     "callUs": "اتصل بنا",
@@ -105,7 +106,9 @@
     "legalTitle": "قانوني",
     "followTitle": "تابعنا",
     "rightsReserved": "جميع الحقوق محفوظة.",
-    "cookieSettings": "إعدادات ملفات تعريف الارتباط"
+    "cookieSettings": "إعدادات ملفات تعريف الارتباط",
+    "officesTitle": "مكاتبنا",
+    "languagesTitle": "اللغة"
   },
   "form": {
     "nameLabel": "الاسم",

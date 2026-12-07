@@ -30,7 +30,7 @@ const PROCESS_STEP_ICONS = [
 ] as const;
 
 /** Homepage sections, in default order; each key has a component in components/sections/home. */
-// Ten sections shown by default; the four marked hiddenByDefault repeat
+// Eleven sections shown by default; the four marked hiddenByDefault repeat
 // points made by trust/about/faq and can be switched back on in the dashboard.
 // The hero links to the four offerings (content/offerings.ts); "areas"
 // then helps visitors choose between them, and services (accounting),
@@ -54,6 +54,7 @@ const HOME_SECTIONS = [
   { key: "about", label: "About Hadi" },
   { key: "languages", label: "Language support", hiddenByDefault: true },
   { key: "benefits", label: "Benefits", hiddenByDefault: true },
+  { key: "articles", label: "Latest articles" },
   { key: "faq", label: "FAQ" },
   // The hero's primary button scrolls to this section (#kontakt).
   { key: "contact", label: "Contact", locked: true },
@@ -438,6 +439,29 @@ export const homePage = definePage({
       kind: "text",
       section: "benefits",
       default: message((m) => m.home.benefitsTitle),
+    },
+
+    {
+      key: "articlesEyebrow",
+      label: "Eyebrow",
+      kind: "text",
+      section: "articles",
+      default: homeSectionHeaders.articlesEyebrow,
+    },
+    {
+      key: "articlesTitle",
+      label: "Heading",
+      kind: "text",
+      section: "articles",
+      hint: "Shows the three newest published articles in this language.",
+      default: homeSectionHeaders.articlesTitle,
+    },
+    {
+      key: "articlesLead",
+      label: "Intro",
+      kind: "textarea",
+      section: "articles",
+      default: homeSectionHeaders.articlesLead,
     },
 
     {

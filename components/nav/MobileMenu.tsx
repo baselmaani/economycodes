@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
+  BookOpen,
   ChevronRight,
   Home,
   Calculator,
@@ -53,6 +54,7 @@ import {
 const navIcons: Record<string, LucideIcon> = {
   "/": Home,
   "/digital-marknadsforing": TrendingUp,
+  "/artiklar": BookOpen,
   "/om-hadi": UserRound,
   "/kontakt": Mail,
 };

@@ -17,6 +17,26 @@ describe("homepage: four business areas", () => {
     expect(order.at(-1)).toBe("contact");
   });
 
+  it("adds the latest-articles section before the FAQ in a saved layout", () => {
+    // A layout saved before "articles" existed still links the guides.
+    const order = resolveSections(home.sections, {
+      order: [
+        "areas",
+        "trust",
+        "services",
+        "digital",
+        "software",
+        "development",
+        "process",
+        "about",
+        "faq",
+      ],
+      hidden: ["why", "nationwide", "languages", "benefits"],
+    });
+    expect(order).toContain("articles");
+    expect(order.indexOf("articles")).toBeLessThan(order.indexOf("faq"));
+  });
+
   it("adds the new sections to an older saved layout", () => {
     // A layout saved before "areas" and "software" existed.
     const order = resolveSections(home.sections, {
@@ -71,6 +91,7 @@ describe("homepage: four business areas", () => {
       ],
       process: ["processEyebrow", "processTitle", "processLead"],
       about: ["aboutEyebrow", "aboutTitle", "aboutLead"],
+      articles: ["articlesEyebrow", "articlesTitle", "articlesLead"],
       faq: ["faqEyebrow", "faqTitle", "faqLead"],
     };
     const visible = resolveSections(home.sections, undefined).filter(

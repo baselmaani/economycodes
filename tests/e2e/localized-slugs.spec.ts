@@ -238,11 +238,12 @@ test.describe("language switcher", () => {
   test.use({ viewport: { width: 1400, height: 900 } });
 
   async function switchTo(page: Page, locale: Locale) {
-    await page
+    const header = page.locator("header");
+    await header
       .getByRole("button", { name: /Byt språk|Change language|تغيير اللغة/ })
       .click();
-    await page
-      .getByRole("menuitem", { name: LANGUAGE_NAMES[locale], exact: true })
+    await header
+      .getByRole("link", { name: LANGUAGE_NAMES[locale], exact: true })
       .click();
   }
 

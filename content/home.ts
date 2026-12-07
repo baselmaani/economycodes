@@ -434,4 +434,19 @@ export const homeSectionHeaders = {
     en: "Answers to what our clients ask most often – if yours isn't here, contact us.",
     ar: "إجابات عن أكثر ما يسأل عنه عملاؤنا – إن لم تجد إجابتك فتواصل معنا.",
   },
+  articlesEyebrow: {
+    sv: "Artiklar och guider",
+    en: "Guides and insights",
+    ar: "مقالات وأدلة",
+  },
+  articlesTitle: {
+    sv: "Senaste guiderna om redovisning och skatt",
+    en: "Latest guides to accounting and tax in Sweden",
+    ar: "أحدث الأدلة عن المحاسبة والضرائب في السويد",
+  },
+  articlesLead: {
+    sv: "Praktiska genomgångar av bokföring, lön, moms och företagande i Sverige.",
+    en: "Practical guides to bookkeeping, payroll, VAT and running a business in Sweden.",
+    ar: "شرح عملي لمسك الدفاتر والرواتب وضريبة القيمة المضافة (moms) وإدارة الشركات في السويد.",
+  },
 } satisfies Record<string, Localized<string>>;
