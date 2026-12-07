@@ -190,7 +190,7 @@ export const vatReporting: Service = {
           ],
           [
             "Årsmoms, enskild firma utan EU-handel",
-            "12 maj året efter, eller 26 juni med byråanstånd",
+            "12 maj året efter, eller 26 juni med byråanstånd (28 juni 2027, eftersom 26 juni är en lördag)",
             "2026 och 2027",
           ],
           [
@@ -346,7 +346,7 @@ export const vatReporting: Service = {
           ],
           [
             "Yearly, sole trader without EU trade",
-            "12 May the following year, or 26 June with an accounting-firm extension (byråanstånd)",
+            "12 May the following year, or 26 June with an accounting-firm extension (byråanstånd); 28 June in 2027, as 26 June is a Saturday",
             "2026 and 2027",
           ],
           [
@@ -502,7 +502,7 @@ export const vatReporting: Service = {
           ["ربع سنوي", "12 مايو و17 أغسطس و12 نوفمبر و12 فبراير", "2026 و2027"],
           [
             "سنوي، شركة فردية (enskild firma) دون تجارة مع الاتحاد الأوروبي",
-            "12 مايو من السنة التالية، أو 26 يونيو مع مهلة المكاتب المحاسبية (byråanstånd)",
+            "12 مايو من السنة التالية، أو 26 يونيو مع مهلة المكاتب المحاسبية (byråanstånd)، و28 يونيو في 2027 لأن 26 يونيو يوم سبت",
             "2026 و2027",
           ],
           [
@@ -641,9 +641,9 @@ export const vatReportingFaqs: Faq[] = [
       ar: "متى يجب تقديم إقرار ضريبة القيمة المضافة؟",
     },
     answer: {
-      sv: "Det beror på redovisningsperioden. Med månadsmoms och ett beskattningsunderlag på högst 40 miljoner kronor är sista dagen den 12:e i andra månaden efter perioden, den 17:e i januari och augusti. Kvartalsmoms ska lämnas senast 12 maj, 17 augusti, 12 november och 12 februari. Enskilda firmor med årsmoms lämnar senast 12 maj året efter, eller 26 juni med byråanstånd. Momsen betalas samma dag, och faller dagen på en helg gäller nästa vardag.",
-      en: "It depends on the reporting period. With monthly VAT and taxable turnover up to SEK 40 million, the deadline is the 12th of the second month after the period, or the 17th in January and August. Quarterly returns are due by 12 May, 17 August, 12 November and 12 February. Sole traders with yearly VAT file by 12 May the following year, or 26 June with an accounting-firm extension. The VAT is paid the same day, and a deadline falling on a weekend moves to the next weekday.",
-      ar: "يتوقف ذلك على فترة الإقرار. في الإقرار الشهري مع مبيعات خاضعة للضريبة لا تتجاوز 40 مليون كرونة، يكون آخر موعد اليوم 12 من الشهر الثاني بعد الفترة، واليوم 17 في يناير وأغسطس. والإقرار الربع سنوي موعده 12 مايو و17 أغسطس و12 نوفمبر و12 فبراير. والشركات الفردية ذات الإقرار السنوي تقدمه في موعد أقصاه 12 مايو من السنة التالية، أو 26 يونيو مع مهلة المكاتب المحاسبية (byråanstånd). تُدفع الضريبة في اليوم نفسه، وإذا وقع الموعد في عطلة نهاية الأسبوع ينتقل إلى يوم العمل التالي.",
+      sv: "Det beror på redovisningsperioden. Med månadsmoms och ett beskattningsunderlag på högst 40 miljoner kronor är sista dagen den 12:e i andra månaden efter perioden, den 17:e i januari och augusti. Kvartalsmoms ska lämnas senast 12 maj, 17 augusti, 12 november och 12 februari. Enskilda firmor med årsmoms lämnar senast 12 maj året efter, eller 26 juni med byråanstånd (28 juni 2027). Momsen betalas samma dag, och faller dagen på en helg gäller nästa vardag.",
+      en: "It depends on the reporting period. With monthly VAT and taxable turnover up to SEK 40 million, the deadline is the 12th of the second month after the period, or the 17th in January and August. Quarterly returns are due by 12 May, 17 August, 12 November and 12 February. Sole traders with yearly VAT file by 12 May the following year, or 26 June with an accounting-firm extension (28 June in 2027). The VAT is paid the same day, and a deadline falling on a weekend moves to the next weekday.",
+      ar: "يتوقف ذلك على فترة الإقرار. في الإقرار الشهري مع مبيعات خاضعة للضريبة لا تتجاوز 40 مليون كرونة، يكون آخر موعد اليوم 12 من الشهر الثاني بعد الفترة، واليوم 17 في يناير وأغسطس. والإقرار الربع سنوي موعده 12 مايو و17 أغسطس و12 نوفمبر و12 فبراير. والشركات الفردية ذات الإقرار السنوي تقدمه في موعد أقصاه 12 مايو من السنة التالية، أو 26 يونيو مع مهلة المكاتب المحاسبية (byråanstånd)، أي 28 يونيو في 2027. تُدفع الضريبة في اليوم نفسه، وإذا وقع الموعد في عطلة نهاية الأسبوع ينتقل إلى يوم العمل التالي.",
     },
   },
   {
