@@ -42,27 +42,27 @@ const SERVICE_KEYS = [
 export const locationPages: LocationPage[] = [
   {
     locationId: "trollhattan",
-    slug: { sv: "trollhattan", en: "trollhattan", ar: "تروللهاتان" },
-    cityName: { sv: "Trollhättan", en: "Trollhättan", ar: "تروللهاتان" },
+    slug: { sv: "trollhattan", en: "trollhattan", ar: "ترولهتان" },
+    cityName: { sv: "Trollhättan", en: "Trollhättan", ar: "ترولهتان" },
     metaTitle: {
       sv: "Redovisningsbyrå i Trollhättan",
       en: "Accounting firm in Trollhättan",
-      ar: "مكتب محاسبة في تروللهاتان",
+      ar: "مكتب محاسبة في ترولهتان",
     },
     metaDescription: {
       sv: "Srf-auktoriserad redovisningsbyrå i Trollhättan: bokföring, lön, moms, bokslut och deklaration för företag i Trollhättan, Vänersborg och Uddevalla.",
       en: "Srf-authorized accounting firm in Trollhättan: bookkeeping, payroll, VAT, annual accounts and tax returns. Service in Swedish, English and Arabic.",
-      ar: "مكتب محاسبة معتمد من Srf في تروللهاتان: مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية، بالعربية والسويدية والإنجليزية.",
+      ar: "مكتب محاسبة معتمد من Srf في ترولهتان: مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية، بالعربية والسويدية والإنجليزية.",
     },
     title: {
       sv: "Redovisningsbyrå i Trollhättan",
       en: "Accounting firm in Trollhättan",
-      ar: "مكتب محاسبة في تروللهاتان",
+      ar: "مكتب محاسبة في ترولهتان",
     },
     intro: {
       sv: "Economy Codes AB är en Srf-auktoriserad redovisningsbyrå med kontor på Åkerssjövägen 10 i Trollhättan. Vi hjälper små och medelstora företag i Trollhättan, Vänersborg, Uddevalla och resten av Västra Götaland med bokföring, lön, moms, bokslut och deklaration — på svenska, engelska och arabiska.",
       en: "Economy Codes AB is an Srf-authorized accounting firm with an office at Åkerssjövägen 10 in Trollhättan. We help small and medium-sized businesses in Trollhättan, Vänersborg, Uddevalla and the rest of Västra Götaland with bookkeeping, payroll, VAT, annual accounts and tax returns — in Swedish, English and Arabic.",
-      ar: "Economy Codes AB مكتب محاسبة معتمد من Srf، ولديه مكتب في Åkerssjövägen 10 في تروللهاتان. نساعد الشركات الصغيرة والمتوسطة في تروللهاتان وفينرسبوري وأوديفالا وبقية منطقة Västra Götaland في مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية — بالعربية والسويدية والإنجليزية.",
+      ar: "Economy Codes AB مكتب محاسبة معتمد من Srf، ولديه مكتب في Åkerssjövägen 10 في ترولهتان. نساعد الشركات الصغيرة والمتوسطة في ترولهتان وفينرسبوري وأوديفالا وبقية منطقة Västra Götaland في مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية — بالعربية والسويدية والإنجليزية.",
     },
     nearbyAreas: [
       "Trollhättan",
@@ -159,16 +159,16 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "يمكنك مقابلتنا في مكتبنا في تروللهاتان عندما ترغب في مراجعة أوضاعك المالية شخصيًا، وإنجاز بقية الأمور رقميًا. ترسل مستنداتك مثل الإيصالات والفواتير وكشوف الحساب إلكترونيًا، غالبًا عبر Fortnox، ونقوم بتسجيلها ومطابقتها بشكل مستمر.",
+          text: "يمكنك مقابلتنا في مكتبنا في ترولهتان عندما ترغب في مراجعة أوضاعك المالية شخصيًا، وإنجاز بقية الأمور رقميًا. ترسل مستنداتك مثل الإيصالات والفواتير وكشوف الحساب إلكترونيًا، غالبًا عبر Fortnox، ونقوم بتسجيلها ومطابقتها بشكل مستمر.",
         },
         {
           type: "heading",
           level: 2,
-          text: "محاسبة للشركات في تروللهاتان وفينرسبوري",
+          text: "محاسبة للشركات في ترولهتان وفينرسبوري",
         },
         {
           type: "paragraph",
-          text: "نعمل مع الشركات المحدودة والمنشآت الفردية والجمعيات في تروللهاتان وما حولها. هادي المعاني مستشار محاسبة معتمد ومستشار رواتب معتمد، ويبقى لديك الشخص نفسه للتواصل طوال فترة التعاون.",
+          text: "نعمل مع الشركات المحدودة والمنشآت الفردية والجمعيات في ترولهتان وما حولها. هادي المعاني مستشار محاسبة معتمد ومستشار رواتب معتمد، ويبقى لديك الشخص نفسه للتواصل طوال فترة التعاون.",
         },
         {
           type: "list",
@@ -183,11 +183,11 @@ export const locationPages: LocationPage[] = [
         {
           type: "heading",
           level: 2,
-          text: "وكالة تسويق للشركات في تروللهاتان",
+          text: "وكالة تسويق للشركات في ترولهتان",
         },
         {
           type: "paragraph",
-          text: "Economy Codes هي أيضًا وكالة تسويق رقمي. نبني المواقع الإلكترونية ونعمل على تحسين محركات البحث SEO والإعلانات على جوجل ووسائل التواصل الاجتماعي، ليصل مزيد من العملاء في تروللهاتان وبقية السويد إلى شركتك.",
+          text: "Economy Codes هي أيضًا وكالة تسويق رقمي. نبني المواقع الإلكترونية ونعمل على تحسين محركات البحث SEO والإعلانات على جوجل ووسائل التواصل الاجتماعي، ليصل مزيد من العملاء في ترولهتان وبقية السويد إلى شركتك.",
         },
       ],
     },
@@ -199,12 +199,12 @@ export const locationPages: LocationPage[] = [
         question: {
           sv: "Kan jag träffa en redovisningskonsult i Trollhättan?",
           en: "Can I meet an accountant in Trollhättan?",
-          ar: "هل يمكنني مقابلة محاسب في تروللهاتان؟",
+          ar: "هل يمكنني مقابلة محاسب في ترولهتان؟",
         },
         answer: {
           sv: "Ja. Vi har kontor på Åkerssjövägen 10 i Trollhättan för dig som föredrar att träffas på plats. Kontakta oss först så bokar vi en tid som passar.",
           en: "Yes. We have an office at Åkerssjövägen 10 in Trollhättan for clients who prefer to meet in person. Contact us first and we'll book a time that suits you.",
-          ar: "نعم. لدينا مكتب في Åkerssjövägen 10 في تروللهاتان لمن يفضل اللقاء الشخصي. تواصل معنا أولًا وسنحدد موعدًا يناسبك.",
+          ar: "نعم. لدينا مكتب في Åkerssjövägen 10 في ترولهتان لمن يفضل اللقاء الشخصي. تواصل معنا أولًا وسنحدد موعدًا يناسبك.",
         },
       },
       {
@@ -213,7 +213,7 @@ export const locationPages: LocationPage[] = [
         question: {
           sv: "Hjälper ni företag utanför Trollhättan?",
           en: "Do you help businesses outside Trollhättan?",
-          ar: "هل تساعدون شركات خارج تروللهاتان؟",
+          ar: "هل تساعدون شركات خارج ترولهتان؟",
         },
         answer: {
           sv: "Ja. Vi hjälper företag i Vänersborg, Uddevalla och resten av Västra Götaland, och arbetar digitalt med kunder i hela Sverige oavsett var företaget är registrerat.",
@@ -225,27 +225,27 @@ export const locationPages: LocationPage[] = [
   },
   {
     locationId: "mellerud",
-    slug: { sv: "mellerud", en: "mellerud", ar: "ميلروود" },
-    cityName: { sv: "Mellerud", en: "Mellerud", ar: "ميلَّروود" },
+    slug: { sv: "mellerud", en: "mellerud", ar: "ميلرود" },
+    cityName: { sv: "Mellerud", en: "Mellerud", ar: "ميلرود" },
     metaTitle: {
       sv: "Redovisningsbyrå i Mellerud och Dalsland",
       en: "Accounting firm in Mellerud and Dalsland",
-      ar: "مكتب محاسبة في ميلَّروود ودالسلاند",
+      ar: "مكتب محاسبة في ميلرود ودالسلاند",
     },
     metaDescription: {
       sv: "Srf-auktoriserad redovisningsbyrå i Mellerud: bokföring, lön, moms, bokslut och deklaration för företag i Mellerud, Åmål, Bengtsfors och hela Dalsland.",
       en: "Srf-authorized accounting firm in Mellerud: bookkeeping, payroll, VAT, annual accounts and tax returns for businesses across Dalsland, in English and Arabic.",
-      ar: "مكتب محاسبة معتمد من Srf في ميلَّروود: مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية للشركات في دالسلاند، بالعربية.",
+      ar: "مكتب محاسبة معتمد من Srf في ميلرود: مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية للشركات في دالسلاند، بالعربية.",
     },
     title: {
       sv: "Redovisningsbyrå i Mellerud och Dalsland",
       en: "Accounting firm in Mellerud and Dalsland",
-      ar: "مكتب محاسبة في ميلَّروود ودالسلاند",
+      ar: "مكتب محاسبة في ميلرود ودالسلاند",
     },
     intro: {
       sv: "Economy Codes AB är en Srf-auktoriserad redovisningsbyrå med kontor på Backegatan 13C i Mellerud. Vi hjälper små och medelstora företag i Mellerud, Åmål, Bengtsfors, Färgelanda och resten av Dalsland med bokföring, lön, moms, bokslut och deklaration — på svenska, engelska och arabiska.",
       en: "Economy Codes AB is an Srf-authorized accounting firm with an office at Backegatan 13C in Mellerud. We help small and medium-sized businesses in Mellerud, Åmål, Bengtsfors, Färgelanda and the rest of Dalsland with bookkeeping, payroll, VAT, annual accounts and tax returns — in Swedish, English and Arabic.",
-      ar: "Economy Codes AB مكتب محاسبة معتمد من Srf، ولديه مكتب في Backegatan 13C في ميلَّروود. نساعد الشركات الصغيرة والمتوسطة في ميلَّروود وأومول وبنغتسفورش وفيرغيلاندا وبقية منطقة دالسلاند في مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية — بالعربية والسويدية والإنجليزية.",
+      ar: "Economy Codes AB مكتب محاسبة معتمد من Srf، ولديه مكتب في Backegatan 13C في ميلرود. نساعد الشركات الصغيرة والمتوسطة في ميلرود وأومول وبنغتسفورش وفيرغيلاندا وبقية منطقة دالسلاند في مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية — بالعربية والسويدية والإنجليزية.",
     },
     nearbyAreas: [
       "Mellerud",
@@ -343,12 +343,12 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "من مكتبنا في ميلَّروود نساعد الشركات في جميع أنحاء دالسلاند. يمكنك مقابلتنا شخصيًا عندما ترغب في مراجعة أوضاعك المالية، وإنجاز الأمور اليومية رقميًا — ترسل مستنداتك إلكترونيًا، غالبًا عبر Fortnox، ونقوم بتسجيلها ومطابقتها بشكل مستمر.",
+          text: "من مكتبنا في ميلرود نساعد الشركات في جميع أنحاء دالسلاند. يمكنك مقابلتنا شخصيًا عندما ترغب في مراجعة أوضاعك المالية، وإنجاز الأمور اليومية رقميًا — ترسل مستنداتك إلكترونيًا، غالبًا عبر Fortnox، ونقوم بتسجيلها ومطابقتها بشكل مستمر.",
         },
         {
           type: "heading",
           level: 2,
-          text: "كيف نساعد الشركات في ميلَّروود",
+          text: "كيف نساعد الشركات في ميلرود",
         },
         {
           type: "list",
@@ -371,7 +371,7 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "نحن أيضًا وكالة تسويق رقمي. نبني المواقع الإلكترونية ونعمل على تحسين محركات البحث SEO والإعلانات على جوجل ووسائل التواصل الاجتماعي للشركات في ميلَّروود ودالسلاند وبقية السويد.",
+          text: "نحن أيضًا وكالة تسويق رقمي. نبني المواقع الإلكترونية ونعمل على تحسين محركات البحث SEO والإعلانات على جوجل ووسائل التواصل الاجتماعي للشركات في ميلرود ودالسلاند وبقية السويد.",
         },
       ],
     },
@@ -383,12 +383,12 @@ export const locationPages: LocationPage[] = [
         question: {
           sv: "Kan jag träffa en redovisningskonsult i Mellerud?",
           en: "Can I meet an accountant in Mellerud?",
-          ar: "هل يمكنني مقابلة محاسب في ميلَّروود؟",
+          ar: "هل يمكنني مقابلة محاسب في ميلرود؟",
         },
         answer: {
           sv: "Ja. Vi har kontor på Backegatan 13C i Mellerud för dig som föredrar att träffas på plats. Kontakta oss först så bokar vi en tid som passar.",
           en: "Yes. We have an office at Backegatan 13C in Mellerud for clients who prefer to meet in person. Contact us first and we'll book a time that suits you.",
-          ar: "نعم. لدينا مكتب في Backegatan 13C في ميلَّروود لمن يفضل اللقاء الشخصي. تواصل معنا أولًا وسنحدد موعدًا يناسبك.",
+          ar: "نعم. لدينا مكتب في Backegatan 13C في ميلرود لمن يفضل اللقاء الشخصي. تواصل معنا أولًا وسنحدد موعدًا يناسبك.",
         },
       },
       {

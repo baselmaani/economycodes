@@ -63,6 +63,17 @@ export const legacyRedirects: LegacyRedirect[] = [
   },
   // Arabic paths are matched and sent percent-encoded (see
   // config/service-redirects.ts); a raw source never matches a request.
+  // Arabic city names now follow the common spelling (2026-12-07).
+  {
+    source: encodeURI("/ar/مكتب-محاسبة/تروللهاتان"),
+    destination: encodeURI("/ar/مكتب-محاسبة/ترولهتان"),
+    permanent: true,
+  },
+  {
+    source: encodeURI("/ar/مكتب-محاسبة/ميلروود"),
+    destination: encodeURI("/ar/مكتب-محاسبة/ميلرود"),
+    permanent: true,
+  },
   {
     source: encodeURI("/ar/الخدمات/تأسيس-جمعية"),
     destination: encodeURI("/ar/الخدمات/تأسيس-جمعية-في-السويد"),

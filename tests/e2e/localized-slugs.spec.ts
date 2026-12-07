@@ -232,6 +232,25 @@ test.describe("Arabic legacy redirect", () => {
       expect(location).toBe("/ar/الخدمات/تأسيس-جمعية-في-السويد");
     }
   });
+
+  for (const [from, to] of [
+    ["تروللهاتان", "ترولهتان"],
+    ["ميلروود", "ميلرود"],
+  ]) {
+    test(`office ${from} redirects to its new spelling`, async ({
+      request,
+    }) => {
+      const res = await request.get(encodeURI(`/ar/مكتب-محاسبة/${from}`), {
+        maxRedirects: 0,
+      });
+      expect(res.status()).toBe(308);
+      for (const location of locations(res)) {
+        expect(location).toBe(`/ar/مكتب-محاسبة/${to}`);
+      }
+      const page = await request.get(encodeURI(`/ar/مكتب-محاسبة/${to}`));
+      expect(page.status()).toBe(200);
+    });
+  }
 });
 
 test.describe("language switcher", () => {

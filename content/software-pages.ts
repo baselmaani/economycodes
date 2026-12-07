@@ -329,7 +329,7 @@ export const softwareOverview = {
     body: {
       sv: "Skärmbilderna på de här sidorna kommer från Demo Installation AB, ett påhittat installationsföretag i Trollhättan med två anställda. Företaget installerar värmepumpar och el åt bostadsrättsföreningar, fastighetsägare och privatpersoner, köper material från grossister och betalar ut lön varje månad. Alla namn och belopp är exempeldata.",
       en: "The screenshots on these pages come from Demo Installation AB, a made-up installation company in Trollhättan with two employees. It installs heat pumps and electrics for housing cooperatives, property owners and private customers, buys materials from wholesalers and pays salaries every month. All names and amounts are demo data.",
-      ar: "تأتي لقطات الشاشة في هذه الصفحات من Demo Installation AB، وهي شركة تركيبات خيالية في تروللهاتان لديها موظفان. تركّب الشركة المضخات الحرارية والأعمال الكهربائية لجمعيات السكن ومالكي العقارات والأفراد، وتشتري المواد من تجار الجملة وتدفع الرواتب كل شهر. جميع الأسماء والمبالغ بيانات تجريبية.",
+      ar: "تأتي لقطات الشاشة في هذه الصفحات من Demo Installation AB، وهي شركة تركيبات خيالية في ترولهتان لديها موظفان. تركّب الشركة المضخات الحرارية والأعمال الكهربائية لجمعيات السكن ومالكي العقارات والأفراد، وتشتري المواد من تجار الجملة وتدفع الرواتب كل شهر. جميع الأسماء والمبالغ بيانات تجريبية.",
     },
   },
   faqs: [

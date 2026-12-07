@@ -6,7 +6,7 @@ export const locations: Location[] = [
     name: {
       sv: "Economy Codes, Mellerud",
       en: "Economy Codes, Mellerud",
-      ar: "Economy Codes، ميلَّروود",
+      ar: "Economy Codes، ميلرود",
     },
     streetAddress: "Backegatan 13C",
     postalCode: "464 30",
@@ -23,7 +23,7 @@ export const locations: Location[] = [
     name: {
       sv: "Economy Codes, Trollhättan",
       en: "Economy Codes, Trollhättan",
-      ar: "Economy Codes، تروللهاتان",
+      ar: "Economy Codes، ترولهتان",
     },
     streetAddress: "Åkerssjövägen 10",
     postalCode: "461 53",

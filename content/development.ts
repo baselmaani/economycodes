@@ -120,7 +120,7 @@ export const developmentFacts = {
       value: {
         sv: "Mellerud och Trollhättan",
         en: "Mellerud and Trollhättan",
-        ar: "ميلَّروود وتروللهاتان",
+        ar: "ميلرود وترولهتان",
       },
     },
     {

@@ -68,7 +68,7 @@ export const faqs: Faq[] = [
     answer: {
       sv: "Ja. Vi arbetar digitalt med kunder i hela Sverige via säker filöverföring, telefon och video, oavsett var företaget är registrerat. Vi har också fysiska kontor i Mellerud och Trollhättan för dig som föredrar att träffas på plats.",
       en: "Yes. We work digitally with clients throughout Sweden using secure file sharing, phone, and video, regardless of where the company is registered. We also have physical offices in Mellerud and Trollhättan for clients who prefer to meet in person.",
-      ar: "نعم. نعمل رقميًا مع العملاء في جميع أنحاء السويد عبر مشاركة ملفات آمنة والهاتف والفيديو، بغض النظر عن مكان تسجيل الشركة. ولدينا أيضًا مكاتب فعلية في ميلَّروود وتروللهاتان لمن يفضل اللقاء الشخصي.",
+      ar: "نعم. نعمل رقميًا مع العملاء في جميع أنحاء السويد عبر مشاركة ملفات آمنة والهاتف والفيديو، بغض النظر عن مكان تسجيل الشركة. ولدينا أيضًا مكاتب فعلية في ميلرود وترولهتان لمن يفضل اللقاء الشخصي.",
     },
   },
   {
@@ -209,7 +209,7 @@ export const faqs: Faq[] = [
     answer: {
       sv: "Ja. Digital marknadsföring kan skötas helt på distans, så vi arbetar med företag i hela Sverige via telefon, video, mejl och WhatsApp. Vi har kontor i Mellerud och Trollhättan.",
       en: "Yes. Digital marketing can be handled entirely remotely, so we work with businesses throughout Sweden by phone, video, email, and WhatsApp. Our offices are in Mellerud and Trollhättan.",
-      ar: "نعم. يمكن إدارة التسويق الرقمي عن بُعد بالكامل، لذلك نعمل مع الشركات في جميع أنحاء السويد عبر الهاتف والفيديو والبريد الإلكتروني وواتساب. ومكاتبنا في ميلَّروود وتروللهاتان.",
+      ar: "نعم. يمكن إدارة التسويق الرقمي عن بُعد بالكامل، لذلك نعمل مع الشركات في جميع أنحاء السويد عبر الهاتف والفيديو والبريد الإلكتروني وواتساب. ومكاتبنا في ميلرود وترولهتان.",
     },
   },
   {
