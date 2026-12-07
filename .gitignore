@@ -44,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dashboard override backups (scripts/cms-sync.ts)
+/.override-backups/

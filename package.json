@@ -14,7 +14,8 @@
     "verify": "npm run lint && npm run typecheck && npm run test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "cms:seed": "tsx scripts/seed-cms.ts"
+    "cms:seed": "tsx scripts/seed-cms.ts",
+    "cms:sync": "tsx scripts/cms-sync.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

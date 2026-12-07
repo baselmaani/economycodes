@@ -51,6 +51,7 @@ Password-protected dashboard for editing page SEO/text/images, managing articles
 - **Setup:** `npm run db:migrate` (tables in `drizzle/`), then `npm run cms:seed` to copy `content/articles/*` into the database (`-- --force` overwrites existing rows). After schema changes in `lib/db/schema.ts`, run `npm run db:generate`.
 - **Code:** `lib/cms/pages/` is the registry of editable page fields (add a field there, then read it via `getPageContent()` in the page); `lib/cms/content.ts` holds the cached public reads; `lib/cms/service/` holds every write (validation, DB, cache invalidation), shared by the dashboard's server actions (which invalidate via `updateTag()`) and the AI connector (`revalidateTag(tag, { expire: 0 })`); `lib/cms/schemas.ts` defines the article JSON format (download a template from the import page).
 - **Messages:** contact-form submissions are stored in `contact_submissions` (best effort, alongside the email) and listed under Dashboard → Messages.
+- **Rewriting copy that was edited in the dashboard:** a dashboard edit overrides the coded text for good, so list a rewritten field in `content/override-resets.ts` in the same commit. After the deploy, `npm run cms:sync` (needs `MCP_API_TOKEN`) shows which of those fields the live dashboard still overrides; `-- --apply` backs each touched page up to `.override-backups/` and clears the fields through the AI connector; `-- --restore <dir>` puts a backup back.
 
 ## AI connector (MCP, `/api/mcp`)
 
