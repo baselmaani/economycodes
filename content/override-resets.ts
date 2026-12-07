@@ -85,6 +85,23 @@ export const OVERRIDE_RESETS: OverrideReset[] = [
     reason:
       "Code FAQs corrected and extended; a saved list hides every FAQ added in code (2026-12-07).",
   },
+  {
+    page: "tjanster",
+    fields: ["text.intro"],
+    reason:
+      "Lead names momsdeklaration and the three languages; Arabic terms follow the glossary (2026-12-07).",
+  },
+  ...["trollhattan", "mellerud"].map((id) => ({
+    page: `location:${id}`,
+    fields: [
+      "seo.description",
+      "text.intro",
+      "blocks.body",
+      "collections.faqs",
+    ],
+    reason:
+      "Office page rewritten for accounting only: marketing section removed, service links and FAQs added (2026-12-07).",
+  })),
   ...REWRITTEN_SERVICES.map((key) => ({
     page: `service:${key}`,
     fields: SERVICE_REWRITE_FIELDS,

@@ -21,9 +21,9 @@ export const accountingHero = {
   } satisfies Localized<string>,
   /** Direct answer near the top of the page, for readers and answer engines. */
   lead: {
-    sv: "Economy Codes AB är en Srf-auktoriserad redovisningsbyrå som sköter bokföring, lön, moms, bokslut och deklaration åt små och medelstora företag. Du skickar underlagen digitalt och vi tar hand om resten – med kunder i hela Sverige och kontor i Mellerud och Trollhättan.",
-    en: "Economy Codes AB is an Srf-authorized accounting firm that handles bookkeeping, payroll, VAT, annual accounts and tax returns for small and medium-sized businesses. You send your documents digitally and we take care of the rest – with clients across Sweden and offices in Mellerud and Trollhättan.",
-    ar: "Economy Codes AB مكتب محاسبة معتمد من Srf يتولى مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية للشركات الصغيرة والمتوسطة. ترسل مستنداتك رقميًا ونتولى نحن الباقي – مع عملاء في جميع أنحاء السويد ومكاتب في ميلرود وترولهتان.",
+    sv: "Economy Codes AB är en Srf-auktoriserad redovisningsbyrå som hjälper små och medelstora företag med bokföring, momsdeklaration, lön, bokslut och deklaration. Du skickar underlagen digitalt och vi sköter redovisningen, för kunder i hela Sverige och med kontor i Trollhättan och Mellerud. Vi arbetar på svenska, engelska och arabiska.",
+    en: "Economy Codes AB is an Srf-authorized accounting firm that helps small and medium-sized businesses with bookkeeping, VAT returns, payroll, annual accounts and tax returns. You send your documents digitally and we keep the accounts, for clients across Sweden and with offices in Trollhättan and Mellerud. We work in Swedish, English and Arabic.",
+    ar: "Economy Codes AB مكتب محاسبة معتمد من Srf، يساعد الشركات الصغيرة والمتوسطة في مسك الدفاتر (bokföring) وإقرار ضريبة القيمة المضافة (momsdeklaration) والرواتب والحسابات الختامية (bokslut) والإقرار الضريبي. ترسل مستنداتك إلكترونيًا ونتولى نحن المحاسبة، لعملاء في جميع أنحاء السويد، ولدينا مكتبان في ترولهتان وميلرود. نعمل بالعربية والسويدية والإنجليزية.",
   } satisfies Localized<string>,
 };
 
@@ -37,7 +37,7 @@ export const accountingFit = {
   lead: {
     sv: "Vi hjälper enskilda näringsidkare, aktiebolag, handelsbolag och ideella föreningar, samt utländska grundare som vill etablera verksamhet i Sverige. Välj hur mycket du vill göra själv.",
     en: "We help sole traders, limited companies, trading partnerships and non-profit associations, as well as foreign founders setting up a business in Sweden. Choose how much you want to do yourself.",
-    ar: "نساعد أصحاب المنشآت الفردية والشركات المساهمة والشركات التضامنية والجمعيات غير الربحية، وكذلك المؤسسين الأجانب الذين يرغبون في تأسيس نشاط في السويد. اختر مقدار ما تريد القيام به بنفسك.",
+    ar: "نساعد الشركات الفردية (enskild firma) والشركات المحدودة (aktiebolag) وشركات التضامن (handelsbolag) والجمعيات غير الربحية، وكذلك المؤسسين الأجانب الذين يرغبون في تأسيس نشاط في السويد. اختر مقدار ما تريد القيام به بنفسك.",
   } satisfies Localized<string>,
   firm: {
     title: {
@@ -61,7 +61,7 @@ export const accountingFit = {
       ar: [
         "ترسل الإيصالات والفواتير وكشوف الحساب رقميًا",
         "نسجّل القيود ونطابقها بشكل مستمر",
-        "نتولى الرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية",
+        "نتولى الرواتب وضريبة القيمة المضافة والحسابات الختامية والإقرار الضريبي",
         "لديك مستشار معتمد يمكنك سؤاله",
       ],
     } satisfies Localized<string[]>,
