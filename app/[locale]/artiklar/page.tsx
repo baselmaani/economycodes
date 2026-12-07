@@ -16,6 +16,7 @@ import { RevealGroup } from "@/components/motion/RevealGroup";
 import { IconTile } from "@/components/marketing/IconTile";
 import { Button } from "@/components/ui/button";
 import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -55,6 +56,13 @@ export default async function ArticlesIndexPage({
 
   return (
     <Container size="wide" className="py-12 sm:py-16">
+      <PageJsonLd
+        type="CollectionPage"
+        pageKey="artiklar"
+        locale={locale}
+        url={getAbsoluteUrl("/artiklar", locale)}
+        breadcrumb
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: nav("home"), url: getAbsoluteUrl("/", locale) },

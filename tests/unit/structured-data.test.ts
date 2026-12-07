@@ -8,9 +8,21 @@ import { services } from "@/content/services";
 import { legacyRedirects } from "@/config/legacy-redirects";
 import { serviceRedirects } from "@/config/service-redirects";
 import { siteUrl } from "@/lib/site";
+import { faqs } from "@/content/faqs";
+import type { Faq } from "@/content/types";
 import { buildArticleJsonLd } from "@/lib/structured-data/article";
+import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
+import {
+  buildFaqJsonLd,
+  faqOwner,
+  faqsToMarkUp,
+} from "@/lib/structured-data/faq";
 import { PERSON_ID } from "@/lib/structured-data/ids";
-import { buildSiteGraphJsonLd } from "@/lib/structured-data/organization";
+import {
+  buildSiteGraphJsonLd,
+  officeId,
+} from "@/lib/structured-data/organization";
+import { buildWebPageJsonLd } from "@/lib/structured-data/webpage";
 import {
   buildServiceCatalogJsonLd,
   buildServiceJsonLd,
@@ -112,5 +124,103 @@ describe("redirect sources", () => {
       expect(redirect.source, redirect.source).toMatch(/^[\x20-\x7E]+$/);
       expect(redirect.destination, redirect.source).toMatch(/^[\x20-\x7E]+$/);
     }
+  });
+});
+
+describe("organization and offices", () => {
+  const [organization] = buildSiteGraphJsonLd({
+    business: { ...business, orgNumber: "559000-0000", vatNumber: undefined },
+    locations,
+    description: "…",
+    person: hadi,
+    locale: "sv",
+    profileUrl: `${siteUrl}/om-hadi`,
+  })["@graph"] as Record<string, unknown>[];
+
+  it("is one Organization whose offices each have a single address", () => {
+    expect(organization["@type"]).toBe("Organization");
+    expect(organization).not.toHaveProperty("address");
+    for (const office of organization.department as Record<string, unknown>[]) {
+      expect(office["@type"]).toBe("AccountingService");
+      expect(office.address).toMatchObject({ "@type": "PostalAddress" });
+      expect(office["@id"]).toBe(
+        officeId(String(office["@id"]).split("#office-")[1]),
+      );
+    }
+  });
+
+  it("names the org number only once it is set", () => {
+    expect(organization.taxID).toBe("559000-0000");
+    expect(organization).not.toHaveProperty("vatID");
+  });
+});
+
+describe("FAQPage ownership", () => {
+  const faq = (scope: Faq["scope"]) => ({
+    scope,
+    question: { sv: "Fråga?" },
+    answer: { sv: "Svar." },
+  });
+
+  it("marks a shared question up only on the page that owns it", () => {
+    const global = faq("global");
+    const service = faq({ serviceKey: "payroll" });
+    expect(faqOwner(global.scope)).toBe("home");
+    expect(faqOwner(service.scope)).toBe("service:payroll");
+    expect(faqsToMarkUp([global, service], "home")).toEqual([global]);
+    expect(faqsToMarkUp([global, service], "tjanster")).toEqual([]);
+    expect(buildFaqJsonLd([global, service], "sv", "tjanster")).toBeNull();
+  });
+
+  it("always marks up a page's own questions", () => {
+    const own = { question: { sv: "Var?" }, answer: { sv: "Här." } };
+    expect(faqsToMarkUp([own], "location:trollhattan")).toEqual([own]);
+  });
+
+  it("gives every coded FAQ exactly one owner that renders it", () => {
+    for (const item of faqs) {
+      const owner = faqOwner(item.scope);
+      if (owner.startsWith("service:")) {
+        expect(services, owner).toHaveProperty(owner.slice("service:".length));
+      } else {
+        expect(["home", "digital-marknadsforing"], item.id).toContain(owner);
+      }
+    }
+  });
+});
+
+describe("WebPage JSON-LD", () => {
+  it("points at the breadcrumb list and main entity by @id", () => {
+    const page = buildWebPageJsonLd({
+      url,
+      name: "Bokföring",
+      locale: "sv",
+      breadcrumb: true,
+      mainEntity: `${url}#service`,
+      lastReviewed: "2026-12-01",
+    });
+    const crumbs = buildBreadcrumbJsonLd([
+      { name: "Hem", url: `${siteUrl}/` },
+      { name: "Bokföring", url },
+    ]);
+    expect(page["@id"]).toBe(url);
+    expect(page.breadcrumb).toEqual({ "@id": crumbs["@id"] });
+    expect(page.mainEntity).toEqual({
+      "@id": buildServiceJsonLd(services.bookkeeping, "sv", url)["@id"],
+    });
+    expect(page.reviewedBy).toEqual({ "@id": PERSON_ID });
+  });
+
+  it("lists catalog offers by the services' own @id, without a position", () => {
+    const catalog = buildServiceCatalogJsonLd({
+      name: "Redovisning",
+      serviceType: "Redovisning",
+      description: "…",
+      url: `${siteUrl}/tjanster`,
+      entries: [{ name: "Bokföring", description: "…", url }],
+    });
+    const [offer] = catalog.hasOfferCatalog.itemListElement;
+    expect(offer).not.toHaveProperty("position");
+    expect(offer.itemOffered["@id"]).toBe(`${url}#service`);
   });
 });

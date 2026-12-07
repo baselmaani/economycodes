@@ -24,6 +24,7 @@ import { getFaqsByIds, getPerson } from "@/lib/cms/site";
 import { absoluteUrl } from "@/lib/site";
 import { getArticleOgImageUrl } from "@/lib/seo/og-image";
 import { buildArticleJsonLd } from "@/lib/structured-data/article";
+import { buildWebPageJsonLd } from "@/lib/structured-data/webpage";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
 import { buildFaqJsonLd } from "@/lib/structured-data/faq";
 import { getLocalized } from "@/lib/i18n-content";
@@ -150,6 +151,18 @@ export default async function ArticlePage({
       className="prose prose-neutral py-12 sm:py-16"
     >
       <JsonLd
+        data={buildWebPageJsonLd({
+          url: articleUrl,
+          name: getLocalized(article.title, locale),
+          description: getLocalized(article.excerpt, locale),
+          locale,
+          breadcrumb: true,
+          mainEntity: `${articleUrl}#article`,
+          datePublished: article.publishedAt,
+          dateModified: article.updatedAt ?? article.publishedAt,
+        })}
+      />
+      <JsonLd
         data={buildArticleJsonLd(
           article,
           author,
@@ -169,9 +182,9 @@ export default async function ArticlePage({
           },
         ])}
       />
-      {articleFaqs.length > 0 && (
-        <JsonLd data={buildFaqJsonLd(articleFaqs, locale)} />
-      )}
+      <JsonLd
+        data={buildFaqJsonLd(articleFaqs, locale, `article:${article.id}`)}
+      />
       <Breadcrumbs
         items={[
           { label: nav("home"), routeKey: "/" },

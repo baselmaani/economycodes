@@ -14,6 +14,8 @@ import {
   services,
 } from "@/lib/routes";
 import { getPageContent } from "@/lib/cms/content";
+import { officeId } from "@/lib/structured-data/organization";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { locationPageKey } from "@/lib/cms/pages";
 import { getLocalized } from "@/lib/i18n-content";
@@ -125,6 +127,13 @@ export default async function LocationPage({
 
   return (
     <article>
+      <PageJsonLd
+        pageKey={locationPageKey(page.locationId)}
+        locale={locale}
+        url={pageUrl}
+        breadcrumb
+        mainEntity={officeId(page.locationId)}
+      />
       <PageHero
         breadcrumbs={
           <PageBreadcrumbs
@@ -214,7 +223,12 @@ export default async function LocationPage({
         </Container>
       </Section>
 
-      <FaqBlock faqs={pageFaqs} locale={locale} title={text("faqTitle")} />
+      <FaqBlock
+        faqs={pageFaqs}
+        locale={locale}
+        title={text("faqTitle")}
+        page={`location:${page.locationId}`}
+      />
 
       <Container size="content" className="pb-16">
         {otherOffices.length > 0 && (

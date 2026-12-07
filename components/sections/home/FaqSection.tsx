@@ -17,7 +17,7 @@ export async function FaqSection({ locale, content }: SectionProps) {
 
   return (
     <Section tone="tint">
-      <JsonLd data={buildFaqJsonLd(faqs, locale)} />
+      <JsonLd data={buildFaqJsonLd(faqs, locale, "home")} />
       <Container size="wide">
         <Reveal>
           <SectionHeading

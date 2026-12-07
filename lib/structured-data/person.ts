@@ -6,6 +6,7 @@ import {
   AVAILABLE_LANGUAGES,
   PERSON_ID,
   orgRef,
+  SRF,
 } from "@/lib/structured-data/ids";
 
 /** Hadi Al Maani personally holds both credentials below, via Srf konsulterna. */
@@ -33,13 +34,13 @@ export function buildPersonJsonLd(
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "certification",
         name: "Auktoriserad Redovisningskonsult",
-        recognizedBy: { "@type": "Organization", name: "Srf konsulterna" },
+        recognizedBy: SRF,
       },
       {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "certification",
         name: "Auktoriserad Lönekonsult",
-        recognizedBy: { "@type": "Organization", name: "Srf konsulterna" },
+        recognizedBy: SRF,
       },
     ],
   };

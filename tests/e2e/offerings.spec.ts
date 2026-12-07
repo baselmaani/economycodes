@@ -106,7 +106,9 @@ test.describe("landing pages", () => {
           els.map((el) => JSON.parse(el.textContent ?? "{}")["@type"]),
         );
       expect(jsonLdTypes.filter((t) => t === "BreadcrumbList")).toHaveLength(1);
-      expect(jsonLdTypes).toContain("FAQPage");
+      // Their FAQs are shared with the home or service pages, which carry
+      // the FAQPage markup (lib/structured-data/faq.ts).
+      expect(jsonLdTypes).toContain("CollectionPage");
       await page.locator(`[data-cta="${cta}"]`).click();
       await expect(page.locator('select[name="service"]')).toHaveValue(topic);
       await expect(page.locator('textarea[name="message"]')).not.toHaveValue(

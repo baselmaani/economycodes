@@ -1,4 +1,6 @@
-export function JsonLd({ data }: { data: object }) {
+/** Renders nothing for null, so builders can decline to emit a node. */
+export function JsonLd({ data }: { data: object | null }) {
+  if (!data) return null;
   return (
     <script
       type="application/ld+json"

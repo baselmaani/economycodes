@@ -38,6 +38,7 @@ import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
 import { PageHero } from "@/components/page/PageHero";
 import { ProcessSteps } from "@/components/page/ProcessSteps";
 import { ServiceCatalogJsonLd } from "@/components/page/ServiceCatalogJsonLd";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 
 export async function generateMetadata({
   params,
@@ -82,6 +83,14 @@ export default async function AccountingHubPage({
 
   return (
     <>
+      <PageJsonLd
+        type="CollectionPage"
+        pageKey="tjanster"
+        locale={locale}
+        url={pageUrl}
+        breadcrumb
+        mainEntity={`${pageUrl}#service`}
+      />
       <ServiceCatalogJsonLd
         locale={locale}
         name={getLocalized(page.text.heading, locale)}
@@ -209,6 +218,7 @@ export default async function AccountingHubPage({
         faqs={hubFaqs}
         locale={locale}
         title={common("faqTitle")}
+        page="tjanster"
         tone="tint"
       />
 

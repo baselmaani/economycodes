@@ -7,6 +7,8 @@ import type { AppLocale } from "@/i18n/routing";
 import { getAbsoluteUrl, getAlternateLinks } from "@/lib/routes";
 import { CONTACT_FORM_ID } from "@/lib/contact-links";
 import { getPageContent } from "@/lib/cms/content";
+import { ORGANIZATION_ID } from "@/lib/structured-data/ids";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getLocalized } from "@/lib/i18n-content";
 import { getServiceOptions } from "@/lib/service-lookup";
@@ -39,12 +41,22 @@ export default async function ContactPage({
   const nav = await getTranslations({ locale, namespace: "nav" });
   const page = await getPageContent("kontakt");
 
+  const pageUrl = getAbsoluteUrl("/kontakt", locale);
+
   return (
     <Container className="py-12 sm:py-16">
+      <PageJsonLd
+        type="ContactPage"
+        pageKey="kontakt"
+        locale={locale}
+        url={pageUrl}
+        breadcrumb
+        mainEntity={ORGANIZATION_ID}
+      />
       <PageBreadcrumbs
         locale={locale}
         items={[{ label: nav("contact") }]}
-        currentUrl={getAbsoluteUrl("/kontakt", locale)}
+        currentUrl={pageUrl}
       />
       <h1 className="text-page-h1 mt-4 font-semibold text-balance">
         {getLocalized(page.text.heading, locale)}

@@ -30,6 +30,7 @@ import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
 import { PageHero } from "@/components/page/PageHero";
 import { ProcessSteps } from "@/components/page/ProcessSteps";
 import { ServiceCatalogJsonLd } from "@/components/page/ServiceCatalogJsonLd";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 
 export async function generateMetadata({
   params,
@@ -86,6 +87,14 @@ export default async function DigitalMarketingPage({
 
   return (
     <>
+      <PageJsonLd
+        type="CollectionPage"
+        pageKey="digital-marknadsforing"
+        locale={locale}
+        url={hubUrl}
+        breadcrumb
+        mainEntity={`${hubUrl}#service`}
+      />
       <ServiceCatalogJsonLd
         locale={locale}
         name={t("heroTitle")}
@@ -227,7 +236,12 @@ export default async function DigitalMarketingPage({
         </Container>
       </Section>
 
-      <FaqBlock faqs={hubFaqs} locale={locale} title={t("faqTitle")} />
+      <FaqBlock
+        faqs={hubFaqs}
+        locale={locale}
+        title={t("faqTitle")}
+        page="digital-marknadsforing"
+      />
 
       <CtaBand
         title={t("ctaTitle")}

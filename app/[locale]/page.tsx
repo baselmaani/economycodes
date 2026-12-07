@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 import type { AppLocale } from "@/i18n/routing";
-import { getAlternateLinks } from "@/lib/routes";
+import { getAbsoluteUrl, getAlternateLinks } from "@/lib/routes";
+import { ORGANIZATION_ID } from "@/lib/structured-data/ids";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { getPageContent } from "@/lib/cms/content";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { PageSections } from "@/components/sections/PageSections";
@@ -36,6 +38,14 @@ export default async function HomePage({
   const content = await getPageContent("home");
 
   return (
-    <PageSections locale={locale} content={content} registry={homeSections} />
+    <>
+      <PageJsonLd
+        pageKey="home"
+        locale={locale}
+        url={getAbsoluteUrl("/", locale)}
+        mainEntity={ORGANIZATION_ID}
+      />
+      <PageSections locale={locale} content={content} registry={homeSections} />
+    </>
   );
 }

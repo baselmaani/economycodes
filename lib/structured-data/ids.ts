@@ -20,3 +20,10 @@ export const HOME_URL = `${siteUrl}/`;
 
 export const AVAILABLE_LANGUAGES: string[] = [...routing.locales];
 export const AREA_SERVED = { "@type": "Country", name: "Sweden" } as const;
+
+/** Srf konsulterna, the body behind the firm's and Hadi's authorizations. */
+export const SRF = {
+  "@type": "Organization",
+  name: "Srf konsulterna",
+  url: "https://www.srfkonsulterna.se/",
+} as const;

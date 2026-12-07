@@ -119,3 +119,56 @@ test("llms files are fetchable but not indexable", async ({ request }) => {
     expect(res.headers()["x-robots-tag"], path).toBe("noindex");
   }
 });
+
+test.describe("structured data", () => {
+  function jsonLd(html: string): Record<string, unknown>[] {
+    return [
+      ...html.matchAll(
+        /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+      ),
+    ].flatMap((m) => {
+      const data = JSON.parse(m[1]);
+      return data["@graph"] ?? [data];
+    });
+  }
+
+  // Google: FAQ content repeated across a site is marked up once.
+  test("no FAQ question is marked up on two pages", async ({ request }) => {
+    const pages = [
+      "/",
+      "/tjanster",
+      "/om-hadi",
+      "/tjanster/bokforing",
+      "/digital-marknadsforing",
+      "/systemutveckling",
+      "/artiklar/redovisning-i-sverige-guide",
+    ];
+    const seen = new Map<string, string>();
+    for (const path of pages) {
+      const html = await (await request.get(path)).text();
+      for (const node of jsonLd(html)) {
+        if (node["@type"] !== "FAQPage") continue;
+        for (const q of node.mainEntity as { name: string }[]) {
+          expect(seen.get(q.name), `${q.name} on ${path}`).toBeUndefined();
+          seen.set(q.name, path);
+        }
+      }
+    }
+    expect(seen.size).toBeGreaterThan(5);
+  });
+
+  test("a service page names itself, its service and its breadcrumb", async ({
+    request,
+  }) => {
+    const nodes = jsonLd(
+      await (await request.get("/tjanster/bokforing")).text(),
+    );
+    const ids = new Set(nodes.map((node) => node["@id"]));
+    const page = nodes.find((node) => node["@type"] === "WebPage")!;
+    expect(page).toBeTruthy();
+    for (const key of ["breadcrumb", "mainEntity", "isPartOf"] as const) {
+      const ref = (page[key] as { "@id": string })["@id"];
+      expect(ids.has(ref), `${key} → ${ref}`).toBe(true);
+    }
+  });
+});

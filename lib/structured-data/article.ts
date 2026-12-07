@@ -20,6 +20,7 @@ export function buildArticleJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${url}#article`,
     headline: getLocalized(article.title, locale),
     description: getLocalized(article.excerpt, locale),
     datePublished: article.publishedAt,

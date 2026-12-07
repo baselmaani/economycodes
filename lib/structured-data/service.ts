@@ -42,6 +42,7 @@ export function buildServiceJsonLd(
 export interface CatalogEntry {
   name: string;
   description: string;
+  /** The service's own page, whose Service node has the @id `${url}#service`. */
   url: string;
 }
 
@@ -77,11 +78,12 @@ export function buildServiceCatalogJsonLd({
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name,
-      itemListElement: entries.map((entry, index) => ({
+      // Offer has no `position`; the list order is the catalog's order.
+      itemListElement: entries.map((entry) => ({
         "@type": "Offer",
-        position: index + 1,
         itemOffered: {
           "@type": "Service",
+          "@id": `${entry.url}#service`,
           name: entry.name,
           description: entry.description,
           url: entry.url,

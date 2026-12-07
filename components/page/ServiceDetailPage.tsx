@@ -16,6 +16,8 @@ import { buildServiceJsonLd } from "@/lib/structured-data/service";
 import { getContactHref } from "@/lib/contact-links";
 import { getLocalized } from "@/lib/i18n-content";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { servicePageKey } from "@/lib/cms/pages";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { FeatureCard } from "@/components/marketing/FeatureCard";
@@ -100,6 +102,14 @@ export async function ServiceDetailPage({
   return (
     <article>
       <JsonLd data={buildServiceJsonLd(service, locale, canonicalUrl)} />
+      <PageJsonLd
+        pageKey={servicePageKey(service.key)}
+        locale={locale}
+        url={canonicalUrl}
+        breadcrumb
+        mainEntity={`${canonicalUrl}#service`}
+        lastReviewed={service.lastReviewed}
+      />
 
       <PageHero
         breadcrumbs={
@@ -258,6 +268,7 @@ export async function ServiceDetailPage({
           faqs={serviceFaqs}
           locale={locale}
           title={t("faqTitle")}
+          page={`service:${service.key}`}
           tone="tint"
         />
       </div>

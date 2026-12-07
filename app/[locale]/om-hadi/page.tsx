@@ -47,6 +47,8 @@ import {
   type ServiceGroup,
 } from "@/content/service-icons";
 import { buildPersonJsonLd } from "@/lib/structured-data/person";
+import { PERSON_ID } from "@/lib/structured-data/ids";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
 import { buildFaqJsonLd } from "@/lib/structured-data/faq";
 
@@ -100,10 +102,16 @@ export default async function AboutHadiPage({
 
   return (
     <>
+      <PageJsonLd
+        type="ProfilePage"
+        pageKey="om-hadi"
+        locale={locale}
+        url={aboutUrl}
+        breadcrumb
+        mainEntity={PERSON_ID}
+      />
       <JsonLd data={personJsonLd} />
-      {aboutFaqs.length > 0 && (
-        <JsonLd data={buildFaqJsonLd(aboutFaqs, locale)} />
-      )}
+      <JsonLd data={buildFaqJsonLd(aboutFaqs, locale, "om-hadi")} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: nav("home"), url: getAbsoluteUrl("/", locale) },

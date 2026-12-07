@@ -248,6 +248,8 @@ export function SoftwareFaqSection({
       faqs={faqs}
       locale={locale}
       title={getLocalized(softwareCommon.faqTitle, locale)}
+      // Each software page has its own questions.
+      page="bokforingsprogram"
     />
   );
 }

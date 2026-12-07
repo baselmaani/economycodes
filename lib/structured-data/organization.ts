@@ -12,6 +12,7 @@ import {
   HOME_URL,
   ORGANIZATION_ID,
   PERSON_ID,
+  SRF,
   WEBSITE_ID,
   orgRef,
   personRef,
@@ -55,6 +56,11 @@ export interface OfficeJsonLdOptions {
   description?: string;
 }
 
+/** The @id of an office's AccountingService node. */
+export function officeId(locationId: string): string {
+  return `${siteUrl}/#office-${locationId}`;
+}
+
 /**
  * One office as its own AccountingService node. The same @id is used for the
  * organization's `department` list and the office landing page, so both
@@ -67,10 +73,11 @@ export function buildOfficeJsonLd(
 ) {
   return {
     "@type": "AccountingService",
-    "@id": `${siteUrl}/#office-${location.id}`,
+    "@id": officeId(location.id),
     name: `${business.brandName}, ${location.city}`,
     ...(url && { url }),
     ...(description && { description }),
+    image: absoluteUrl("/icon-512.png"),
     telephone: business.phone,
     email: business.email,
     address: buildPostalAddress(location),
@@ -87,14 +94,17 @@ export function buildOfficeJsonLd(
 }
 
 /**
+ * The company as one Organization, with each office a `department` of type
+ * AccountingService that has its own single address: the shape Google
+ * expects for a business with several locations. (A LocalBusiness with two
+ * addresses reads as one place in two spots.)
+ *
  * Economy Codes AB is a confirmed "Srf Auktoriserad Redovisningsbyrå"
  * (authorized by Srf konsulterna, the Swedish industry organization for
  * accounting and payroll consultants) -- represented here via
  * `hasCredential`, an industry certification, not a government-issued
- * license. Org number, VAT number, and legal entity type remain unconfirmed
- * -- see CLIENT-TODO.md -- and are intentionally omitted. Each office is a
- * `department` with its own single address, the shape Google expects for a
- * multi-location LocalBusiness.
+ * license. The org and VAT numbers appear once they are filled in on the
+ * dashboard (CLIENT-TODO.md); never a guess.
  */
 function buildOrganizationJsonLd(
   business: BusinessIdentity,
@@ -104,9 +114,7 @@ function buildOrganizationJsonLd(
 ) {
   const logo = absoluteUrl("/icon-512.png");
   return {
-    // Accounting firm first; ProfessionalService covers the digital
-    // marketing agency side of the same company.
-    "@type": ["AccountingService", "ProfessionalService"],
+    "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: business.brandName,
     legalName: business.legalName,
@@ -129,7 +137,15 @@ function buildOrganizationJsonLd(
       availableLanguage: ["Swedish", "English", "Arabic"],
     },
     employee: personRef,
-    address: locations.map(buildPostalAddress),
+    ...(business.orgNumber && {
+      taxID: business.orgNumber,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "Organisationsnummer",
+        value: business.orgNumber,
+      },
+    }),
+    ...(business.vatNumber && { vatID: business.vatNumber }),
     department: locations.map((location) =>
       buildOfficeJsonLd(business, location, officeOptions(location)),
     ),
@@ -137,10 +153,7 @@ function buildOrganizationJsonLd(
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "certification",
       name: "Srf Auktoriserad Redovisningsbyrå",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "Srf konsulterna",
-      },
+      recognizedBy: SRF,
     },
   };
 }
