@@ -185,6 +185,7 @@ export default async function DigitalMarketingPage({
                 >
                   {areaServices.map((service) => (
                     <ServiceCard
+                      headingLevel={4}
                       key={service.key}
                       service={service}
                       locale={locale}

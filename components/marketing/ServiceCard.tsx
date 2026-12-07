@@ -11,7 +11,6 @@ import { getServiceIcon } from "@/content/service-icons";
 import type { Service } from "@/content/types";
 import { IconTile } from "@/components/marketing/IconTile";
 import { cn } from "@/lib/utils";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 /** Oversized, low-opacity corner watermark for "lg" cards. Takes the icon as
  * a prop (rather than resolving it inline) so it can safely render it as JSX. */
@@ -35,6 +34,7 @@ export async function ServiceCard({
   featured = false,
   size = "default",
   showImage = true,
+  headingLevel = 3,
 }: {
   service: Service;
   locale: AppLocale;
@@ -43,19 +43,24 @@ export async function ServiceCard({
   size?: "default" | "lg";
   /** Set false to always render the icon-only card, even if an image exists. */
   showImage?: boolean;
+  /** 4 when the cards sit under an h3 (a service group's label). */
+  headingLevel?: 3 | 4;
 }) {
   const { teaser, heroImage: image } = await getServiceContent(service);
   const Icon = getServiceIcon(service.key);
   const isLarge = size === "lg";
+  const Heading = headingLevel === 4 ? "h4" : "h3";
 
   return (
     <Link
       href={getServiceHref(locale, service)}
       className="group focus-visible:ring-ring block h-full rounded-2xl focus-visible:ring-2 focus-visible:outline-none"
     >
-      <Card
+      {/* Plain elements rather than ui/card: up to 30 of these sit on one
+          page, and the generic card's classes doubled each one's weight. */}
+      <div
         className={cn(
-          "ring-border group-hover:ring-primary/30 relative h-full gap-3 overflow-hidden ring-1 transition-all duration-200 ease-(--ease-standard) group-hover:-translate-y-1 group-hover:shadow-md",
+          "bg-card text-card-foreground ring-border group-hover:ring-primary/30 relative flex h-full flex-col gap-3 overflow-hidden rounded-xl text-sm shadow-xs ring-1 transition-all duration-200 ease-(--ease-standard) group-hover:-translate-y-1 group-hover:shadow-md",
           isLarge ? "p-6" : "p-5",
           featured && "bg-secondary/40",
         )}
@@ -78,18 +83,18 @@ export async function ServiceCard({
         ) : (
           isLarge && <CardWatermark icon={Icon} />
         )}
-        <CardHeader className="relative flex items-center gap-3 p-0">
+        <div className="relative flex items-center gap-3">
           <IconTile icon={Icon} size={isLarge ? "default" : "sm"} />
-          <CardTitle
+          <Heading
             className={cn(
-              "leading-snug font-semibold",
+              "font-heading leading-snug font-semibold",
               isLarge ? "text-lg" : "text-base",
             )}
           >
             {getLocalized(service.name, locale)}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="relative flex flex-1 flex-col gap-3 p-0">
+          </Heading>
+        </div>
+        <div className="relative flex flex-1 flex-col gap-3">
           <p className="text-muted-foreground line-clamp-2 text-sm">
             {getLocalized(teaser, locale)}
           </p>
@@ -101,8 +106,8 @@ export async function ServiceCard({
               className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
             />
           </span>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </Link>
   );
 }

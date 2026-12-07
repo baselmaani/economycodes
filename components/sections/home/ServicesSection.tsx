@@ -51,6 +51,7 @@ export async function ServicesSection({ locale, content }: SectionProps) {
             >
               {services.map((service) => (
                 <ServiceCard
+                  headingLevel={4}
                   key={service.key}
                   service={service}
                   locale={locale}

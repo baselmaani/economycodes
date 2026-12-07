@@ -9,10 +9,10 @@ import { test, expect } from "@playwright/test";
  * Budgets sit a little above the current size: lower them as pages shrink.
  */
 const BUDGETS: [path: string, rawKb: number, gzipKb: number][] = [
-  ["/", 600, 72],
-  ["/ar", 645, 78],
-  ["/tjanster/bokforing", 325, 45],
-  ["/kontakt", 265, 37],
+  ["/", 455, 60],
+  ["/ar", 495, 66],
+  ["/tjanster/bokforing", 225, 35],
+  ["/kontakt", 170, 28],
 ];
 
 for (const [path, rawKb, gzipKb] of BUDGETS) {

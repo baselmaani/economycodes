@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { Manrope, Noto_Sans_Arabic } from "next/font/google";
 import Script from "next/script";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 
 import { routing, isRtlLocale, type AppLocale } from "@/i18n/routing";
+import { pickClientMessages } from "@/i18n/client-messages";
 import { defaultMetadataBase } from "@/lib/seo/metadata";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -88,7 +89,7 @@ export default async function RootLayout({
 
   const direction = isRtlLocale(locale) ? "rtl" : "ltr";
   const isArabic = locale === "ar";
-  const [business, locations, person, home, locationContents] =
+  const [business, locations, person, home, locationContents, messages] =
     await Promise.all([
       getBusiness(),
       getLocations(),
@@ -99,6 +100,7 @@ export default async function RootLayout({
           getPageContent(locationPageKey(page.locationId)),
         ),
       ),
+      getMessages(),
     ]);
 
   return (
@@ -149,7 +151,10 @@ export default async function RootLayout({
             },
           })}
         />
-        <NextIntlClientProvider locale={locale as AppLocale}>
+        <NextIntlClientProvider
+          locale={locale as AppLocale}
+          messages={pickClientMessages(messages)}
+        >
           <DirectionProvider direction={direction}>
             <SkipLink />
             <Header locale={locale as AppLocale} />

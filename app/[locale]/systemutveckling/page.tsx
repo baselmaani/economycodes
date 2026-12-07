@@ -185,6 +185,7 @@ export default async function DevelopmentPage({
                 <RevealGroup step={60} className="grid gap-4 sm:grid-cols-2">
                   {areaServices.map((service) => (
                     <ServiceCard
+                      headingLevel={4}
                       key={service.key}
                       service={service}
                       locale={locale}

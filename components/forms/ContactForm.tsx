@@ -41,7 +41,7 @@ const initialState: ContactFormState = { status: "idle" };
 // text-base below md keeps iOS Safari from zooming in on focus (it zooms on
 // any form control under 16px).
 const SELECT_CLASS_NAME =
-  "border-input bg-transparent focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 h-10 w-full appearance-none rounded-lg border ps-3 pe-9 text-base transition-colors outline-none focus-visible:ring-3 aria-invalid:ring-3 md:text-sm";
+  "border-input bg-transparent focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 h-10 w-full appearance-none rounded-lg border ps-3 pe-9 text-base transition-colors outline-none focus-visible:ring-3 aria-invalid:ring-3 md:text-sm";
 
 const PREFERRED_CONTACT_OPTIONS = [
   { value: "email", icon: Mail, labelKey: "preferredEmail" },
