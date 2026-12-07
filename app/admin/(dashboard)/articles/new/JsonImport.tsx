@@ -13,6 +13,8 @@ import {
   type ArticleInput,
 } from "@/lib/cms/schemas";
 import { ArticleBody } from "@/components/content/ArticleBody";
+// Article links resolve against the coded articles in the preview.
+import { articles as previewArticles } from "@/content/articles/meta";
 import { PageHeader } from "@/components/admin/PageHeader";
 import {
   ErrorList,
@@ -234,7 +236,10 @@ export function JsonImport() {
               <p className="lead">
                 {preview.excerpt[locale] ?? preview.excerpt.sv}
               </p>
-              <ArticleBody blocks={preview.body[locale] ?? preview.body.sv} />
+              <ArticleBody
+                blocks={preview.body[locale] ?? preview.body.sv}
+                links={{ locale, articles: previewArticles }}
+              />
             </div>
           </SectionCard>
         )}

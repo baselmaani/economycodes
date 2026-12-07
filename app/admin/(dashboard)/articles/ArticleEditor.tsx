@@ -22,6 +22,8 @@ import {
   type ArticleDraft,
 } from "@/lib/cms/article-json";
 import { ArticleBody } from "@/components/content/ArticleBody";
+// Article links resolve against the coded articles in the preview.
+import { articles as previewArticles } from "@/content/articles/meta";
 import { BlockEditor } from "@/components/admin/BlockEditor";
 import { ImageField } from "@/components/admin/ImageField";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -416,7 +418,10 @@ export function ArticleEditor({
               {...dirProps}
             >
               <h1>{draft.title[locale] || draft.title.sv}</h1>
-              <ArticleBody blocks={blocks} />
+              <ArticleBody
+                blocks={blocks}
+                links={{ locale, articles: previewArticles }}
+              />
             </div>
           ) : (
             <BlockEditor

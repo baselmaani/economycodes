@@ -1,12 +1,22 @@
 import type { ContentBlock } from "@/content/types";
+import type { LinkContext } from "@/lib/content/links";
+import { InlineText } from "@/components/content/InlineText";
+import { TableBlock } from "@/components/content/TableBlock";
 
 /**
- * Renders the same ContentBlock union content/services.ts bodies use
- * (heading/paragraph/list/disclaimer) as plain semantic HTML -- the
- * article page wraps this in a `prose` container, so no manual styling
- * is needed here beyond the disclaimer callout.
+ * Renders the ContentBlock union (heading/paragraph/list/disclaimer/table)
+ * as plain semantic HTML -- the article and office pages wrap this in a
+ * `prose` container, so no manual styling is needed here beyond the
+ * disclaimer callout and the table.
  */
-export function ArticleBody({ blocks }: { blocks: ContentBlock[] }) {
+export function ArticleBody({
+  blocks,
+  links,
+}: {
+  blocks: ContentBlock[];
+  /** Resolves the inline links in the text, in the page's language. */
+  links: LinkContext;
+}) {
   return (
     <>
       {blocks.map((block, index) => {
@@ -16,12 +26,18 @@ export function ArticleBody({ blocks }: { blocks: ContentBlock[] }) {
             return <Tag key={index}>{block.text}</Tag>;
           }
           case "paragraph":
-            return <p key={index}>{block.text}</p>;
+            return (
+              <p key={index}>
+                <InlineText text={block.text} links={links} />
+              </p>
+            );
           case "list":
             return (
               <ul key={index}>
-                {block.items.map((item) => (
-                  <li key={item}>{item}</li>
+                {block.items.map((item, itemIndex) => (
+                  <li key={itemIndex}>
+                    <InlineText text={item} links={links} />
+                  </li>
                 ))}
               </ul>
             );
@@ -29,11 +45,13 @@ export function ArticleBody({ blocks }: { blocks: ContentBlock[] }) {
             return (
               <p
                 key={index}
-                className="text-muted-foreground border-border not-prose mt-8 border-t pt-4 text-sm"
+                className="text-muted-foreground border-border not-prose mt-8 border-t pt-4 text-sm [&_a]:underline [&_a]:underline-offset-4"
               >
-                {block.text}
+                <InlineText text={block.text} links={links} />
               </p>
             );
+          case "table":
+            return <TableBlock key={index} table={block} links={links} />;
           default:
             return null;
         }

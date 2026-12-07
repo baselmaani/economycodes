@@ -75,11 +75,23 @@ export interface PersonProfile {
   };
 }
 
+/**
+ * Body text. Paragraphs, list items, table cells and disclaimers may hold
+ * inline links, `[label](service:bookkeeping)` (lib/content/inline.ts).
+ */
 export type ContentBlock =
   | { type: "heading"; level: 2 | 3; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] }
-  | { type: "disclaimer"; text: string };
+  | { type: "disclaimer"; text: string }
+  | {
+      type: "table";
+      /** Says what the table shows; read out first by screen readers. */
+      caption?: string;
+      head: string[];
+      /** Each row has as many cells as `head`; the first cell names the row. */
+      rows: string[][];
+    };
 
 export interface ServiceFaqRef {
   id: string;

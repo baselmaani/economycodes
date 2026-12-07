@@ -1,4 +1,5 @@
-import type { ContentBlock, Faq } from "@/content/types";
+import type { Faq } from "@/content/types";
+import { blocksToMarkdown } from "@/lib/content/markdown";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getArticleLocales } from "@/lib/article-lookup";
 import { getLocalized } from "@/lib/i18n-content";
@@ -32,22 +33,6 @@ const LANGUAGE_NAMES: Record<AppLocale, string> = {
   ar: "العربية",
 };
 
-function blocksToMarkdown(blocks: ContentBlock[]): string[] {
-  return blocks.map((block) => {
-    switch (block.type) {
-      case "heading":
-        // Nested under the page's own "###" heading.
-        return `${"#".repeat(block.level + 2)} ${block.text}`;
-      case "list":
-        return block.items.map((item) => `- ${item}`).join("\n");
-      case "disclaimer":
-        return `> ${block.text}`;
-      default:
-        return block.text;
-    }
-  });
-}
-
 function bulletList(title: string, items: string[]): string[] {
   return items.length === 0
     ? []
@@ -65,6 +50,7 @@ function serviceSection(
   service: CmsService,
   faqs: Faq[],
   locale: AppLocale,
+  articles: CmsArticle[],
 ): string {
   const url = getServiceAlternateLinks(service)[locale];
   return [
@@ -81,7 +67,11 @@ function serviceSection(
       "What to prepare",
       getLocalized(service.whatToPrepare, locale),
     ),
-    ...blocksToMarkdown(getLocalized(service.body, locale)),
+    // Nested under the page's own "###" heading.
+    ...blocksToMarkdown(getLocalized(service.body, locale), {
+      locale,
+      articles,
+    }),
     // The same FAQs the service page shows.
     ...faqsToMarkdown(getFaqsForService(faqs, service.key), locale),
   ].join("\n\n");
@@ -91,6 +81,7 @@ function articleSection(
   article: CmsArticle,
   faqs: Faq[],
   locale: AppLocale,
+  articles: CmsArticle[],
 ): string {
   const url = getArticleAlternateLinks(article)[locale];
   const updated = article.updatedAt ?? article.publishedAt;
@@ -98,7 +89,10 @@ function articleSection(
     `### ${getLocalized(article.title, locale)}`,
     `URL: ${url}\nUpdated: ${updated}`,
     getLocalized(article.excerpt, locale),
-    ...blocksToMarkdown(getLocalized(article.body, locale)),
+    ...blocksToMarkdown(getLocalized(article.body, locale), {
+      locale,
+      articles,
+    }),
     ...faqsToMarkdown(
       faqs.filter((faq) => article.faqIds?.includes(faq.id)),
       locale,
@@ -180,11 +174,15 @@ export async function GET() {
     [
       `## ${LANGUAGE_NAMES[locale]}`,
       ...faqsToMarkdown(generalFaqs, locale),
-      ...services.map((service) => serviceSection(service, faqs, locale)),
+      ...services.map((service) =>
+        serviceSection(service, faqs, locale, indexedArticles),
+      ),
       softwareSection(locale, software),
       ...indexedArticles
         .filter((article) => getArticleLocales(article).includes(locale))
-        .map((article) => articleSection(article, faqs, locale)),
+        .map((article) =>
+          articleSection(article, faqs, locale, indexedArticles),
+        ),
     ].join("\n\n"),
   );
 

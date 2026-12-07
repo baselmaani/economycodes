@@ -1,9 +1,9 @@
 import { getPathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { inquiryTopics, type InquiryTopicKey } from "@/content/inquiries";
+import { CONTACT_FORM_ID } from "@/lib/contact-form-id";
 
-/** Id of the form block on /kontakt, so CTAs land on the form itself. */
-export const CONTACT_FORM_ID = "kontaktformular";
+export { CONTACT_FORM_ID };
 
 /**
  * /kontakt link that lands on the form. `amne` is an inquiry topic's query or

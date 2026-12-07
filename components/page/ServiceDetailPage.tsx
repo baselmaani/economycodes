@@ -29,6 +29,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { RevealLine } from "@/components/motion/RevealLine";
 import { CheckList } from "@/components/page/CheckList";
+import { InlineText } from "@/components/content/InlineText";
+import { TableBlock } from "@/components/content/TableBlock";
 import { ContactActions } from "@/components/page/ContactActions";
 import { CtaBand } from "@/components/page/CtaBand";
 import { FaqBlock } from "@/components/page/FaqBlock";
@@ -68,8 +70,10 @@ export async function ServiceDetailPage({
   const serviceFaqs = getFaqsForService(faqs, service.key);
   const alternates = getServiceAlternateLinks(service);
   const canonicalUrl = alternates[locale];
+  const publishedArticles = await getPublishedArticles();
+  const links = { locale, articles: publishedArticles };
   const relatedArticles = getRelatedArticlesForService(
-    (await getPublishedArticles()).filter(
+    publishedArticles.filter(
       (article) =>
         !article.seo.noindex && getArticleLocales(article).includes(locale),
     ),
@@ -230,7 +234,7 @@ export async function ServiceDetailPage({
             if (block.type === "paragraph") {
               return (
                 <p key={index} className="text-muted-foreground text-body mt-3">
-                  {block.text}
+                  <InlineText text={block.text} links={links} />
                 </p>
               );
             }
@@ -240,8 +244,12 @@ export async function ServiceDetailPage({
                   key={index}
                   className="text-body mt-3 list-none ps-0"
                   items={block.items}
+                  links={links}
                 />
               );
+            }
+            if (block.type === "table") {
+              return <TableBlock key={index} table={block} links={links} />;
             }
             if (block.type === "disclaimer") {
               return (
@@ -254,7 +262,9 @@ export async function ServiceDetailPage({
                     className="text-primary mt-0.5 shrink-0"
                     aria-hidden="true"
                   />
-                  <p className="text-muted-foreground text-sm">{block.text}</p>
+                  <p className="text-muted-foreground text-sm">
+                    <InlineText text={block.text} links={links} />
+                  </p>
                 </div>
               );
             }

@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import type { ContentBlock, Localized, MediaRef } from "@/content/types";
+import { linkTargets } from "@/lib/content/inline";
+import { linkTargetProblem } from "@/lib/content/links";
 
 /**
  * Validation shared by the admin dashboard, the article JSON import, and the
@@ -66,18 +68,61 @@ export const mediaRefSchema = z.object({
   alt: altTextSchema,
 }) satisfies z.ZodType<MediaRef>;
 
+/** Text that may hold inline links; a link that can never resolve is refused. */
+const linkedText = nonEmpty.superRefine((text, ctx) => {
+  for (const target of linkTargets(text)) {
+    const problem = linkTargetProblem(target);
+    if (problem) ctx.addIssue({ code: "custom", message: problem });
+  }
+});
+
+/** A table cell may be empty ("–" reads better, but it is the author's call). */
+const tableCell = z.string().trim();
+
 export const contentBlockSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("heading"),
     level: z.union([z.literal(2), z.literal(3)]),
     text: nonEmpty,
   }),
-  z.object({ type: z.literal("paragraph"), text: nonEmpty }),
+  z.object({ type: z.literal("paragraph"), text: linkedText }),
   z.object({
     type: z.literal("list"),
-    items: z.array(nonEmpty).min(1, "A list needs at least one item"),
+    items: z.array(linkedText).min(1, "A list needs at least one item"),
   }),
-  z.object({ type: z.literal("disclaimer"), text: nonEmpty }),
+  z.object({ type: z.literal("disclaimer"), text: linkedText }),
+  z
+    .object({
+      type: z.literal("table"),
+      caption: z.string().trim().optional(),
+      head: z.array(nonEmpty).min(1, "A table needs at least one column"),
+      rows: z
+        .array(z.array(tableCell.pipe(z.string())))
+        .min(1, "A table needs at least one row"),
+    })
+    .superRefine((table, ctx) => {
+      table.rows.forEach((row, index) => {
+        if (row.length !== table.head.length) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["rows", index],
+            message: `Row ${index + 1} has ${row.length} cells; the header has ${table.head.length}`,
+          });
+        }
+        for (const cell of row) {
+          for (const target of linkTargets(cell)) {
+            const problem = linkTargetProblem(target);
+            if (problem) {
+              ctx.addIssue({
+                code: "custom",
+                path: ["rows", index],
+                message: problem,
+              });
+            }
+          }
+        }
+      });
+    }),
 ]) satisfies z.ZodType<ContentBlock>;
 
 export const blocksSchema = z

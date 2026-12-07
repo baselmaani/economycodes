@@ -14,6 +14,7 @@ const BLOCK_LABELS: Record<ContentBlock["type"], string> = {
   paragraph: "Paragraph",
   list: "Bullet list",
   disclaimer: "Disclaimer",
+  table: "Table",
 };
 
 function newBlock(type: ContentBlock["type"]): ContentBlock {
@@ -22,10 +23,33 @@ function newBlock(type: ContentBlock["type"]): ContentBlock {
       return { type, level: 2, text: "" };
     case "list":
       return { type, items: [""] };
+    case "table":
+      return { type, caption: "", head: ["", ""], rows: [["", ""]] };
     default:
       return { type, text: "" };
   }
 }
+
+type TableBlock = Extract<ContentBlock, { type: "table" }>;
+
+/**
+ * A table as text: the header on the first line, then one row per line,
+ * cells separated by "|". Kept untrimmed so the text round-trips while
+ * typing; saving trims each cell.
+ */
+function tableToText(table: TableBlock): string {
+  return [table.head, ...table.rows].map((row) => row.join("|")).join("\n");
+}
+
+function textToTable(table: TableBlock, text: string): TableBlock {
+  const [head = [""], ...rows] = text
+    .split("\n")
+    .map((line) => line.split("|"));
+  return { ...table, head, rows };
+}
+
+const LINK_HELP =
+  "Links: [text](service:bookkeeping), page:/tjanster, office:trollhattan, article:<id>, contact, contact:payroll or https://…";
 
 /**
  * Edits one locale's article body as a list of blocks (the ContentBlock
@@ -170,7 +194,34 @@ export function BlockEditor({
               </Button>
             </div>
           </div>
-          {block.type === "list" ? (
+          {block.type === "table" ? (
+            <div className="flex flex-col gap-2">
+              <Textarea
+                aria-label="Table caption"
+                value={block.caption ?? ""}
+                onChange={(event) =>
+                  updateAt(index, { ...block, caption: event.target.value })
+                }
+                placeholder="Caption: what the table shows (optional)"
+                className={cn("min-h-10", dirClass)}
+                {...dirProps}
+              />
+              <Textarea
+                aria-label="Table: header on the first line, one row per line, cells separated by |"
+                value={tableToText(block)}
+                onChange={(event) =>
+                  updateAt(index, textToTable(block, event.target.value))
+                }
+                placeholder={"Header | Header\nCell | Cell"}
+                className={cn("min-h-28 font-mono text-xs", dirClass)}
+                {...dirProps}
+              />
+              <p className="text-muted-foreground text-xs">
+                First line is the header; one row per line; separate cells with
+                |. The first cell of a row names it.
+              </p>
+            </div>
+          ) : block.type === "list" ? (
             <Textarea
               aria-label="List items, one per line"
               value={block.items.join("\n")}
@@ -225,6 +276,9 @@ export function BlockEditor({
           Raw JSON
         </Button>
       </div>
+      <p className="text-muted-foreground text-xs" dir="ltr">
+        {LINK_HELP}
+      </p>
     </div>
   );
 }

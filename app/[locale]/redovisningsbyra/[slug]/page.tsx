@@ -13,7 +13,7 @@ import {
   resolveLocationBySlugInAnyLocale,
   services,
 } from "@/lib/routes";
-import { getPageContent } from "@/lib/cms/content";
+import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
 import { officeId } from "@/lib/structured-data/organization";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildPageMetadata } from "@/lib/cms/metadata";
@@ -124,6 +124,7 @@ export default async function LocationPage({
   const otherOffices = locationPages.filter(
     (other) => other.locationId !== page.locationId,
   );
+  const links = { locale, articles: await getPublishedArticles() };
 
   return (
     <article>
@@ -200,7 +201,10 @@ export default async function LocationPage({
         </div>
 
         <div className="prose prose-neutral mt-10 max-w-none">
-          <ArticleBody blocks={getLocalized(content.blocks.body, locale)} />
+          <ArticleBody
+            blocks={getLocalized(content.blocks.body, locale)}
+            links={links}
+          />
         </div>
       </Container>
 

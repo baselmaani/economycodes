@@ -38,7 +38,8 @@ const OVERRIDE_FORMAT = `Override format (every part optional; only keys the pag
   "collections": { "<fieldKey>": [ { "<itemField>": { "sv": "...", "en": "...", "ar": "..." } }, ... ] },
   "images": { "<slotKey>": MediaRef }
 }
-ContentBlock = {"type":"heading","level":2|3,"text":"..."} | {"type":"paragraph","text":"..."} | {"type":"list","items":["..."]} | {"type":"disclaimer","text":"..."}
+ContentBlock = {"type":"heading","level":2|3,"text":"..."} | {"type":"paragraph","text":"..."} | {"type":"list","items":["..."]} | {"type":"disclaimer","text":"..."} | {"type":"table","caption":"...","head":["...",...],"rows":[["...",...],...]}   // every row as long as head
+Inline links in paragraph/list/disclaimer text and table cells: [label](target), target = service:<service key> | page:<route, e.g. /tjanster> | office:<location id> | article:<article id> | contact | contact:<service key> | https://… (official sources). Links follow the page into each language; an unknown target is refused on save.
 MediaRef = {"src":"https://….public.blob.vercel-storage.com/…","width":1200,"height":800,"alt":{"sv":"…","en":"…","ar":"…"}} (use the "mediaRef" returned by list_media / upload tools)
 Fields of kind "plain" or "icon" use only "sv". A missing language falls back to Swedish.`;
 

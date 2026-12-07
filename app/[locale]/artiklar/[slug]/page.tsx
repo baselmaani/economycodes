@@ -143,6 +143,7 @@ export default async function ArticlePage({
     Promise.all(getRelatedServicesForArticle(article).map(getServiceContent)),
   ]);
   const sources = article.sources ?? [];
+  const links = { locale, articles: await getPublishedArticles() };
 
   return (
     <Container
@@ -223,7 +224,9 @@ export default async function ArticlePage({
             />
           </div>
         )}
-        {body && <ArticleBody blocks={getLocalized(body, locale)} />}
+        {body && (
+          <ArticleBody blocks={getLocalized(body, locale)} links={links} />
+        )}
       </Reveal>
       {sources.length > 0 && (
         <section className="not-prose mt-10">
