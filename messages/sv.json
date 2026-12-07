@@ -161,7 +161,12 @@
     "areasTitle": "Här hjälper vi företag",
     "servicesTitle": "Våra tjänster i {city}",
     "otherOfficeTitle": "Vårt andra kontor",
-    "officesTitle": "Våra kontor"
+    "officesTitle": "Våra kontor",
+    "nearestOfficeTitle": "Närmaste kontor",
+    "nearestOfficeNote": "Vi har inget kontor i {city}. Det löpande arbetet sköts digitalt, och vill du träffas är det här närmaste kontor.",
+    "localContactsTitle": "Myndigheter och företagsstöd i {city}",
+    "localFactsTitle": "Bra att veta om företag i {city}",
+    "source": "Källa"
   },
   "consent": {
     "title": "Cookies och statistik",

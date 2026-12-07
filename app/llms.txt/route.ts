@@ -31,7 +31,9 @@ const LABELS: Record<
     digital: string;
     about: string;
     contact: string;
+    allSweden: string;
     insights: string;
+    glossary: string;
     legal: string;
     privacy: string;
     cookies: string;
@@ -45,7 +47,9 @@ const LABELS: Record<
     digital: "Digital marknadsföring",
     about: "Om Hadi",
     contact: "Kontakt",
+    allSweden: "Redovisningsbyrå i hela Sverige",
     insights: "Artiklar",
+    glossary: "Ordlista: redovisningsord på svenska, engelska och arabiska",
     legal: "Juridiskt",
     privacy: "Integritetspolicy",
     cookies: "Cookies",
@@ -58,7 +62,9 @@ const LABELS: Record<
     digital: "Digital marketing",
     about: "About Hadi",
     contact: "Contact",
+    allSweden: "Accounting firm for all of Sweden",
     insights: "Insights",
+    glossary: "Swedish accounting glossary in English and Arabic",
     legal: "Legal",
     privacy: "Privacy policy",
     cookies: "Cookies",
@@ -71,7 +77,9 @@ const LABELS: Record<
     digital: "التسويق الرقمي",
     about: "عن هادي",
     contact: "اتصل بنا",
+    allSweden: "مكتب محاسبة لكل السويد",
     insights: "مقالات",
+    glossary: "قاموس المصطلحات المحاسبية السويدية بالعربية",
     legal: "قانوني",
     privacy: "سياسة الخصوصية",
     cookies: "ملفات تعريف الارتباط",
@@ -121,7 +129,10 @@ function buildLocaleSection(locale: AppLocale, indexable: Indexable): string {
 
   link(t.about, "/om-hadi");
   link(t.contact, "/kontakt");
-  for (const page of indexable.locations) {
+
+  // Offices and city pages under the all-of-Sweden page.
+  link(t.allSweden, "/redovisningsbyra");
+  for (const page of [...indexable.locations, ...indexable.cities]) {
     const title = getLocalized(page.title, locale);
     const url = getLocationAlternateLinks(page)[locale];
     lines.push(`  - [${title}](${url}): ${getLocalized(page.intro, locale)}`);
@@ -134,6 +145,8 @@ function buildLocaleSection(locale: AppLocale, indexable: Indexable): string {
     if (!url) continue;
     lines.push(`  - [${getLocalized(article.title, locale)}](${url})`);
   }
+
+  link(t.glossary, "/ordlista");
 
   lines.push(`- ${t.legal}:`);
   link(t.privacy, "/integritetspolicy", "  ");

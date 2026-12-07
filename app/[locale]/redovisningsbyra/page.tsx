@@ -16,6 +16,7 @@ import { buildPageMetadata } from "@/lib/cms/metadata";
 import { ORGANIZATION_ID } from "@/lib/structured-data/ids";
 import { accountingHero, accountingSections } from "@/content/accounting";
 import { locationPages } from "@/content/location-pages";
+import { visibleCityPages } from "@/content/city-pages";
 import { counties } from "@/content/municipalities";
 import { offerings } from "@/content/offerings";
 import { swedenHubText } from "@/content/sweden-hub";
@@ -68,6 +69,9 @@ export default async function SwedenHubPage({
   }));
   const officeByCode = new Map(
     locationPages.map((page) => [page.municipalityCode, page]),
+  );
+  const cityByCode = new Map(
+    visibleCityPages().map((page) => [page.municipalityCode, page]),
   );
   const officeLabel = getLocalized(swedenHubText.officeLabel, locale);
   const links = { locale, articles: await getPublishedArticles() };
@@ -146,6 +150,7 @@ export default async function SwedenHubPage({
                 >
                   {county.municipalities.map((municipality) => {
                     const office = officeByCode.get(municipality.code);
+                    const city = cityByCode.get(municipality.code);
                     return (
                       <li key={municipality.code}>
                         {office ? (
@@ -161,6 +166,16 @@ export default async function SwedenHubPage({
                             <span lang={locale} className="font-normal">
                               ({officeLabel})
                             </span>
+                          </Link>
+                        ) : city ? (
+                          <Link
+                            href={{
+                              pathname: "/redovisningsbyra/[slug]",
+                              params: { slug: getLocationSlug(locale, city) },
+                            }}
+                            className="text-primary inline-flex min-h-11 items-center font-medium underline underline-offset-2 lg:min-h-8"
+                          >
+                            {municipality.name}
                           </Link>
                         ) : (
                           municipality.name

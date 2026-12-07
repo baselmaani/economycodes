@@ -186,3 +186,46 @@ export const swedenHubPage = definePage({
     },
   ],
 });
+
+export const glossaryPage = definePage({
+  key: "ordlista",
+  label: "Ordlista (accounting glossary)",
+  group: "Pages",
+  routeKey: "/ordlista",
+  updated: "2026-12-07",
+  seo: {
+    title: {
+      sv: "Ordlista: redovisning svenska–arabiska",
+      en: "Swedish accounting glossary",
+      ar: "قاموس المصطلحات المحاسبية السويدية",
+    },
+    description: {
+      sv: "Svenska redovisnings- och skatteord förklarade på svenska, engelska och arabiska: F-skatt, moms, NE-bilaga, K10, arbetsgivaravgifter och fler.",
+      en: "Swedish accounting and tax terms explained in English and Arabic: F-skatt, moms, NE-bilaga, K10, employer contributions and more.",
+      ar: "قاموس المصطلحات المحاسبية والضريبية السويدية مشروحة بالعربية: F-skatt وضريبة القيمة المضافة (moms) وملحق NE ونموذج K10 ورسوم صاحب العمل.",
+    },
+  },
+  text: [
+    {
+      key: "heading",
+      label: "Page heading (H1)",
+      kind: "text",
+      default: {
+        sv: "Ordlista: svenska redovisningsord på engelska och arabiska",
+        en: "Swedish accounting glossary in English and Arabic",
+        ar: "قاموس المصطلحات المحاسبية السويدية بالعربية",
+      },
+    },
+    {
+      key: "intro",
+      label: "Intro under the heading",
+      kind: "textarea",
+      hint: "The terms themselves are in content/glossary-terms.ts.",
+      default: {
+        sv: "Här förklarar vi de svenska ord du möter i bokföringen, i brev från Skatteverket och Bolagsverket och i e-tjänsterna. Varje ord står med sin engelska och arabiska motsvarighet och en kort förklaring av vad det betyder och vad du behöver göra. Ordlistan är skriven av Economy Codes AB, en Srf-auktoriserad redovisningsbyrå.",
+        en: "This glossary explains the Swedish words you meet in your bookkeeping, in letters from Skatteverket and Bolagsverket and in the e-services. Each term is given with its English and Arabic equivalent and a short explanation of what it means and what you need to do. It is written by Economy Codes AB, an Srf-authorized accounting firm.",
+        ar: "نشرح هنا الكلمات السويدية التي تقابلها في مسك الدفاتر، وفي رسائل مصلحة الضرائب (Skatteverket) وهيئة تسجيل الشركات (Bolagsverket)، وفي الخدمات الإلكترونية. كل مصطلح مكتوب بالسويدية مع مقابله بالإنجليزية والعربية، وشرح قصير لمعناه وما المطلوب منك. أعدّ هذا القاموس مكتب Economy Codes AB، وهو مكتب محاسبة معتمد من Srf.",
+      },
+    },
+  ],
+});

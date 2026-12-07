@@ -39,6 +39,47 @@ export function buildServiceJsonLd(
   };
 }
 
+/**
+ * The accounting service as offered to one city: provided by the
+ * organization, with the city (in its county, in Sweden) as areaServed. No
+ * address: the firm has no office there, and the page says so.
+ */
+export function buildCityServiceJsonLd({
+  name,
+  description,
+  url,
+  city,
+  county,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  /** As SCB writes the municipality. */
+  city: string;
+  county: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    serviceType: name,
+    description,
+    url,
+    availableChannel: serviceChannel(url),
+    provider: orgRef,
+    areaServed: {
+      "@type": "City",
+      name: city,
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: county,
+        containedInPlace: AREA_SERVED,
+      },
+    },
+  };
+}
+
 export interface CatalogEntry {
   name: string;
   description: string;

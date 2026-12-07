@@ -4,6 +4,8 @@ import { faqs } from "@/content/faqs";
 import { articles } from "@/content/articles/meta";
 import { articleBodies } from "@/content/articles/body";
 import { servicesList } from "@/content/services";
+import { cityPages } from "@/content/city-pages";
+import { glossaryTerms } from "@/content/glossary";
 import { pageDefs } from "@/lib/cms/pages";
 import type { ContentBlock } from "@/content/types";
 import { contentBlockSchema } from "@/lib/cms/schemas";
@@ -130,6 +132,11 @@ describe("links in coded content", () => {
         ),
       ),
       ...faqs.flatMap((faq) => Object.values(faq.answer)),
+      ...glossaryTerms.flatMap((term) => Object.values(term.definition)),
+      ...cityPages.flatMap((page) => [
+        ...Object.values(page.body).flatMap(texts),
+        ...page.faqs.flatMap((faq) => Object.values(faq.answer)),
+      ]),
     ];
     const ids = new Set(articles.map((article) => article.id));
     for (const text of all) {

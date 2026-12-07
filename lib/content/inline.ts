@@ -7,6 +7,8 @@
  *   service:bookkeeping       a service page, by service key
  *   page:/tjanster            a static page, by its route key
  *   office:trollhattan        an office page, by location id
+ *   city:boras               a city page, by id (plain text until it is live)
+ *   term:f-skatt              a glossary entry on /ordlista
  *   article:accounting-in-sweden-guide   an article, by id
  *   contact / contact:payroll the contact form, optionally with a topic
  *   https://…                 an outside page (official sources)

@@ -161,7 +161,12 @@
     "areasTitle": "المناطق التي نخدمها",
     "servicesTitle": "خدماتنا في {city}",
     "otherOfficeTitle": "مكتبنا الآخر",
-    "officesTitle": "مكاتبنا"
+    "officesTitle": "مكاتبنا",
+    "nearestOfficeTitle": "أقرب مكتب",
+    "nearestOfficeNote": "ليس لدينا مكتب في {city}. يتم العمل المستمر إلكترونيًا، وإذا أردت اللقاء فهذا أقرب مكتب إليك.",
+    "localContactsTitle": "الجهات الرسمية ودعم الشركات في {city}",
+    "localFactsTitle": "معلومات مفيدة عن الأعمال في {city}",
+    "source": "المصدر"
   },
   "consent": {
     "title": "ملفات تعريف الارتباط والإحصاءات",

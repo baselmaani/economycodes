@@ -3,6 +3,7 @@ import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
 import { getPageDef, locationPageKey, servicePageKey } from "@/lib/cms/pages";
 import { liveSoftwarePages } from "@/content/software";
 import { locationPages } from "@/content/location-pages";
+import { liveCityPages } from "@/content/city-pages";
 import { servicesList } from "@/content/services";
 
 /**
@@ -21,6 +22,7 @@ export const STATIC_ROUTES = [
   "/om-hadi",
   "/kontakt",
   "/artiklar",
+  "/ordlista",
   "/integritetspolicy",
   "/cookies",
   "/villkor",
@@ -69,6 +71,8 @@ export async function getIndexablePages() {
     staticRoutes: new Set<IndexableStaticRoute>(staticRoutes),
     services,
     locations,
+    /** Live city pages; code-only, so no dashboard noindex to honour. */
+    cities: liveCityPages(),
     software,
     articles,
     /**

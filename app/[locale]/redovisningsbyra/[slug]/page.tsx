@@ -9,10 +9,15 @@ import {
   getLocationAlternateLinks,
   getLocationSlug,
   locationPages,
+  resolveCityBySlug,
+  resolveCityBySlugInAnyLocale,
   resolveLocationBySlug,
   resolveLocationBySlugInAnyLocale,
   services,
 } from "@/lib/routes";
+import { isCityPreview, visibleCityPages } from "@/content/city-pages";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { CityLandingPage } from "@/components/page/CityLandingPage";
 import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
 import { officeId } from "@/lib/structured-data/organization";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
@@ -45,13 +50,17 @@ interface LocationPageParams {
 /**
  * The office page for this locale and slug. A slug that belongs to another
  * language (e.g. /ar/<office route>/trollhattan) is permanently redirected
- * to this locale's URL for the same office.
+ * to this locale's URL for the same office (or city).
  */
 function resolveOffice(locale: AppLocale, slug: string) {
   const exact = resolveLocationBySlug(locale, slug);
   if (exact) return exact;
+  // A city page answers its own slug; resolveCity renders it.
+  if (resolveCityBySlug(locale, slug)) return undefined;
 
-  const translated = resolveLocationBySlugInAnyLocale(slug);
+  const translated =
+    resolveLocationBySlugInAnyLocale(slug) ??
+    resolveCityBySlugInAnyLocale(slug);
   if (!translated) return undefined;
 
   const target = getPathname({
@@ -67,7 +76,7 @@ function resolveOffice(locale: AppLocale, slug: string) {
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    locationPages.map((page) => ({
+    [...locationPages, ...visibleCityPages()].map((page) => ({
       locale,
       slug: getLocationSlug(locale, page),
     })),
@@ -81,7 +90,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const page = resolveOffice(locale, slug);
-  if (!page) return {};
+  if (!page) {
+    const city = resolveCityBySlug(locale, slug);
+    if (!city) return {};
+    return buildMetadata({
+      locale,
+      title: getLocalized(city.metaTitle, locale),
+      description: getLocalized(city.metaDescription, locale),
+      alternates: getLocationAlternateLinks(city),
+      // A pending page in a preview build is never indexed.
+      noindex: city.status !== "live" || isCityPreview(),
+    });
+  }
 
   return buildPageMetadata(locationPageKey(page.locationId), locale, {
     alternates: getLocationAlternateLinks(page),
@@ -96,6 +116,10 @@ export default async function LocationPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const page = resolveOffice(locale, slug);
+  if (!page) {
+    const city = resolveCityBySlug(locale, slug);
+    if (city) return <CityLandingPage page={city} locale={locale} />;
+  }
   // The office as edited under Business info in the dashboard. Its
   // structured data is the #office node in the root layout's site graph.
   const location = (await getLocations()).find(
@@ -216,10 +240,7 @@ export default async function LocationPage({
       <Section tone="tint">
         <Container size="content">
           <h2 className="text-2xl font-semibold">{text("servicesTitle")}</h2>
-          <RevealGroup
-            step={80}
-            className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
+          <RevealGroup step={80} className="mt-6 grid gap-6 sm:grid-cols-2">
             {featuredServices.map((service) => (
               <ServiceCard
                 key={service.key}

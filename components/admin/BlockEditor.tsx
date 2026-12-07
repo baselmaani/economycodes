@@ -49,7 +49,7 @@ function textToTable(table: TableBlock, text: string): TableBlock {
 }
 
 const LINK_HELP =
-  "Links: [text](service:bookkeeping), page:/tjanster, office:trollhattan, article:<id>, contact, contact:payroll or https://…";
+  "Links: [text](service:bookkeeping), page:/tjanster, office:trollhattan, term:f-skatt, article:<id>, contact, contact:payroll or https://…";
 
 /**
  * Edits one locale's article body as a list of blocks (the ContentBlock

@@ -161,7 +161,12 @@
     "areasTitle": "Areas we serve",
     "servicesTitle": "Our services in {city}",
     "otherOfficeTitle": "Our other office",
-    "officesTitle": "Our offices"
+    "officesTitle": "Our offices",
+    "nearestOfficeTitle": "Nearest office",
+    "nearestOfficeNote": "We have no office in {city}. The ongoing work is done online, and if you want to meet, this is the nearest office.",
+    "localContactsTitle": "Authorities and business support in {city}",
+    "localFactsTitle": "Good to know about doing business in {city}",
+    "source": "Source"
   },
   "consent": {
     "title": "Cookies and statistics",

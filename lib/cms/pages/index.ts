@@ -4,6 +4,7 @@ import {
   articlesPage,
   servicesOverviewPage,
   swedenHubPage,
+  glossaryPage,
 } from "./misc";
 import { developmentPage } from "./development";
 import { digitalPage } from "./digital";
@@ -30,6 +31,7 @@ export const pageDefs: PageDef[] = [
   aboutPage,
   servicesOverviewPage,
   swedenHubPage,
+  glossaryPage,
   digitalPage,
   developmentPage,
   ...softwarePageDefs,

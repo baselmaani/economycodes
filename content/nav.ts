@@ -51,6 +51,10 @@ export const footerNav: NavLink[] = [
     label: { sv: "Artiklar", en: "Insights", ar: "مقالات" },
   },
   {
+    routeKey: "/ordlista",
+    label: { sv: "Ordlista", en: "Glossary", ar: "قاموس المصطلحات" },
+  },
+  {
     routeKey: "/om-hadi",
     label: { sv: "Om Hadi", en: "About Hadi", ar: "عن هادي" },
   },

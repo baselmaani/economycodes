@@ -33,3 +33,27 @@ for (const [locale, { path, office }] of Object.entries(HUB)) {
     ).toHaveCount(1);
   });
 }
+
+// City pages start as "pending" (content/city-pages.ts): until one is set
+// live it answers 404 and the directory doesn't link it.
+test("pending city pages are not public", async ({ page, request }) => {
+  for (const path of [
+    "/redovisningsbyra/goteborg",
+    "/en/accounting-firm/gothenburg",
+    encodeURI("/ar/مكتب-محاسبة/يوتبوري"),
+  ]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+  await page.goto("/redovisningsbyra");
+  await expect(
+    page.locator('#kommuner a[href="/redovisningsbyra/goteborg"]'),
+  ).toHaveCount(0);
+});
+
+test("the glossary lists its terms with anchors", async ({ page }) => {
+  const res = await page.goto("/ordlista");
+  expect(res?.status()).toBe(200);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("#f-skatt h3")).toHaveText("F-skatt");
+  expect(await page.locator("h3").count()).toBeGreaterThanOrEqual(40);
+});

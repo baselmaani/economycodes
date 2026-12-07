@@ -76,6 +76,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   );
 
+  const cityUrls = indexable.cities.flatMap((page) =>
+    localizedEntries(getLocationAlternateLinks(page), page.lastReviewed),
+  );
+
   const softwareUrls = indexedSoftware.flatMap((page) =>
     localizedEntries(
       getAlternateLinks(page.route),
@@ -87,6 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticUrls,
     ...softwareUrls,
     ...locationUrls,
+    ...cityUrls,
     ...serviceUrls,
     ...articleUrls,
   ];

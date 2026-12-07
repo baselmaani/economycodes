@@ -2,6 +2,8 @@ import { localePathPrefix, routing, type AppLocale } from "@/i18n/routing";
 import { SERVICE_ROUTES } from "@/config/service-redirects";
 import { getServiceOffering } from "@/content/service-groups";
 import { locationPages } from "@/content/location-pages";
+import { cityPages, visibleCityPages } from "@/content/city-pages";
+import { getGlossaryTerm } from "@/content/glossary";
 import { servicesList } from "@/content/services";
 import type { Localized } from "@/content/types";
 import { CONTACT_FORM_ID } from "@/lib/contact-form-id";
@@ -78,6 +80,20 @@ export function resolveLink(
         getLocationSlug(locale, page),
       );
     }
+    case "city": {
+      // A pending city page renders its link text only.
+      const page = visibleCityPages().find((p) => p.id === value);
+      if (!page) return null;
+      return pathFor(
+        locale,
+        "/redovisningsbyra/[slug]",
+        getLocationSlug(locale, page),
+      );
+    }
+    case "term":
+      return getGlossaryTerm(value)
+        ? `${pathFor(locale, "/ordlista")}#${value}`
+        : null;
     case "article": {
       const slug = articles?.find((a) => a.id === value)?.slug[locale];
       return slug ? pathFor(locale, "/artiklar/[slug]", slug) : null;
@@ -110,11 +126,19 @@ export function linkTargetProblem(target: string): string | null {
       return locationPages.some((p) => p.locationId === value)
         ? null
         : `No office with the id "${value}"`;
+    case "city":
+      return cityPages.some((p) => p.id === value)
+        ? null
+        : `No city page with the id "${value}"`;
+    case "term":
+      return getGlossaryTerm(value)
+        ? null
+        : `No glossary term with the id "${value}"`;
     case "article":
       return value ? null : "An article link needs the article's id";
     case "contact":
       return null;
     default:
-      return `Unknown link "${target}": use service:, page:, office:, article:, contact or https://`;
+      return `Unknown link "${target}": use service:, page:, office:, city:, term:, article:, contact or https://`;
   }
 }

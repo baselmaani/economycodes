@@ -38,7 +38,7 @@ const ARTICLE_FORMAT = `Article JSON:
   "seo": { "title": {sv,en,ar}, "description": {sv,en,ar}, "ogImage": MediaRef, "noindex": boolean }   // optional
 }
 ContentBlock = {"type":"heading","level":2|3,"text":"..."} | {"type":"paragraph","text":"..."} | {"type":"list","items":["..."]} | {"type":"disclaimer","text":"..."} | {"type":"table","caption":"...","head":["...",...],"rows":[["...",...],...]}   // every row as long as head
-Inline links in paragraph/list/disclaimer text and table cells: [label](target), target = service:<service key> | page:<route, e.g. /tjanster> | office:<location id> | article:<article id> | contact | contact:<service key> | https://… (official sources). Links follow the page into each language; an unknown target is refused on save.
+Inline links in paragraph/list/disclaimer text and table cells: [label](target), target = service:<service key> | page:<route, e.g. /tjanster> | office:<location id> | city:<city page id> | term:<glossary term id, e.g. f-skatt> | article:<article id> | contact | contact:<service key> | https://… (official sources). Links follow the page into each language; an unknown target is refused on save.
 Swedish (sv) is required everywhere; en/ar fall back to Swedish when left out.`;
 
 const articleObject = z

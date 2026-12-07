@@ -96,8 +96,10 @@ export function getArticleAlternateLinks(
   );
 }
 
-/** hreflang alternates for an office landing page. */
-export function getLocationAlternateLinks(page: LocationPage): AlternateLinks {
+/** hreflang alternates for an office or city page under /redovisningsbyra. */
+export function getLocationAlternateLinks(
+  page: Pick<LocationPage, "slug">,
+): AlternateLinks {
   return getDynamicAlternateLinks("/redovisningsbyra/[slug]", (locale) =>
     getLocationSlug(locale, page),
   );
@@ -108,4 +110,6 @@ export {
   getLocationSlug,
   resolveLocationBySlug,
   resolveLocationBySlugInAnyLocale,
+  resolveCityBySlug,
+  resolveCityBySlugInAnyLocale,
 } from "@/lib/location-lookup";

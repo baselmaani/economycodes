@@ -52,6 +52,7 @@ import { __iconNode as loaderCircleNode } from "lucide-react/dist/esm/icons/load
 import { __iconNode as lockNode } from "lucide-react/dist/esm/icons/lock.mjs";
 import { __iconNode as logInNode } from "lucide-react/dist/esm/icons/log-in.mjs";
 import { __iconNode as mailNode } from "lucide-react/dist/esm/icons/mail.mjs";
+import { __iconNode as externalLinkNode } from "lucide-react/dist/esm/icons/external-link.mjs";
 import { __iconNode as mapPinNode } from "lucide-react/dist/esm/icons/map-pin.mjs";
 import { __iconNode as megaphoneNode } from "lucide-react/dist/esm/icons/megaphone.mjs";
 import { __iconNode as menuNode } from "lucide-react/dist/esm/icons/menu.mjs";
@@ -135,6 +136,7 @@ export const Loader2 = createIcon("Loader2", loaderCircleNode);
 export const Lock = createIcon("Lock", lockNode);
 export const LogIn = createIcon("LogIn", logInNode);
 export const Mail = createIcon("Mail", mailNode);
+export const ExternalLink = createIcon("ExternalLink", externalLinkNode);
 export const MapPin = createIcon("MapPin", mapPinNode);
 export const Megaphone = createIcon("Megaphone", megaphoneNode);
 export const Menu = createIcon("Menu", menuNode);
