@@ -88,6 +88,11 @@ export interface PageDef {
   serviceKey?: string;
   /** Office landing pages are linked via their slug, like services. */
   locationId?: string;
+  /**
+   * When this page's copy in code last changed materially (YYYY-MM-DD). The
+   * sitemap shows the later of this and the last dashboard save.
+   */
+  updated?: string;
   /** Absent for settings, which have no page of their own. */
   seo?: {
     title: Localized<string>;

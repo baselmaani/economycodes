@@ -22,6 +22,11 @@ vi.mock("@/i18n/navigation", async () => import("./helpers/navigation-mock"));
 vi.mock("@/lib/cms/content", () => ({
   getPageContent: async (key: string) => ({
     seo: { noindex: key === "villkor" },
+    // Saved in the dashboard after its code date; "om-hadi" before it.
+    modifiedAt: {
+      kontakt: "2027-01-15T09:30:00.000Z",
+      "om-hadi": "2020-01-01T00:00:00.000Z",
+    }[key],
   }),
   getPublishedArticles: async () => [
     ...staticArticles
@@ -69,6 +74,17 @@ describe("sitemap", () => {
       "sv",
       "x-default",
     ]);
+  });
+
+  it("dates a page by its code or its last dashboard save, whichever is later", async () => {
+    const entries = await sitemap();
+    const dateOf = (url: string) =>
+      entries.find((entry) => entry.url === url)?.lastModified;
+    expect(dateOf(`${siteUrl}/kontakt`)).toBe("2027-01-15T09:30:00.000Z");
+    expect(dateOf(`${siteUrl}/en/contact`)).toBe("2027-01-15T09:30:00.000Z");
+    const about = dateOf(`${siteUrl}/om-hadi`);
+    expect(about).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(Date.parse(String(about))).toBeGreaterThan(Date.parse("2020-01-01"));
   });
 
   it("leaves out pages and articles set to noindex", async () => {

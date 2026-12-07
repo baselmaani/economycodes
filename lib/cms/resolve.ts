@@ -28,6 +28,8 @@ export interface ResolvedPage {
   images: Record<string, MediaRef>;
   /** Keys of the sections to render, in order (hidden ones left out). */
   sections: string[];
+  /** When the dashboard override was last saved (ISO), if there is one. */
+  modifiedAt?: string;
 }
 
 /** Per-locale override: a locale set in the override wins, otherwise the default's value is kept. */

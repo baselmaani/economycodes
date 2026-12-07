@@ -1,6 +1,6 @@
 import type { StaticAppPathname } from "@/i18n/routing";
 import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
-import { locationPageKey, servicePageKey } from "@/lib/cms/pages";
+import { getPageDef, locationPageKey, servicePageKey } from "@/lib/cms/pages";
 import { liveSoftwarePages } from "@/content/software";
 import { locationPages } from "@/content/location-pages";
 import { servicesList } from "@/content/services";
@@ -27,27 +27,35 @@ export const STATIC_ROUTES = [
 
 export type IndexableStaticRoute = (typeof STATIC_ROUTES)[number];
 
-async function isNoindex(pageKey: string): Promise<boolean> {
-  return (await getPageContent(pageKey)).seo.noindex;
+/** The CMS page behind a static route. */
+export function staticPageKey(href: IndexableStaticRoute): string {
+  return href === "/" ? "home" : href.slice(1);
 }
 
-/** Keeps the items whose CMS page isn't set to noindex. */
-async function withoutNoindex<T>(
-  items: readonly T[],
-  pageKey: (item: T) => string,
-): Promise<T[]> {
-  const noindex = await Promise.all(
-    items.map((item) => isNoindex(pageKey(item))),
-  );
-  return items.filter((_, i) => !noindex[i]);
+/** The later of two dates, as given (YYYY-MM-DD or a full ISO time). */
+function latest(a: string, b: string | undefined): string {
+  return b && Date.parse(b) > Date.parse(a) ? b : a;
 }
 
 export async function getIndexablePages() {
+  // CMS page key → when its dashboard override was last saved.
+  const savedAt = new Map<string, string | undefined>();
+
+  /** Keeps the items whose CMS page isn't set to noindex. */
+  async function withoutNoindex<T>(
+    items: readonly T[],
+    pageKey: (item: T) => string,
+  ): Promise<T[]> {
+    const pages = await Promise.all(
+      items.map((item) => getPageContent(pageKey(item))),
+    );
+    items.forEach((item, i) => savedAt.set(pageKey(item), pages[i].modifiedAt));
+    return items.filter((_, i) => !pages[i].seo.noindex);
+  }
+
   const [staticRoutes, services, locations, software, articles] =
     await Promise.all([
-      withoutNoindex(STATIC_ROUTES, (href) =>
-        href === "/" ? "home" : href.slice(1),
-      ),
+      withoutNoindex(STATIC_ROUTES, staticPageKey),
       withoutNoindex(servicesList, (service) => servicePageKey(service.key)),
       withoutNoindex(locationPages, (page) => locationPageKey(page.locationId)),
       // Pending software pages are never listed, whatever their CMS setting.
@@ -62,5 +70,15 @@ export async function getIndexablePages() {
     locations,
     software,
     articles,
+    /**
+     * When a page last changed: its date in code (the page def's `updated`,
+     * else `codeDate`) or its last dashboard save, whichever is later.
+     */
+    lastModified(pageKey: string, codeDate: string): string {
+      return latest(
+        getPageDef(pageKey)?.updated ?? codeDate,
+        savedAt.get(pageKey),
+      );
+    },
   };
 }

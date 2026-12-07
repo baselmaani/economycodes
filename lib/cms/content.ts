@@ -137,17 +137,30 @@ export const getPageContent = cache(
     if (!hasDatabase) return resolvePage(def, null);
 
     const override = await unstable_cache(
-      async (): Promise<PageOverrideData | null> => {
+      async (): Promise<{
+        data: PageOverrideData;
+        modifiedAt: string;
+      } | null> => {
         const [row] = await getDb()
-          .select({ data: pageOverridesTable.data })
+          .select({
+            data: pageOverridesTable.data,
+            modifiedAt: pageOverridesTable.modifiedAt,
+          })
           .from(pageOverridesTable)
           .where(eq(pageOverridesTable.key, key));
-        return row?.data ?? null;
+        // The cache stores JSON, so the date travels as an ISO string.
+        return row
+          ? { data: row.data, modifiedAt: row.modifiedAt.toISOString() }
+          : null;
       },
-      ["cms-page", key],
+      // v2: the cached value gained modifiedAt.
+      ["cms-page-v2", key],
       { tags: [CMS_TAGS.page(key)] },
     )();
-    return resolvePage(def, override);
+    return {
+      ...resolvePage(def, override?.data),
+      modifiedAt: override?.modifiedAt,
+    };
   },
 );
 

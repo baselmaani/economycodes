@@ -8,9 +8,15 @@ import {
   getLocationAlternateLinks,
   getServiceAlternateLinks,
 } from "@/lib/routes";
-import { STATIC_ROUTES, getIndexablePages } from "@/lib/seo/indexable";
+import { locationPageKey, servicePageKey } from "@/lib/cms/pages";
+import {
+  STATIC_ROUTES,
+  getIndexablePages,
+  staticPageKey,
+} from "@/lib/seo/indexable";
 
-// Bumped whenever a static (non-content-dated) page's copy changes materially.
+// The code date of a static page or office without its own `updated` date.
+// Each entry shows the later of its code date and its last dashboard save.
 const STATIC_LAST_MODIFIED = "2026-12-06";
 
 // The /bokforingsprogram section; bump when its copy or screenshots change.
@@ -43,14 +49,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const indexedSoftware = indexable.software;
   const articles = indexable.articles;
 
+  const { lastModified } = indexable;
+
   const staticUrls = indexedStatic.flatMap((href) =>
-    localizedEntries(getAlternateLinks(href), STATIC_LAST_MODIFIED),
+    localizedEntries(
+      getAlternateLinks(href),
+      lastModified(staticPageKey(href), STATIC_LAST_MODIFIED),
+    ),
   );
   const locationUrls = indexedLocations.flatMap((page) =>
-    localizedEntries(getLocationAlternateLinks(page), STATIC_LAST_MODIFIED),
+    localizedEntries(
+      getLocationAlternateLinks(page),
+      lastModified(locationPageKey(page.locationId), STATIC_LAST_MODIFIED),
+    ),
   );
   const serviceUrls = indexedServices.flatMap((service) =>
-    localizedEntries(getServiceAlternateLinks(service), service.lastReviewed),
+    localizedEntries(
+      getServiceAlternateLinks(service),
+      lastModified(servicePageKey(service.key), service.lastReviewed),
+    ),
   );
   const articleUrls = articles.flatMap((article) =>
     localizedEntries(
@@ -60,7 +77,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const softwareUrls = indexedSoftware.flatMap((page) =>
-    localizedEntries(getAlternateLinks(page.route), SOFTWARE_LAST_MODIFIED),
+    localizedEntries(
+      getAlternateLinks(page.route),
+      lastModified(page.cmsKey, SOFTWARE_LAST_MODIFIED),
+    ),
   );
 
   return [
