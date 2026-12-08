@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Mail, Phone } from "@/components/icons/lucide";
 import { getTranslations } from "next-intl/server";
 
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import {
   routing,
   type AppLocale,
@@ -202,16 +202,17 @@ export async function Footer({ locale }: { locale: AppLocale }) {
             <ul className="flex flex-wrap gap-x-4 text-sm lg:gap-y-2">
               {routing.locales.map((code) => (
                 <li key={code}>
-                  <Link
-                    href="/"
-                    locale={code}
+                  {/* A plain <a> to the unprefixed URL: Link with a locale
+                      prop writes /sv, which only redirects to /. */}
+                  <a
+                    href={getPathname({ href: "/", locale: code })}
                     hrefLang={code}
                     lang={code}
                     aria-current={code === locale ? "true" : undefined}
                     className={`${TAP} text-white/70 transition-colors hover:text-white aria-[current=true]:text-white`}
                   >
                     {localeNames[code]}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>

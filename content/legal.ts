@@ -170,7 +170,7 @@ export const cookiePolicy = {
   lastUpdated: "2026-12-07",
   title: {
     sv: "Cookies",
-    en: "Cookies",
+    en: "Cookie policy",
     ar: "ملفات تعريف الارتباط",
   } satisfies Localized<string>,
   intro: {
