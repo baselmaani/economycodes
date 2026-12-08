@@ -213,7 +213,7 @@ export const businessRegistration: Service = {
       },
       {
         type: "paragraph",
-        text: "Bor du utomlands eller ska du flytta till Sverige? Läs då om [att etablera företag i Sverige från utlandet](service:investment-establishment) och vår artikel om [att registrera aktiebolag som utländsk grundare](article:register-aktiebolag-sweden-foreigner). Vill du komma igång, [kontakta oss om att starta företag](contact:business-registration).",
+        text: "Bor du utomlands eller ska du flytta till Sverige? Läs då om [att etablera företag i Sverige från utlandet](service:investment-establishment) och vår artikel om [att registrera aktiebolag som utländsk grundare](article:register-aktiebolag-sweden-foreigner). Väljer du mellan formerna, läs [enskild firma eller aktiebolag](article:sole-trader-or-aktiebolag), guiden om att [starta enskild firma](article:start-sole-trader-sweden) och om [F-skatt](article:f-skatt-sweden). Vill du komma igång, [kontakta oss om att starta företag](contact:business-registration).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
     ],
@@ -330,7 +330,7 @@ export const businessRegistration: Service = {
       },
       {
         type: "paragraph",
-        text: "Living abroad or moving to Sweden? Read about [starting a company in Sweden from abroad](service:investment-establishment) and our article on [registering a limited company as a foreign founder](article:register-aktiebolag-sweden-foreigner). Ready to start? [Contact us about registering your company](contact:business-registration).",
+        text: "Living abroad or moving to Sweden? Read about [starting a company in Sweden from abroad](service:investment-establishment) and our article on [registering a limited company as a foreign founder](article:register-aktiebolag-sweden-foreigner). Still choosing a form? Read [sole trader or limited company](article:sole-trader-or-aktiebolag), our guide to [starting a sole trader business](article:start-sole-trader-sweden) and the one on [F-tax](article:f-skatt-sweden). Ready to start? [Contact us about registering your company](contact:business-registration).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
     ],
@@ -429,7 +429,7 @@ export const businessRegistration: Service = {
       },
       {
         type: "paragraph",
-        text: "هل تقيم خارج السويد أو تنوي الانتقال إليها؟ اقرأ عن [تأسيس شركة في السويد من الخارج](service:investment-establishment)، ومقالنا عن [تسجيل شركة محدودة كمؤسس أجنبي](article:register-aktiebolag-sweden-foreigner). وإذا كنت جاهزًا للبدء، [تواصل معنا بشأن فتح شركتك](contact:business-registration).",
+        text: "هل تقيم خارج السويد أو تنوي الانتقال إليها؟ اقرأ عن [تأسيس شركة في السويد من الخارج](service:investment-establishment)، ومقالنا عن [تسجيل شركة محدودة كمؤسس أجنبي](article:register-aktiebolag-sweden-foreigner). وإذا كنت تقارن بين الأشكال، فاقرأ [شركة فردية أم شركة محدودة](article:sole-trader-or-aktiebolag)، ودليل [فتح شركة فردية](article:start-sole-trader-sweden)، ودليل [شهادة الضريبة F](article:f-skatt-sweden). وإذا كنت جاهزًا للبدء، [تواصل معنا بشأن فتح شركتك](contact:business-registration).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
     ],

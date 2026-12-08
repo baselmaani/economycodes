@@ -268,7 +268,7 @@ export const vatReporting: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi med din moms" },
       {
         type: "paragraph",
-        text: "Momsdeklarationen bygger på [den löpande bokföringen](service:bookkeeping), som stäms av före varje deklaration. Vi arbetar i vårt eget bokföringsprogram, i Fortnox eller i det program du redan använder. Du talar med Hadi Al Maani, auktoriserad redovisningskonsult (Srf), på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och arbetar digitalt med företag i hela Sverige. Fler datum finns i [guiden till skattedatum för företag](article:sweden-business-tax-deadlines).",
+        text: "Momsdeklarationen bygger på [den löpande bokföringen](service:bookkeeping), som stäms av före varje deklaration. Vi arbetar i vårt eget bokföringsprogram, i Fortnox eller i det program du redan använder. Du talar med Hadi Al Maani, auktoriserad redovisningskonsult (Srf), på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och arbetar digitalt med företag i hela Sverige. Fler datum finns i [guiden till skattedatum för företag](article:sweden-business-tax-deadlines), och vad som har 25, 12 eller 6 procent står i guiden om [momssatser](article:vat-rates-sweden).",
       },
       {
         type: "paragraph",
@@ -424,7 +424,7 @@ export const vatReporting: Service = {
       { type: "heading", level: 2, text: "How we work with your VAT" },
       {
         type: "paragraph",
-        text: "The VAT return is built on [your ongoing bookkeeping](service:bookkeeping), which is reconciled before every return. We work in our own accounting software, in Fortnox or in the program you already use. You talk to Hadi Al Maani, authorized accounting consultant (Srf), in Swedish, English or Arabic. We have offices in Trollhättan and Mellerud and work digitally with businesses all over Sweden. More dates are in our [guide to business tax deadlines](article:sweden-business-tax-deadlines).",
+        text: "The VAT return is built on [your ongoing bookkeeping](service:bookkeeping), which is reconciled before every return. We work in our own accounting software, in Fortnox or in the program you already use. You talk to Hadi Al Maani, authorized accounting consultant (Srf), in Swedish, English or Arabic. We have offices in Trollhättan and Mellerud and work digitally with businesses all over Sweden. More dates are in our [guide to business tax deadlines](article:sweden-business-tax-deadlines), and what carries 25, 12 or 6 percent is in our guide to [Swedish VAT rates](article:vat-rates-sweden).",
       },
       {
         type: "paragraph",
@@ -588,7 +588,7 @@ export const vatReporting: Service = {
       },
       {
         type: "paragraph",
-        text: "يُبنى الإقرار على [مسك الدفاتر المستمر](service:bookkeeping)، الذي نطابقه قبل كل إقرار. نعمل في برنامج المحاسبة الخاص بنا أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا. تتحدث مع هادي المعاني، مستشار محاسبة معتمد (Srf)، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونعمل رقميًا مع الشركات في كل أنحاء السويد. ومزيد من المواعيد في [دليلنا للمواعيد الضريبية للشركات](article:sweden-business-tax-deadlines).",
+        text: "يُبنى الإقرار على [مسك الدفاتر المستمر](service:bookkeeping)، الذي نطابقه قبل كل إقرار. نعمل في برنامج المحاسبة الخاص بنا أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا. تتحدث مع هادي المعاني، مستشار محاسبة معتمد (Srf)، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونعمل رقميًا مع الشركات في كل أنحاء السويد. ومزيد من المواعيد في [دليلنا للمواعيد الضريبية للشركات](article:sweden-business-tax-deadlines)، وما يخضع لنسبة 25 أو 12 أو 6 بالمئة في [دليل نسب ضريبة القيمة المضافة](article:vat-rates-sweden).",
       },
       {
         type: "paragraph",

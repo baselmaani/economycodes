@@ -243,7 +243,7 @@ export const taxReporting: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi med din deklaration" },
       {
         type: "paragraph",
-        text: "Vi utgår från bokföringen i Fortnox, vårt eget program eller det program du redan använder, och du skickar underlag digitalt. Du har kontakt med Hadi Al Maani, auktoriserad redovisningskonsult, på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och hjälper företag i hela Sverige digitalt. Alla återkommande datum finns samlade i artikeln om [skattedeadlines för företag](article:sweden-business-tax-deadlines). [Kontakta oss om din deklaration](contact:tax-reporting).",
+        text: "Vi utgår från bokföringen i Fortnox, vårt eget program eller det program du redan använder, och du skickar underlag digitalt. Du har kontakt med Hadi Al Maani, auktoriserad redovisningskonsult, på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och hjälper företag i hela Sverige digitalt. Alla återkommande datum finns samlade i artikeln om [skattedeadlines för företag](article:sweden-business-tax-deadlines). Blanketterna förklaras steg för steg i guiderna om [NE-bilagan](article:ne-bilaga-sole-trader) och [K10 och 3:12-reglerna](article:k10-3-12-rules). [Kontakta oss om din deklaration](contact:tax-reporting).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
     ],
@@ -379,7 +379,7 @@ export const taxReporting: Service = {
       { type: "heading", level: 2, text: "How we work on your tax return" },
       {
         type: "paragraph",
-        text: "We work from your books in Fortnox, our own program or the one you already use, and you send documents digitally. You deal directly with Hadi Al Maani, an authorized accounting consultant (auktoriserad redovisningskonsult), in English, Swedish or Arabic. We have offices in Trollhättan and Mellerud and help businesses all over Sweden digitally. All recurring dates are collected in our article on [business tax deadlines in Sweden](article:sweden-business-tax-deadlines). [Contact us about your tax return](contact:tax-reporting).",
+        text: "We work from your books in Fortnox, our own program or the one you already use, and you send documents digitally. You deal directly with Hadi Al Maani, an authorized accounting consultant (auktoriserad redovisningskonsult), in English, Swedish or Arabic. We have offices in Trollhättan and Mellerud and help businesses all over Sweden digitally. All recurring dates are collected in our article on [business tax deadlines in Sweden](article:sweden-business-tax-deadlines). The forms are explained step by step in our guides to [the NE-bilaga](article:ne-bilaga-sole-trader) and [K10 and the 3:12 rules](article:k10-3-12-rules). [Contact us about your tax return](contact:tax-reporting).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
     ],
@@ -519,7 +519,7 @@ export const taxReporting: Service = {
       { type: "heading", level: 2, text: "كيف نعمل على إقرارك الضريبي" },
       {
         type: "paragraph",
-        text: "نعمل انطلاقًا من دفاترك في Fortnox أو في برنامجنا الخاص أو في البرنامج الذي تستخدمه حاليًا، وترسل المستندات رقميًا. تتواصل مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد (Srf)، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان وميلرود، ونخدم الشركات في كل السويد رقميًا. وتجد جميع المواعيد المتكررة في مقالنا عن [المواعيد الضريبية للشركات في السويد](article:sweden-business-tax-deadlines). [تواصل معنا بشأن إقرارك الضريبي](contact:tax-reporting).",
+        text: "نعمل انطلاقًا من دفاترك في Fortnox أو في برنامجنا الخاص أو في البرنامج الذي تستخدمه حاليًا، وترسل المستندات رقميًا. تتواصل مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد (Srf)، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان وميلرود، ونخدم الشركات في كل السويد رقميًا. وتجد جميع المواعيد المتكررة في مقالنا عن [المواعيد الضريبية للشركات في السويد](article:sweden-business-tax-deadlines). ونشرح النماذج خطوة بخطوة في دليلَي [ملحق NE](article:ne-bilaga-sole-trader) و[قواعد 3:12 ونموذج K10](article:k10-3-12-rules). [تواصل معنا بشأن إقرارك الضريبي](contact:tax-reporting).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
     ],
