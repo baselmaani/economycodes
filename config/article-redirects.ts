@@ -49,6 +49,24 @@ export const MERGED_ARTICLES: MergedArticle[] = [
     to: { service: "business-registration" },
     note: "Same intent as the company registration service, which now holds its checklist (2026-12-07).",
   },
+  {
+    slugs: {
+      sv: "hjalp-bokslut-arsredovisning-aktiebolag",
+      en: "year-end-accounts-annual-report-help-sweden",
+      ar: "مساعدة-الحسابات-الختامية-والتقرير-السنوي",
+    },
+    to: { service: "annual-closing" },
+    note: "Same intent and title as the year-end accounts service; deadlines and late fees live in sweden-business-tax-deadlines (2026-12-08).",
+  },
+  {
+    slugs: {
+      sv: "lagga-ut-loneadministration-forsta-lonekorningen",
+      en: "outsourcing-payroll-sweden-first-pay-run",
+      ar: "إسناد-إدارة-الرواتب-في-السويد",
+    },
+    to: { service: "payroll" },
+    note: "Outsourcing payroll is the payroll service's intent; the first employee is covered by payroll-sweden-employers (2026-12-08).",
+  },
 ];
 
 function prefix(locale: AppLocale): string {

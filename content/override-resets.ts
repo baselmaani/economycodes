@@ -110,4 +110,16 @@ export const OVERRIDE_RESETS: OverrideReset[] = [
         ? "Retargeted to income tax returns (NE, INK2, K10); VAT moved to /tjanster/momsdeklaration (2026-12-07)."
         : "Rewritten with verified 2026–2027 rules, tables, sources and FAQs (2026-12-07).",
   })),
+  {
+    page: "bokforingsprogram-bokforing",
+    fields: ["seo.title"],
+    reason:
+      "Dashboard title ran past 60 characters; the coded title fits (2026-12-08).",
+  },
+  {
+    page: "bokforingsprogram-lon",
+    fields: ["seo.title"],
+    reason:
+      "Dashboard title ran past 60 characters; the coded title fits (2026-12-08).",
+  },
 ];
