@@ -5,6 +5,18 @@ import { alingsas } from "./cities/alingsas";
 import { vanersborg } from "./cities/vanersborg";
 import { uddevalla } from "./cities/uddevalla";
 import { amal } from "./cities/amal";
+import { stockholm } from "./cities/stockholm";
+import { uppsala } from "./cities/uppsala";
+import { sodertalje } from "./cities/sodertalje";
+import { malmo } from "./cities/malmo";
+import { helsingborg } from "./cities/helsingborg";
+import { jonkoping } from "./cities/jonkoping";
+import { orebro } from "./cities/orebro";
+import { vasteras } from "./cities/vasteras";
+import { eskilstuna } from "./cities/eskilstuna";
+import { norrkoping } from "./cities/norrkoping";
+import { linkoping } from "./cities/linkoping";
+import { karlstad } from "./cities/karlstad";
 
 /**
  * Accounting pages for cities without an office ("redovisningsbyrå
@@ -63,7 +75,7 @@ export interface CityPage {
   lastReviewed: string;
 }
 
-/** First batch (2026-12-07), all pending review. */
+/** First batch (2026-12-07) and second batch (2026-12-08), all pending review. */
 export const cityPages: CityPage[] = [
   goteborg,
   boras,
@@ -71,6 +83,18 @@ export const cityPages: CityPage[] = [
   vanersborg,
   uddevalla,
   amal,
+  stockholm,
+  uppsala,
+  sodertalje,
+  malmo,
+  helsingborg,
+  jonkoping,
+  orebro,
+  vasteras,
+  eskilstuna,
+  norrkoping,
+  linkoping,
+  karlstad,
 ];
 
 /** Preview builds (CITY_PREVIEW=1) also render pending city pages, noindexed. */
