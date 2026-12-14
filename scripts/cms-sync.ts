@@ -26,47 +26,9 @@ import {
 } from "@/lib/cms/override-reset";
 import type { PageOverrideData } from "@/lib/cms/schemas";
 
+import { callTool, mcpEndpoint, mcpToken } from "./mcp-client";
+
 loadEnvConfig(process.cwd());
-
-const endpoint =
-  process.env.CMS_SYNC_URL ??
-  `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.economycodes.com"}/api/mcp`;
-const token = process.env.MCP_API_TOKEN;
-
-let requestId = 0;
-
-/** One MCP tools/call over Streamable HTTP; returns the tool's JSON result. */
-async function callTool<T>(name: string, args: object): Promise<T> {
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      Accept: "application/json, text/event-stream",
-    },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: ++requestId,
-      method: "tools/call",
-      params: { name, arguments: args },
-    }),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `${name}: HTTP ${response.status} ${await response.text()}`,
-    );
-  }
-  const message = (await response.json()) as {
-    result?: { isError?: boolean; content: { type: string; text: string }[] };
-    error?: { message: string };
-  };
-  if (message.error) throw new Error(`${name}: ${message.error.message}`);
-  const text = message.result?.content.find((c) => c.type === "text")?.text;
-  if (message.result?.isError || text === undefined) {
-    throw new Error(`${name}: ${text ?? "no result"}`);
-  }
-  return JSON.parse(text) as T;
-}
 
 async function getOverride(key: string): Promise<PageOverrideData | null> {
   const page = await callTool<{ override: PageOverrideData | null }>(
@@ -155,8 +117,8 @@ async function restore(dir: string) {
 }
 
 async function main() {
-  if (!token) throw new Error("MCP_API_TOKEN is not set (.env.local)");
-  console.log(`Endpoint: ${endpoint}`);
+  if (!mcpToken()) throw new Error("MCP_API_TOKEN is not set (.env.local)");
+  console.log(`Endpoint: ${mcpEndpoint()}`);
   const args = process.argv.slice(2);
   const restoreAt = args.indexOf("--restore");
   if (restoreAt !== -1) {
