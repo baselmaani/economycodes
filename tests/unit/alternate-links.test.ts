@@ -107,6 +107,12 @@ describe("buildMetadata", () => {
       alternates: getAlternateLinks("/kontakt"),
       noindex: true,
     });
-    expect(meta.robots).toEqual({ index: false, follow: true });
+    expect(meta.robots).toEqual({
+      index: false,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    });
   });
 });

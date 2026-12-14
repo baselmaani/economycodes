@@ -11,6 +11,25 @@ export interface LegacyRedirect {
 }
 
 export const legacyRedirects: LegacyRedirect[] = [
+  // Article "Vanliga missförstånd om bokföring och skatt" renamed 2026-12-14:
+  // its old slugs competed with /tjanster/arabisk-redovisningskonsult-i-sverige.
+  {
+    source: "/artiklar/arabisktalande-redovisningskonsult-sverige",
+    destination: "/artiklar/vanliga-missforstand-bokforing-skatt-sverige",
+    permanent: true,
+  },
+  {
+    source: "/en/insights/arabic-speaking-accountant-sweden-why",
+    destination: "/en/insights/common-misunderstandings-swedish-accounting-tax",
+    permanent: true,
+  },
+  {
+    source: encodeURI("/ar/مقالات/محاسب-يتحدث-العربية-في-السويد"),
+    destination: encodeURI(
+      "/ar/مقالات/أخطاء-شائعة-في-المحاسبة-والضرائب-في-السويد",
+    ),
+    permanent: true,
+  },
   { source: "/service", destination: "/tjanster", permanent: true },
   { source: "/service.html", destination: "/tjanster", permanent: true },
   { source: "/about", destination: "/om-hadi", permanent: true },

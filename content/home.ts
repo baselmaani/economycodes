@@ -23,9 +23,9 @@ export const homeMeta = {
 
 export const heroContent = {
   title: {
-    sv: "Redovisning, bokföringsprogram och marknadsföring för småföretag",
-    en: "Accounting, accounting software and marketing for small businesses",
-    ar: "المحاسبة وبرنامج المحاسبة والتسويق الرقمي للشركات الصغيرة",
+    sv: "Auktoriserad redovisningsbyrå i Sverige – bokföring, lön och bokslut för småföretag",
+    en: "Authorized accounting firm in Sweden – bookkeeping, payroll and annual accounts for small businesses",
+    ar: "مكتب محاسبة معتمد في السويد – مسك الدفاتر والرواتب والإغلاق السنوي للشركات الصغيرة",
   } satisfies Localized<string>,
   subtitle: {
     sv: "Economy Codes AB är en auktoriserad redovisningsbyrå. Låt oss sköta bokföringen åt dig, gör den själv i vårt eget bokföringsprogram eller få hjälp att nå fler kunder online – på svenska, engelska och arabiska.",

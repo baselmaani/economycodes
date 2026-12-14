@@ -351,9 +351,11 @@ export const articles: ArticleMeta[] = [
   {
     id: "arabic-speaking-accountant-sweden-why",
     slug: {
-      sv: "arabisktalande-redovisningskonsult-sverige",
-      en: "arabic-speaking-accountant-sweden-why",
-      ar: "محاسب-يتحدث-العربية-في-السويد",
+      // Renamed 2026-12-14: the old slugs targeted the Arabic-speaking
+      // accountant service's keyword (config/legacy-redirects.ts).
+      sv: "vanliga-missforstand-bokforing-skatt-sverige",
+      en: "common-misunderstandings-swedish-accounting-tax",
+      ar: "أخطاء-شائعة-في-المحاسبة-والضرائب-في-السويد",
     },
     title: {
       sv: "Vanliga missförstånd om bokföring och skatt i Sverige",

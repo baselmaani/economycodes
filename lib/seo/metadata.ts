@@ -36,6 +36,31 @@ export interface BuildMetadataOptions {
 
 const BRAND_AT_END = /Economy Codes\s*$/i;
 
+/** Snippet and preview limits lifted; Google's defaults can truncate both. */
+const ROBOTS_LIMITS = {
+  "max-image-preview": "large",
+  "max-snippet": -1,
+  "max-video-preview": -1,
+} as const;
+
+/**
+ * Robots directives for every public page, set here rather than in the root
+ * layout: a layout-level value is rendered alongside not-found.tsx's
+ * "noindex" as a second, contradictory tag.
+ */
+const ROBOTS_INDEX: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  ...ROBOTS_LIMITS,
+};
+
+/** For a page set to noindex in the dashboard: still followed, same limits. */
+const ROBOTS_NOINDEX: Metadata["robots"] = {
+  index: false,
+  follow: true,
+  ...ROBOTS_LIMITS,
+};
+
 export function buildMetadata({
   locale,
   title,
@@ -49,7 +74,7 @@ export function buildMetadata({
   // the safe canonical should a caller ever pass another one.
   const canonical = alternates[locale] ?? alternates["x-default"];
   const images = ogImage
-    ? [{ url: ogImage }]
+    ? [{ url: ogImage, alt: title }]
     : [
         {
           url: getDefaultOgImageUrl(locale),
@@ -88,7 +113,7 @@ export function buildMetadata({
       description,
       images: [images[0].url],
     },
-    ...(noindex && { robots: { index: false, follow: true } }),
+    robots: noindex ? ROBOTS_NOINDEX : ROBOTS_INDEX,
   };
 }
 

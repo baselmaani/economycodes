@@ -169,9 +169,9 @@ export const privacyPolicy = {
 export const cookiePolicy = {
   lastUpdated: "2026-12-07",
   title: {
-    sv: "Cookies",
-    en: "Cookie policy",
-    ar: "ملفات تعريف الارتباط",
+    sv: "Cookiepolicy för economycodes.com",
+    en: "Cookie policy for economycodes.com",
+    ar: "سياسة ملفات تعريف الارتباط",
   } satisfies Localized<string>,
   intro: {
     sv: "En cookie är en liten textfil som sparas i din webbläsare. Den här sidan beskriver vilka cookies som används på economycodes.com och varför.",
@@ -213,9 +213,9 @@ export const cookiePolicy = {
 export const termsPage = {
   lastUpdated: LAST_UPDATED,
   title: {
-    sv: "Villkor",
-    en: "Terms",
-    ar: "الشروط",
+    sv: "Allmänna villkor för uppdrag",
+    en: "Terms of engagement",
+    ar: "الشروط العامة للتكليفات",
   } satisfies Localized<string>,
   intro: {
     sv: "Den här sidan ger en allmän översikt av hur uppdrag hos Economy Codes går till. Den ersätter inte ett skriftligt uppdragsavtal, som alltid upprättas separat med varje kund innan ett uppdrag påbörjas.",

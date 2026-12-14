@@ -122,4 +122,16 @@ export const OVERRIDE_RESETS: OverrideReset[] = [
     reason:
       "Dashboard title ran past 60 characters; the coded title fits (2026-12-08).",
   },
+  {
+    page: "home",
+    fields: ["text.heroTitle"],
+    reason:
+      "H1 aligned with the retargeted title: auktoriserad redovisningsbyrå i Sverige (2026-12-14).",
+  },
+  ...["home", "om-hadi"].map((page) => ({
+    page,
+    fields: ["seo.ogImage"],
+    reason:
+      "The 1024×1024 portrait set as social image is cropped by LinkedIn/Facebook; the generated 1200×630 card is used instead (2026-12-14).",
+  })),
 ];

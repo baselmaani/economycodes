@@ -21,6 +21,16 @@ test.describe("locale rendering", () => {
   });
 });
 
+test.describe("uppercase URLs", () => {
+  test("redirect permanently to the lowercase URL", async ({ request }) => {
+    const res = await request.get("/TJANSTER/Bokforing", { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(new URL(res.headers().location, "http://x").pathname).toBe(
+      "/tjanster/bokforing",
+    );
+  });
+});
+
 test.describe("hreflang alternates", () => {
   test("a service page exposes all three locale alternates plus x-default", async ({
     page,
