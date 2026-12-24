@@ -242,6 +242,7 @@ export default async function DevelopmentPage({
         locale={locale}
         title={t("faqTitle")}
         page="systemutveckling"
+        url={hubUrl}
       />
 
       <CtaBand

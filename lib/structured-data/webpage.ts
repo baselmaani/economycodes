@@ -1,9 +1,25 @@
 import type { AppLocale } from "@/i18n/routing";
-import { WEBSITE_ID, orgRef, personRef } from "@/lib/structured-data/ids";
+import {
+  WEBSITE_ID,
+  orgRef,
+  personRef,
+  primaryImageId,
+} from "@/lib/structured-data/ids";
+import {
+  buildImageJsonLd,
+  type JsonLdImage,
+} from "@/lib/structured-data/image";
 
 /** The @id of a page's BreadcrumbList (see buildBreadcrumbJsonLd). */
 export function breadcrumbId(pageUrl: string): string {
   return `${pageUrl}#breadcrumb`;
+}
+
+/** A date typed in the dashboard, if it is one search engines can read. */
+export function isoDate(value: string): string | undefined {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && !isNaN(Date.parse(value))
+    ? value
+    : undefined;
 }
 
 export type WebPageType =
@@ -20,6 +36,12 @@ export interface WebPageJsonLdOptions {
   breadcrumb?: boolean;
   /** @id of the node the page is about (its Service, office, person …). */
   mainEntity?: string;
+  /** What the page covers part of, when that isn't its main entity. */
+  about?: object;
+  /** @id of a list on the page that isn't its main entity. */
+  mentions?: string;
+  /** The page's hero or cover image, as shown. */
+  primaryImage?: JsonLdImage;
   /** When Hadi last checked the page against current rules (YYYY-MM-DD). */
   lastReviewed?: string;
   datePublished?: string;
@@ -39,6 +61,9 @@ export function buildWebPageJsonLd({
   locale,
   breadcrumb,
   mainEntity,
+  about,
+  mentions,
+  primaryImage,
   lastReviewed,
   datePublished,
   dateModified,
@@ -55,6 +80,11 @@ export function buildWebPageJsonLd({
     publisher: orgRef,
     ...(breadcrumb && { breadcrumb: { "@id": breadcrumbId(url) } }),
     ...(mainEntity && { mainEntity: { "@id": mainEntity } }),
+    ...(about && { about }),
+    ...(mentions && { mentions: { "@id": mentions } }),
+    ...(primaryImage && {
+      primaryImageOfPage: buildImageJsonLd(primaryImage, primaryImageId(url)),
+    }),
     ...(lastReviewed && { lastReviewed, reviewedBy: personRef }),
     ...(datePublished && { datePublished }),
     ...(dateModified && { dateModified }),

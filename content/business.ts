@@ -15,6 +15,8 @@ export const business: BusinessIdentity = {
   phoneHref: "tel:+46734798210",
   email: "info@economycodes.com",
   whatsappHref: "https://wa.me/46734798210",
+  // Confirmed by the client 2026-12-24.
+  registeredOfficeId: "mellerud",
   socials: {
     facebook: "https://www.facebook.com/economycodes",
     hadiFacebook: "https://www.facebook.com/hadi.maani",

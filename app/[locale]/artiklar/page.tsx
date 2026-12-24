@@ -5,7 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import type { AppLocale } from "@/i18n/routing";
 import { getArticleLocales, getArticleSlug } from "@/lib/article-lookup";
-import { getAbsoluteUrl, getAlternateLinks } from "@/lib/routes";
+import {
+  getAbsoluteUrl,
+  getAlternateLinks,
+  getArticleAlternateLinks,
+} from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getLocalized } from "@/lib/i18n-content";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
@@ -18,6 +22,8 @@ import { Button } from "@/components/ui/button";
 import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
+import { buildItemListJsonLd } from "@/lib/structured-data/collection";
+import { itemListId } from "@/lib/structured-data/ids";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const comingSoon = {
@@ -53,6 +59,7 @@ export default async function ArticlesIndexPage({
       !article.seo.noindex && getArticleLocales(article).includes(locale),
   );
   const page = await getPageContent("artiklar");
+  const pageUrl = getAbsoluteUrl("/artiklar", locale);
 
   return (
     <Container size="wide" className="py-12 sm:py-16">
@@ -60,13 +67,23 @@ export default async function ArticlesIndexPage({
         type="CollectionPage"
         pageKey="artiklar"
         locale={locale}
-        url={getAbsoluteUrl("/artiklar", locale)}
+        url={pageUrl}
         breadcrumb
+        mainEntity={articles.length > 0 ? itemListId(pageUrl) : undefined}
+      />
+      <JsonLd
+        data={buildItemListJsonLd(
+          pageUrl,
+          articles.map((article) => ({
+            name: getLocalized(article.title, locale),
+            url: getArticleAlternateLinks(article)[locale]!,
+          })),
+        )}
       />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: nav("home"), url: getAbsoluteUrl("/", locale) },
-          { name: nav("insights"), url: getAbsoluteUrl("/artiklar", locale) },
+          { name: nav("insights"), url: pageUrl },
         ])}
       />
       <Breadcrumbs

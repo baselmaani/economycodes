@@ -239,9 +239,12 @@ export function SoftwareFeatureRow({
 export function SoftwareFaqSection({
   faqs,
   locale,
+  url,
 }: {
   faqs: SoftwareFaq[];
   locale: AppLocale;
+  /** The page's canonical URL. */
+  url: string;
 }) {
   return (
     <FaqBlock
@@ -250,6 +253,7 @@ export function SoftwareFaqSection({
       title={getLocalized(softwareCommon.faqTitle, locale)}
       // Each software page has its own questions.
       page="bokforingsprogram"
+      url={url}
     />
   );
 }

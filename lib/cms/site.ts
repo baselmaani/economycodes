@@ -41,7 +41,11 @@ export const getBusiness = cache(async (): Promise<BusinessIdentity> => {
     vatNumber: text.vatNumber.sv || undefined,
     socials: {
       facebook: text.facebook.sv,
+      linkedin: text.linkedin.sv || undefined,
+      srfListing: text.srfListing.sv || undefined,
       hadiFacebook: text.hadiFacebook.sv,
+      hadiLinkedin: text.hadiLinkedin.sv || undefined,
+      hadiSrfListing: text.hadiSrfListing.sv || undefined,
     },
   };
 });
@@ -66,6 +70,8 @@ export const getLocations = cache(async (): Promise<Location[]> => {
           ? location.geo
           : undefined,
       openingHours: office.openingHours.sv ? office.openingHours : undefined,
+      openingHoursSpec: office.openingHoursSpec.sv || undefined,
+      googleProfile: office.googleProfile.sv || undefined,
     };
   });
 });
@@ -102,6 +108,10 @@ export const getPerson = cache(async (): Promise<PersonProfile> => {
     bio: text.bio,
     photo: images.photo,
     heroPhoto: images.heroPhoto,
-    socials: { facebook: business.socials.hadiFacebook },
+    socials: {
+      facebook: business.socials.hadiFacebook,
+      linkedin: business.socials.hadiLinkedin,
+      srfListing: business.socials.hadiSrfListing,
+    },
   };
 });

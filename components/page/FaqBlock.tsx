@@ -17,6 +17,7 @@ export function FaqBlock({
   locale,
   title,
   page,
+  url,
   tone = "base",
   id,
 }: {
@@ -27,13 +28,15 @@ export function FaqBlock({
   title: string;
   /** This page, for the FAQPage markup (see FaqPage). */
   page: FaqPage;
+  /** This page's canonical URL. */
+  url: string;
   tone?: "base" | "tint";
   id?: string;
 }) {
   if (faqs.length === 0) return null;
   return (
     <Section tone={tone} id={id} className="scroll-mt-20">
-      <JsonLd data={buildFaqJsonLd(faqs, locale, page)} />
+      <JsonLd data={buildFaqJsonLd(faqs, locale, page, url)} />
       <Container size="content">
         <Reveal>
           <h2 className="text-section-h2 text-center font-semibold text-balance">

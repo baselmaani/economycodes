@@ -28,7 +28,11 @@ const BUSINESS_TEXT_KEYS = [
   "email",
   "whatsapp",
   "facebook",
+  "linkedin",
+  "srfListing",
   "hadiFacebook",
+  "hadiLinkedin",
+  "hadiSrfListing",
   "orgNumber",
   "vatNumber",
 ] as const;
@@ -49,6 +53,8 @@ async function readBusiness() {
       city: office.city.sv,
       mapsHref: office.mapsHref.sv,
       openingHours: office.openingHours,
+      openingHoursSpec: office.openingHoursSpec.sv,
+      googleProfile: office.googleProfile.sv,
     })),
   };
 }
@@ -80,7 +86,11 @@ export function registerSettingsTools(server: McpServer) {
         email: plainText("Email address"),
         whatsapp: plainText("WhatsApp number"),
         facebook: plainText("Company Facebook page URL"),
+        linkedin: plainText("Company LinkedIn page URL"),
+        srfListing: plainText("Company page in the Srf konsulterna register"),
         hadiFacebook: plainText("Hadi's Facebook profile URL"),
+        hadiLinkedin: plainText("Hadi's LinkedIn profile URL"),
+        hadiSrfListing: plainText("Hadi's page in the Srf register"),
         orgNumber: plainText("Organisation number"),
         vatNumber: plainText("VAT number"),
         offices: z
@@ -95,6 +105,16 @@ export function registerSettingsTools(server: McpServer) {
               openingHours: localizedText
                 .optional()
                 .describe("Free text, e.g. Mån–Fre 09–17"),
+              openingHoursSpec: z
+                .string()
+                .optional()
+                .describe(
+                  "The same hours for search engines: Mo-Fr 09:00-17:00; Sa 10:00-14:00",
+                ),
+              googleProfile: z
+                .string()
+                .optional()
+                .describe("The office's Google Business Profile link"),
             }),
           )
           .optional(),
@@ -127,6 +147,8 @@ export function registerSettingsTools(server: McpServer) {
             "postalCode",
             "city",
             "mapsHref",
+            "openingHoursSpec",
+            "googleProfile",
           ] as const) {
             const value = change[key];
             if (value !== undefined) office[key] = { sv: value };

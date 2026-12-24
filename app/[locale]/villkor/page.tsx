@@ -4,7 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { getAbsoluteUrl, getAlternateLinks } from "@/lib/routes";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
+import { isoDate } from "@/lib/structured-data/webpage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getPageContent } from "@/lib/cms/content";
 import { getLocalized } from "@/lib/i18n-content";
@@ -44,6 +46,13 @@ export default async function TermsPage({
       size="content"
       className="prose prose-neutral py-12 sm:py-16"
     >
+      <PageJsonLd
+        pageKey="villkor"
+        locale={locale}
+        url={getAbsoluteUrl("/villkor", locale)}
+        breadcrumb
+        dateModified={isoDate(t("lastUpdated"))}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: nav("home"), url: getAbsoluteUrl("/", locale) },

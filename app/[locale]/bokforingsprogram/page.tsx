@@ -10,12 +10,13 @@ import { getLocalized } from "@/lib/i18n-content";
 import { getAbsoluteUrl } from "@/lib/routes";
 import { getPageContent, getSoftwareOverviewContent } from "@/lib/cms/content";
 import { buildSoftwareMetadata } from "@/lib/software-page";
-import { siteUrl } from "@/lib/site";
+import { SOFTWARE_ID } from "@/lib/structured-data/ids";
 import { buildSoftwareApplicationJsonLd } from "@/lib/structured-data/software";
 import { softwarePages } from "@/content/software";
 import { softwareCommon } from "@/content/software-pages";
 import { getSoftwareShot } from "@/content/software-screenshots";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/marketing/SectionHeading";
@@ -59,13 +60,21 @@ export default async function SoftwareOverviewPage({
   const softwareOrAccounting = content.orAccounting;
   const pageUrl = getAbsoluteUrl(entry.route, locale);
   const label = getLocalized(entry.navLabel, locale);
+  const heroShot = getSoftwareShot("dashboard", locale);
 
   return (
     <>
+      <PageJsonLd
+        pageKey={entry.cmsKey}
+        locale={locale}
+        url={pageUrl}
+        breadcrumb
+        mainEntity={SOFTWARE_ID}
+        primaryImage={heroShot}
+      />
       <JsonLd
         data={buildSoftwareApplicationJsonLd({
           locale,
-          name: "Economy Codes",
           description: getLocalized(cms.seo.description, locale),
           url: pageUrl,
           features: [
@@ -74,10 +83,7 @@ export default async function SoftwareOverviewPage({
               getLocalized(i.name, locale),
             ),
           ],
-          screenshot: new URL(
-            getSoftwareShot("dashboard", locale).src,
-            siteUrl,
-          ).toString(),
+          screenshot: heroShot,
         })}
       />
 
@@ -268,7 +274,7 @@ export default async function SoftwareOverviewPage({
         </Container>
       </Section>
 
-      <SoftwareFaqSection faqs={content.faqs} locale={locale} />
+      <SoftwareFaqSection faqs={content.faqs} locale={locale} url={pageUrl} />
       <SoftwareCtaBand locale={locale} />
     </>
   );

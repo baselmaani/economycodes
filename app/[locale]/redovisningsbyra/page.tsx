@@ -7,13 +7,15 @@ import type { AppLocale } from "@/i18n/routing";
 import {
   getAbsoluteUrl,
   getAlternateLinks,
+  getLocationAlternateLinks,
   getLocationSlug,
 } from "@/lib/routes";
 import { getInquiryHref } from "@/lib/contact-links";
 import { getLocalized } from "@/lib/i18n-content";
 import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
 import { buildPageMetadata } from "@/lib/cms/metadata";
-import { ORGANIZATION_ID } from "@/lib/structured-data/ids";
+import { buildItemListJsonLd } from "@/lib/structured-data/collection";
+import { ORGANIZATION_ID, itemListId } from "@/lib/structured-data/ids";
 import { accountingHero, accountingSections } from "@/content/accounting";
 import { locationPages } from "@/content/location-pages";
 import { visibleCityPages } from "@/content/city-pages";
@@ -28,6 +30,7 @@ import { CtaBand } from "@/components/page/CtaBand";
 import { FaqBlock } from "@/components/page/FaqBlock";
 import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
 import { PageHero } from "@/components/page/PageHero";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 
 const PAGE_KEY = "redovisningsbyra";
@@ -73,6 +76,11 @@ export default async function SwedenHubPage({
   const cityByCode = new Map(
     visibleCityPages().map((page) => [page.municipalityCode, page]),
   );
+  // The offices and city pages the directory below links to.
+  const localPages = [...locationPages, ...visibleCityPages()].map((page) => ({
+    name: getLocalized(page.title, locale),
+    url: getLocationAlternateLinks(page)[locale],
+  }));
   const officeLabel = getLocalized(swedenHubText.officeLabel, locale);
   const links = { locale, articles: await getPublishedArticles() };
   const contact = (tone: "light" | "dark", ctaId: string) => (
@@ -93,7 +101,9 @@ export default async function SwedenHubPage({
         url={pageUrl}
         breadcrumb
         mainEntity={ORGANIZATION_ID}
+        mentions={itemListId(pageUrl)}
       />
+      <JsonLd data={buildItemListJsonLd(pageUrl, localPages)} />
       <PageHero
         breadcrumbs={
           <PageBreadcrumbs
@@ -195,6 +205,7 @@ export default async function SwedenHubPage({
         locale={locale}
         title={common("faqTitle")}
         page={PAGE_KEY}
+        url={pageUrl}
       />
 
       <CtaBand

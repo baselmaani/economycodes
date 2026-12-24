@@ -1,36 +1,46 @@
 import type { AppLocale } from "@/i18n/routing";
-import { APP_LOGIN_URL } from "@/content/software";
-import { orgRef } from "./ids";
-import { siteUrl } from "@/lib/site";
-
-const SOFTWARE_ID = `${siteUrl}/#software`;
+import { APP_LOGIN_URL, SOFTWARE_NAME } from "@/content/software";
+import { SOFTWARE_ID, orgRef } from "@/lib/structured-data/ids";
+import {
+  buildImageJsonLd,
+  type JsonLdImage,
+} from "@/lib/structured-data/image";
 
 /**
- * The Economy Codes accounting app as a SoftwareApplication, published by the
+ * The product as feature pages refer to it: the same entity as the overview
+ * page's full node, never a product per feature.
+ */
+export function buildSoftwareRef(overviewUrl: string) {
+  return {
+    "@type": "WebApplication",
+    "@id": SOFTWARE_ID,
+    name: SOFTWARE_NAME,
+    url: overviewUrl,
+  };
+}
+
+/**
+ * The Economy Codes accounting app: runs in the browser, published by the
  * site's Organization node. No `offers`: there is no public price list.
  */
 export function buildSoftwareApplicationJsonLd({
   locale,
-  name,
   description,
   url,
   features,
   screenshot,
 }: {
   locale: AppLocale;
-  name: string;
   description: string;
   url: string;
   features: string[];
-  screenshot?: string;
+  screenshot?: JsonLdImage;
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": SOFTWARE_ID,
-    name,
+    ...buildSoftwareRef(url),
     description,
-    url,
+    mainEntityOfPage: { "@id": url },
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Accounting software",
     operatingSystem: "Web",
@@ -40,7 +50,7 @@ export function buildSoftwareApplicationJsonLd({
     publisher: orgRef,
     provider: orgRef,
     featureList: features,
-    ...(screenshot ? { screenshot } : {}),
+    ...(screenshot && { screenshot: buildImageJsonLd(screenshot) }),
     // The app itself, where customers sign in.
     sameAs: APP_LOGIN_URL,
   };

@@ -14,12 +14,15 @@ export function buildGlossaryJsonLd({
   url,
   name,
   description,
+  linkedPages,
 }: {
   terms: GlossaryTerm[];
   locale: AppLocale;
   url: string;
   name: string;
   description: string;
+  /** URLs of the services and articles a definition links to. */
+  linkedPages: (term: GlossaryTerm) => string[];
 }) {
   const setId = `${url}#ordlista`;
   return {
@@ -31,15 +34,25 @@ export function buildGlossaryJsonLd({
     url,
     inLanguage: locale,
     publisher: orgRef,
-    hasDefinedTerm: terms.map((term) => ({
-      "@type": "DefinedTerm",
-      "@id": `${url}#${term.id}`,
-      name: term.sv,
-      alternateName: [term.en, term.ar],
-      termCode: term.id,
-      description: toPlainText(getLocalized(term.definition, locale)),
-      url: `${url}#${term.id}`,
-      inDefinedTermSet: setId,
-    })),
+    hasDefinedTerm: terms.map((term) => {
+      const pages = linkedPages(term);
+      return {
+        "@type": "DefinedTerm",
+        "@id": `${url}#${term.id}`,
+        name: term.sv,
+        alternateName: [term.en, term.ar],
+        termCode: term.id,
+        description: toPlainText(getLocalized(term.definition, locale)),
+        url: `${url}#${term.id}`,
+        inDefinedTermSet: setId,
+        ...(pages.length > 0 && {
+          subjectOf: pages.map((page) => ({
+            "@type": "WebPage",
+            "@id": page,
+            url: page,
+          })),
+        }),
+      };
+    }),
   };
 }

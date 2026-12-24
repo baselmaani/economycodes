@@ -18,6 +18,8 @@ import {
   getRelatedArticlesForService,
 } from "@/lib/related-content";
 import { buildServiceJsonLd } from "@/lib/structured-data/service";
+import { serviceId } from "@/lib/structured-data/ids";
+import { localizedImage } from "@/lib/structured-data/image";
 import { getContactHref } from "@/lib/contact-links";
 import { getLocalized } from "@/lib/i18n-content";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -110,13 +112,21 @@ export async function ServiceDetailPage({
 
   return (
     <article>
-      <JsonLd data={buildServiceJsonLd(service, locale, canonicalUrl)} />
+      <JsonLd
+        data={buildServiceJsonLd(
+          service,
+          locale,
+          canonicalUrl,
+          parentCrumb.label,
+        )}
+      />
       <PageJsonLd
         pageKey={servicePageKey(service.key)}
         locale={locale}
         url={canonicalUrl}
         breadcrumb
-        mainEntity={`${canonicalUrl}#service`}
+        mainEntity={serviceId(canonicalUrl)}
+        primaryImage={localizedImage(service.heroImage, locale)}
         // lastReviewed names Hadi as reviewer: only the accounting pages.
         lastReviewed={
           offeringKey === "redovisning" ? service.lastReviewed : undefined
@@ -308,6 +318,7 @@ export async function ServiceDetailPage({
           locale={locale}
           title={t("faqTitle")}
           page={`service:${service.key}`}
+          url={canonicalUrl}
           tone="tint"
         />
       </div>

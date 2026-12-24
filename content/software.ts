@@ -10,6 +10,9 @@ import type { Localized } from "./types";
  * out on purpose; see CLIENT-TODO.md before adding them.
  */
 
+/** The product's name: the company brand, with no name of its own. */
+export const SOFTWARE_NAME = "Economy Codes";
+
 export const APP_LOGIN_URL = "https://app.economycodes.com/";
 
 /** Contact form "service" value for a product-demo inquiry (lib/validation/contact.ts). */

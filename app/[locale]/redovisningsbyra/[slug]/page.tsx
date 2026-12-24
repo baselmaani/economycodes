@@ -258,6 +258,7 @@ export default async function LocationPage({
         locale={locale}
         title={text("faqTitle")}
         page={`location:${page.locationId}`}
+        url={pageUrl}
       />
 
       <Container size="content" className="pb-16">

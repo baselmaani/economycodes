@@ -25,6 +25,9 @@ import { getPageContent } from "@/lib/cms/content";
 import { locationPageKey } from "@/lib/cms/pages";
 import { getBusiness, getLocations, getPerson } from "@/lib/cms/site";
 import { getAbsoluteUrl, getLocationAlternateLinks } from "@/lib/routes";
+import { getOfferingServices } from "@/lib/service-lookup";
+import { servicesList } from "@/content/services";
+import { offerings } from "@/content/offerings";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -110,6 +113,19 @@ export default async function RootLayout({
             person,
             locale,
             profileUrl: getAbsoluteUrl("/om-hadi", locale),
+            knowsAbout: servicesList.map((s) => getLocalized(s.name, locale)),
+            personKnowsAbout: getOfferingServices("redovisning").map((s) =>
+              getLocalized(s.name, locale),
+            ),
+            // The software is a product, not a service: it has its own node.
+            offerings: [
+              offerings.redovisning,
+              offerings.marknadsforing,
+              offerings.utveckling,
+            ].map((offering) => ({
+              label: getLocalized(offering.label, locale),
+              url: getAbsoluteUrl(offering.route, locale),
+            })),
             officeOptions: (location) => {
               const index = locationPages.findIndex(
                 (p) => p.locationId === location.id,

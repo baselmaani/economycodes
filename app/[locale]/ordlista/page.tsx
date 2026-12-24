@@ -8,6 +8,7 @@ import { getInquiryHref } from "@/lib/contact-links";
 import { getLocalized } from "@/lib/i18n-content";
 import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
 import { buildPageMetadata } from "@/lib/cms/metadata";
+import { linkedPageUrls } from "@/lib/structured-data/linked-pages";
 import { buildGlossaryJsonLd } from "@/lib/structured-data/glossary";
 import { sortedGlossaryTerms, type GlossaryTerm } from "@/content/glossary";
 import { accountingSections } from "@/content/accounting";
@@ -92,6 +93,8 @@ export default async function GlossaryPage({
           url: pageUrl,
           name: title,
           description: intro,
+          linkedPages: (term) =>
+            linkedPageUrls(getLocalized(term.definition, locale), links),
         })}
       />
       <PageHero

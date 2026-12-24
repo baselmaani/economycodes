@@ -224,6 +224,7 @@ export default async function AccountingHubPage({
         locale={locale}
         title={common("faqTitle")}
         page="tjanster"
+        url={pageUrl}
         tone="tint"
       />
 

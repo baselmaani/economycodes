@@ -9,6 +9,7 @@ import {
   getAbsoluteUrl,
   getArticleAlternateLinks,
   getArticleSlug,
+  getServiceAlternateLinks,
   getServiceHref,
 } from "@/lib/routes";
 import { getArticleLocales } from "@/lib/article-lookup";
@@ -16,6 +17,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import {
   getArticleBySlug,
   getArticleBySlugInAnyLocale,
+  getPageContent,
   getPublishedArticles,
   getServiceContent,
 } from "@/lib/cms/content";
@@ -24,6 +26,9 @@ import { getFaqsByIds, getPerson } from "@/lib/cms/site";
 import { absoluteUrl } from "@/lib/site";
 import { getArticleOgImageUrl } from "@/lib/seo/og-image";
 import { buildArticleJsonLd } from "@/lib/structured-data/article";
+import { articleId } from "@/lib/structured-data/ids";
+import { linkedTerms } from "@/lib/structured-data/linked-pages";
+import { localizedImage } from "@/lib/structured-data/image";
 import { buildWebPageJsonLd } from "@/lib/structured-data/webpage";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
 import { buildFaqJsonLd } from "@/lib/structured-data/faq";
@@ -137,8 +142,9 @@ export default async function ArticlePage({
   const articleUrl = getArticleAlternateLinks(article)[locale]!;
   const body = article.body;
   // Author, FAQs and services as edited in the dashboard.
-  const [author, articleFaqs, relatedServices] = await Promise.all([
+  const [author, indexPage, articleFaqs, relatedServices] = await Promise.all([
     getPerson(),
+    getPageContent("artiklar"),
     getFaqsByIds(article.faqIds ?? []),
     Promise.all(getRelatedServicesForArticle(article).map(getServiceContent)),
   ]);
@@ -158,20 +164,31 @@ export default async function ArticlePage({
           description: getLocalized(article.excerpt, locale),
           locale,
           breadcrumb: true,
-          mainEntity: `${articleUrl}#article`,
+          mainEntity: articleId(articleUrl),
+          primaryImage: localizedImage(article.coverImage, locale),
           datePublished: article.publishedAt,
           dateModified: article.updatedAt ?? article.publishedAt,
         })}
       />
       <JsonLd
-        data={buildArticleJsonLd(
+        data={buildArticleJsonLd({
           article,
           author,
           locale,
-          articleUrl,
-          getAbsoluteUrl("/om-hadi", locale),
-          articleOgImage(article, locale, slug),
-        )}
+          url: articleUrl,
+          authorUrl: getAbsoluteUrl("/om-hadi", locale),
+          fallbackImage: articleOgImage(article, locale, slug),
+          index: {
+            url: getAbsoluteUrl("/artiklar", locale),
+            name: getLocalized(indexPage.seo.title, locale),
+          },
+          relatedServices: relatedServices.map((service) => ({
+            name: getLocalized(service.name, locale),
+            url: getServiceAlternateLinks(service)[locale],
+          })),
+          terms: body && linkedTerms(getLocalized(body, locale), links),
+          body: body && getLocalized(body, locale),
+        })}
       />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -184,7 +201,12 @@ export default async function ArticlePage({
         ])}
       />
       <JsonLd
-        data={buildFaqJsonLd(articleFaqs, locale, `article:${article.id}`)}
+        data={buildFaqJsonLd(
+          articleFaqs,
+          locale,
+          `article:${article.id}`,
+          articleUrl,
+        )}
       />
       <Breadcrumbs
         items={[

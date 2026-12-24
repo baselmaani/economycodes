@@ -1,5 +1,6 @@
 import { getLocalized } from "@/lib/i18n-content";
 import { getFaqs } from "@/lib/cms/site";
+import { getAbsoluteUrl } from "@/lib/routes";
 import { buildFaqJsonLd } from "@/lib/structured-data/faq";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/layout/Container";
@@ -17,7 +18,9 @@ export async function FaqSection({ locale, content }: SectionProps) {
 
   return (
     <Section tone="tint">
-      <JsonLd data={buildFaqJsonLd(faqs, locale, "home")} />
+      <JsonLd
+        data={buildFaqJsonLd(faqs, locale, "home", getAbsoluteUrl("/", locale))}
+      />
       <Container size="wide">
         <Reveal>
           <SectionHeading

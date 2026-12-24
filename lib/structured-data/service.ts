@@ -1,11 +1,15 @@
 import type { AppLocale } from "@/i18n/routing";
 import type { Service } from "@/content/types";
 import { getLocalized } from "@/lib/i18n-content";
+import { toPlainText } from "@/lib/content/inline";
 import {
   AREA_SERVED,
   AVAILABLE_LANGUAGES,
   orgRef,
+  primaryImageId,
+  serviceId,
 } from "@/lib/structured-data/ids";
+import { buildImageJsonLd, localizedImage } from "@/lib/structured-data/image";
 
 /**
  * `inLanguage` and `availableLanguage` aren't properties of Service; the
@@ -23,16 +27,27 @@ export function buildServiceJsonLd(
   service: Service,
   locale: AppLocale,
   url: string,
+  /** The offering it belongs to, as named in the breadcrumb. */
+  category: string,
 ) {
   const name = getLocalized(service.name, locale);
+  const image = localizedImage(service.heroImage, locale);
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${url}#service`,
+    "@id": serviceId(url),
     name,
     serviceType: name,
+    category,
     description: getLocalized(service.summary, locale),
     url,
+    mainEntityOfPage: { "@id": url },
+    ...(image && { image: buildImageJsonLd(image, primaryImageId(url)) }),
+    // The page's "who it's for" list.
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: getLocalized(service.whoItsFor, locale).map(toPlainText),
+    },
     availableChannel: serviceChannel(url),
     provider: orgRef,
     areaServed: AREA_SERVED,
@@ -48,12 +63,14 @@ export function buildCityServiceJsonLd({
   name,
   description,
   url,
+  category,
   city,
   county,
 }: {
   name: string;
   description: string;
   url: string;
+  category: string;
   /** As SCB writes the municipality. */
   city: string;
   county: string;
@@ -61,11 +78,13 @@ export function buildCityServiceJsonLd({
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${url}#service`,
+    "@id": serviceId(url),
     name,
     serviceType: name,
+    category,
     description,
     url,
+    mainEntityOfPage: { "@id": url },
     availableChannel: serviceChannel(url),
     provider: orgRef,
     areaServed: {
@@ -108,11 +127,12 @@ export function buildServiceCatalogJsonLd({
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${url}#service`,
+    "@id": serviceId(url),
     name,
     serviceType,
     description,
     url,
+    mainEntityOfPage: { "@id": url },
     availableChannel: serviceChannel(url),
     provider: orgRef,
     areaServed: AREA_SERVED,
@@ -124,7 +144,7 @@ export function buildServiceCatalogJsonLd({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          "@id": `${entry.url}#service`,
+          "@id": serviceId(entry.url),
           name: entry.name,
           description: entry.description,
           url: entry.url,

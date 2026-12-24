@@ -11,6 +11,7 @@ import type { PersonProfile } from "./types";
 export const hadi: PersonProfile = {
   id: "hadi-al-maani",
   name: "Hadi Al Maani",
+  alternateName: "هادي المعاني",
   title: {
     sv: "Auktoriserad redovisningskonsult & auktoriserad lönekonsult, Economy Codes AB",
     en: "Authorized Accounting Consultant & Authorized Payroll Consultant, Economy Codes AB",

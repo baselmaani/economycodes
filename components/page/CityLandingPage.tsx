@@ -111,6 +111,7 @@ export async function CityLandingPage({
           name: title,
           description: intro,
           url: pageUrl,
+          category: getLocalized(offering.label, locale),
           city: municipality.name,
           county: county.name.sv,
         })}
@@ -244,6 +245,7 @@ export async function CityLandingPage({
         locale={locale}
         title={common("faqTitle")}
         page={`city:${page.id}`}
+        url={pageUrl}
       />
 
       <Container size="content" className="pb-16">

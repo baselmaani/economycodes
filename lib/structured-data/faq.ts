@@ -1,6 +1,7 @@
 import type { AppLocale } from "@/i18n/routing";
 import type { Faq } from "@/content/types";
 import { getLocalized } from "@/lib/i18n-content";
+import { faqId } from "@/lib/structured-data/ids";
 
 /**
  * A page that can carry FAQPage markup: "home", a hub ("tjanster",
@@ -43,12 +44,17 @@ export function buildFaqJsonLd(
   faqs: readonly MarkableFaq[],
   locale: AppLocale,
   page: FaqPage,
+  /** The page's canonical URL. */
+  url: string,
 ) {
   const owned = faqsToMarkUp(faqs, page);
   if (owned.length === 0) return null;
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": faqId(url),
+    inLanguage: locale,
+    isPartOf: { "@id": url },
     mainEntity: owned.map((faq) => ({
       "@type": "Question",
       name: getLocalized(faq.question, locale),

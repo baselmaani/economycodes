@@ -4,7 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { getAbsoluteUrl, getAlternateLinks } from "@/lib/routes";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
+import { isoDate } from "@/lib/structured-data/webpage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getLocalized } from "@/lib/i18n-content";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
@@ -40,6 +42,13 @@ export default async function CookiePolicyPage({
       size="content"
       className="prose prose-neutral py-12 sm:py-16"
     >
+      <PageJsonLd
+        pageKey="cookies"
+        locale={locale}
+        url={getAbsoluteUrl("/cookies", locale)}
+        breadcrumb
+        dateModified={isoDate(cookiePolicy.lastUpdated)}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: nav("home"), url: getAbsoluteUrl("/", locale) },

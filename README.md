@@ -35,7 +35,7 @@ The site is organised around three offerings, defined once in `content/offerings
 - `content/*.ts` — typed business data (services, FAQs, locations, Hadi's profile, nav). `sv` is always populated; `en`/`ar` fields are added per-locale and fall back to `sv` until translated (see `Localized<T>` in `content/types.ts`).
 - `i18n/routing.ts` — locale + route registry (canonical Swedish slugs, per-locale path translations).
 - `lib/routes.ts` / `lib/service-lookup.ts` — slug resolution and hreflang/canonical URL builders.
-- `lib/structured-data/*.ts` — JSON-LD builders (Organization, Service, Person, Article, Breadcrumb, FAQ).
+- `lib/structured-data/*.ts` — JSON-LD builders, one file per kind of entity (see "Structured data" below).
 - `config/legacy-redirects.ts` — permanent redirects from the old site's URLs.
 - `assets/media-source/` — original legacy assets (untouched, deliberately outside `public/` so they are not deployed); `public/media/optimized/` — WebP derivatives actually used on the site.
 
@@ -90,7 +90,14 @@ GTM / GA4 setup:
 - `app/sitemap.ts` emits static pages, the accounting software pages, office pages, every service, and all published articles, each with per-locale `alternates.languages` (hreflang, including `x-default`). An article lists only the languages it is translated into (`getArticleLocales()` in `lib/article-lookup.ts`); the other languages have no page, hreflang or sitemap entry.
 - hreflang comes only from the `<link rel="alternate">` tags built by `buildMetadata()`. next-intl's `Link` response header is turned off in `i18n/routing.ts` because it repeats the current slug under every language. Static pages share a manually-bumped `STATIC_LAST_MODIFIED` date; service/article entries use `lastReviewed`/`updatedAt` (falling back to `publishedAt`) from their own content data.
 - `app/robots.ts` allows all crawling except `/api/` and points to the sitemap.
-- `lib/structured-data/*.ts` builds the JSON-LD (Organization, Service, Person, Article, Breadcrumb, FAQ) rendered via `components/seo/JsonLd.tsx`.
+- `lib/structured-data/*.ts` builds the JSON-LD, rendered via `components/seo/JsonLd.tsx` (which drops empty values and escapes the text).
+
+### Structured data
+
+- **One graph per page.** The root layout emits Organization (with both offices as `AccountingService` departments), WebSite and Person; each page adds its own WebPage, main entity and breadcrumb. The blocks refer to each other by the ids in `lib/structured-data/ids.ts`. Never define the same `@id` twice at the top level, and never give it two different names.
+- **Every page needs a `PageJsonLd`** (`components/seo/PageJsonLd.tsx`). Markup describes only what the page shows: build it from the same data as the visible content, and leave a property out rather than guess.
+- **Business facts** come from Dashboard → Business info: org and VAT numbers, profile links (`sameAs`), Google Business Profile links, and "Opening hours for search engines" (`Mo-Fr 09:00-17:00; Sa 10:00-14:00`, only used when the written hours are filled in too). Empty fields are not emitted.
+- **Check it:** `npx tsx scripts/audit-structured-data.ts [base URL]` crawls the sitemap of the live site or a local build and reports broken references, conflicting entities, canonical and language mismatches, and dead links. `tests/e2e/structured-data.spec.ts` runs the same checks on one page per template.
 
 ## Adding pages
 

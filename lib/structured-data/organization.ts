@@ -4,48 +4,43 @@ import type {
   Location,
   PersonProfile,
 } from "@/content/types";
-import { getLocalized } from "@/lib/i18n-content";
+import { counties } from "@/content/municipalities";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 import {
   AREA_SERVED,
   AVAILABLE_LANGUAGES,
   HOME_URL,
+  LOGO_ID,
   ORGANIZATION_ID,
-  PERSON_ID,
   SRF,
   WEBSITE_ID,
   orgRef,
   personRef,
+  serviceId,
 } from "@/lib/structured-data/ids";
+import { buildImageJsonLd } from "@/lib/structured-data/image";
+import { parseOpeningHours } from "@/lib/structured-data/opening-hours";
+import { buildPersonNode } from "@/lib/structured-data/person";
+import { profileUrls } from "@/lib/structured-data/profile-urls";
+
+/** The county (län) of a town that names its own municipality, as both offices do. */
+function countyOf(city: string): string | undefined {
+  return counties.find((county) =>
+    county.municipalities.some((municipality) => municipality.name === city),
+  )?.name.sv;
+}
 
 function buildPostalAddress(location: Location) {
+  const region = countyOf(location.city);
   return {
     "@type": "PostalAddress",
     streetAddress: location.streetAddress,
     postalCode: location.postalCode,
     addressLocality: location.city,
+    ...(region && { addressRegion: region }),
     addressCountry: "SE",
   };
 }
-
-/** Topics the firm is an authority on, read by search and AI answer engines. */
-const KNOWS_ABOUT = [
-  "Accounting in Sweden",
-  "Bookkeeping",
-  "Payroll",
-  "VAT",
-  "Tax returns",
-  "Annual accounts",
-  "Company formation in Sweden",
-  "Fortnox",
-  "Digital marketing",
-  "Search engine optimization (SEO)",
-  "Answer engine optimization (AEO)",
-  "Generative engine optimization (GEO)",
-  "Google Ads",
-  "Social media advertising",
-  "Website development",
-];
 
 export interface OfficeJsonLdOptions {
   /** The office's landing page, when it has one. */
@@ -71,6 +66,9 @@ export function buildOfficeJsonLd(
   location: Location,
   { url, areaServed, description }: OfficeJsonLdOptions = {},
 ) {
+  // Only for an office whose written hours are filled in as well.
+  const hours =
+    location.openingHours && parseOpeningHours(location.openingHoursSpec);
   return {
     "@type": "AccountingService",
     "@id": officeId(location.id),
@@ -85,6 +83,8 @@ export function buildOfficeJsonLd(
       geo: { "@type": "GeoCoordinates", ...location.geo },
     }),
     hasMap: location.mapsHref,
+    ...(hours && { openingHoursSpecification: hours }),
+    sameAs: profileUrls(location.googleProfile),
     ...(areaServed && {
       areaServed: areaServed.map((name) => ({ "@type": "Place", name })),
     }),
@@ -93,11 +93,19 @@ export function buildOfficeJsonLd(
   };
 }
 
+export interface OfferingEntry {
+  /** As in the navigation; also the hub Service's serviceType. */
+  label: string;
+  /** The offering's hub page. */
+  url: string;
+}
+
 /**
  * The company as one Organization, with each office a `department` of type
  * AccountingService that has its own single address: the shape Google
  * expects for a business with several locations. (A LocalBusiness with two
- * addresses reads as one place in two spots.)
+ * addresses reads as one place in two spots.) Its own `address` is the
+ * registered office; as an Organization that doesn't make it a second place.
  *
  * Economy Codes AB is a confirmed "Srf Auktoriserad Redovisningsbyrå"
  * (authorized by Srf konsulterna, the Swedish industry organization for
@@ -106,28 +114,70 @@ export function buildOfficeJsonLd(
  * license. The org and VAT numbers appear once they are filled in on the
  * dashboard (CLIENT-TODO.md); never a guess.
  */
-function buildOrganizationJsonLd(
-  business: BusinessIdentity,
-  locations: Location[],
-  description: string,
-  officeOptions: (location: Location) => OfficeJsonLdOptions = () => ({}),
-) {
-  const logo = absoluteUrl("/icon-512.png");
+function buildOrganizationJsonLd({
+  business,
+  locations,
+  description,
+  knowsAbout,
+  offerings,
+  officeOptions = () => ({}),
+}: Pick<
+  SiteGraphOptions,
+  | "business"
+  | "locations"
+  | "description"
+  | "knowsAbout"
+  | "offerings"
+  | "officeOptions"
+>) {
+  const registeredOffice = locations.find(
+    (location) => location.id === business.registeredOfficeId,
+  );
   return {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: business.brandName,
     legalName: business.legalName,
+    alternateName: business.legalName,
     url: HOME_URL,
     description,
-    logo: { "@type": "ImageObject", url: logo, width: 512, height: 512 },
-    image: logo,
+    logo: buildImageJsonLd(
+      {
+        src: "/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: business.brandName,
+      },
+      LOGO_ID,
+    ),
+    image: { "@id": LOGO_ID },
     telephone: business.phone,
     email: business.email,
+    ...(registeredOffice && { address: buildPostalAddress(registeredOffice) }),
     areaServed: AREA_SERVED,
     knowsLanguage: AVAILABLE_LANGUAGES,
-    sameAs: [business.socials.facebook].filter(Boolean),
-    knowsAbout: KNOWS_ABOUT,
+    sameAs: profileUrls(
+      business.socials.facebook,
+      business.socials.linkedin,
+      business.socials.srfListing,
+    ),
+    knowsAbout,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: business.brandName,
+      // The hub's own Service node carries its headline as `name`, so the
+      // offering's name sits on the Offer here.
+      itemListElement: offerings.map(({ label, url }) => ({
+        "@type": "Offer",
+        name: label,
+        itemOffered: {
+          "@type": "Service",
+          "@id": serviceId(url),
+          serviceType: label,
+          url,
+        },
+      })),
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -136,6 +186,7 @@ function buildOrganizationJsonLd(
       areaServed: "SE",
       availableLanguage: ["Swedish", "English", "Arabic"],
     },
+    founder: personRef,
     employee: personRef,
     ...(business.orgNumber && {
       taxID: business.orgNumber,
@@ -158,48 +209,19 @@ function buildOrganizationJsonLd(
   };
 }
 
-function buildWebSiteJsonLd(business: BusinessIdentity) {
+function buildWebSiteJsonLd(business: BusinessIdentity, description: string) {
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: HOME_URL,
     name: business.brandName,
+    description,
     inLanguage: AVAILABLE_LANGUAGES,
     publisher: orgRef,
   };
 }
 
-/**
- * The consultant the organization's `employee` and every article's `author`
- * point at. A short node on every page so those references always resolve;
- * the About page adds the full profile (bio, photo, credentials) under the
- * same @id.
- */
-function buildEmployeeJsonLd(
-  person: PersonProfile,
-  locale: AppLocale,
-  profileUrl: string,
-) {
-  return {
-    "@type": "Person",
-    "@id": PERSON_ID,
-    name: person.name,
-    jobTitle: getLocalized(person.title, locale),
-    url: profileUrl,
-    worksFor: orgRef,
-  };
-}
-
-/** Site-wide @graph (organization + website + consultant), emitted once from the root layout. */
-export function buildSiteGraphJsonLd({
-  business,
-  locations,
-  description,
-  person,
-  locale,
-  profileUrl,
-  officeOptions,
-}: {
+export interface SiteGraphOptions {
   business: BusinessIdentity;
   locations: Location[];
   description: string;
@@ -207,14 +229,30 @@ export function buildSiteGraphJsonLd({
   locale: AppLocale;
   /** The About page in `locale`. */
   profileUrl: string;
+  /** Every service the site has a page for, named in `locale`. */
+  knowsAbout: string[];
+  /** The accounting services among them: what Hadi is authorized in. */
+  personKnowsAbout: string[];
+  /** The service offerings (hub pages), in `locale`. */
+  offerings: OfferingEntry[];
   officeOptions?: (location: Location) => OfficeJsonLdOptions;
-}) {
+}
+
+/** Site-wide @graph (organization + website + consultant), emitted once from the root layout. */
+export function buildSiteGraphJsonLd(options: SiteGraphOptions) {
+  const { business, person, locale, profileUrl, description } = options;
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationJsonLd(business, locations, description, officeOptions),
-      buildWebSiteJsonLd(business),
-      buildEmployeeJsonLd(person, locale, profileUrl),
+      buildOrganizationJsonLd(options),
+      buildWebSiteJsonLd(business, description),
+      buildPersonNode({
+        person,
+        locale,
+        profileUrl,
+        employer: business.legalName,
+        knowsAbout: options.personKnowsAbout,
+      }),
     ],
   };
 }

@@ -8,6 +8,9 @@ import {
   visibleSoftwareSubpages,
 } from "@/content/software";
 import { softwareSubpages } from "@/content/software-pages";
+import { getSoftwareShot } from "@/content/software-screenshots";
+import { buildSoftwareRef } from "@/lib/structured-data/software";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
 import {
   SoftwareCtaBand,
@@ -39,6 +42,7 @@ export async function SoftwareSubpage({
   const title = getLocalized(content.hero.title, locale);
   const lead = getLocalized(content.hero.lead, locale);
   const overviewLabel = getLocalized(overview.navLabel, locale);
+  const pageUrl = getAbsoluteUrl(entry.route, locale);
   const pageLabel = getLocalized(entry.navLabel, locale);
   const related = [overview, ...visibleSoftwareSubpages()].filter(
     (page) => page.key !== pageKey && isSoftwarePagePublic(page.key),
@@ -46,6 +50,16 @@ export async function SoftwareSubpage({
 
   return (
     <>
+      <PageJsonLd
+        pageKey={entry.cmsKey}
+        locale={locale}
+        url={pageUrl}
+        breadcrumb
+        about={buildSoftwareRef(getAbsoluteUrl(overview.route, locale))}
+        primaryImage={
+          content.hero.shot && getSoftwareShot(content.hero.shot, locale)
+        }
+      />
       <SoftwareHero
         locale={locale}
         breadcrumbs={
@@ -55,7 +69,7 @@ export async function SoftwareSubpage({
               { label: overviewLabel, routeKey: overview.route },
               { label: pageLabel },
             ]}
-            currentUrl={getAbsoluteUrl(entry.route, locale)}
+            currentUrl={pageUrl}
           />
         }
         eyebrow={getLocalized(content.hero.eyebrow, locale)}
@@ -89,7 +103,7 @@ export async function SoftwareSubpage({
         />
       ))}
 
-      <SoftwareFaqSection faqs={content.faqs} locale={locale} />
+      <SoftwareFaqSection faqs={content.faqs} locale={locale} url={pageUrl} />
       <SoftwareRelated pages={related} locale={locale} />
       <SoftwareCtaBand locale={locale} />
     </>

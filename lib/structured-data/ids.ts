@@ -11,6 +11,16 @@ import { siteUrl } from "@/lib/site";
 export const ORGANIZATION_ID = `${siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteUrl}/#website`;
 export const PERSON_ID = `${siteUrl}/#hadi`;
+export const LOGO_ID = `${siteUrl}/#logo`;
+/** One product, however many feature pages describe it. */
+export const SOFTWARE_ID = `${siteUrl}/#software`;
+
+/** Page-level nodes: the page's canonical URL plus a fixed fragment. */
+export const faqId = (pageUrl: string) => `${pageUrl}#faq`;
+export const itemListId = (pageUrl: string) => `${pageUrl}#list`;
+export const primaryImageId = (pageUrl: string) => `${pageUrl}#primaryimage`;
+export const serviceId = (pageUrl: string) => `${pageUrl}#service`;
+export const articleId = (pageUrl: string) => `${pageUrl}#article`;
 
 export const orgRef = { "@id": ORGANIZATION_ID } as const;
 export const personRef = { "@id": PERSON_ID } as const;

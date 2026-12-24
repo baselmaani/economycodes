@@ -36,9 +36,18 @@ export interface BusinessIdentity {
   email: string;
   /** Only set once the client confirms the number is WhatsApp-enabled (CLIENT-TODO item 10). */
   whatsappHref?: string;
+  /** The office at the company's registered address (Location.id). */
+  registeredOfficeId: string;
+  /** Profile links; the optional ones are unset until filled in on the dashboard. */
   socials: {
     facebook: string;
+    linkedin?: string;
+    /** The firm's entry in Srf konsulterna's register. */
+    srfListing?: string;
     hadiFacebook: string;
+    hadiLinkedin?: string;
+    /** Hadi's own entry in the register. */
+    hadiSrfListing?: string;
   };
 }
 
@@ -57,6 +66,10 @@ export interface Location {
   geo?: { latitude: number; longitude: number };
   /** Undefined until the client confirms opening hours -- CLIENT-TODO item 11. */
   openingHours?: Localized<string>;
+  /** The same hours in machine-readable form: "Mo-Fr 09:00-17:00; Sa 10:00-14:00". */
+  openingHoursSpec?: string;
+  /** This office's Google Business Profile. */
+  googleProfile?: string;
   /** Undefined until the client confirms this office takes walk-in customers -- CLIENT-TODO item 2 (offices). */
   isCustomerFacing?: boolean;
 }
@@ -64,6 +77,8 @@ export interface Location {
 export interface PersonProfile {
   id: "hadi-al-maani";
   name: string;
+  /** The name in Arabic script, as written on the Arabic pages. */
+  alternateName?: string;
   title: Localized<string>;
   bio: Localized<string>;
   /** Picked in the dashboard (About page); unset until one is chosen. */
@@ -72,6 +87,8 @@ export interface PersonProfile {
   heroPhoto?: MediaRef;
   socials: {
     facebook: string;
+    linkedin?: string;
+    srfListing?: string;
   };
 }
 

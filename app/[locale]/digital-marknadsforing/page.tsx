@@ -242,6 +242,7 @@ export default async function DigitalMarketingPage({
         locale={locale}
         title={t("faqTitle")}
         page="digital-marknadsforing"
+        url={hubUrl}
       />
 
       <CtaBand

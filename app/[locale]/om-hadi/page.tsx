@@ -48,8 +48,8 @@ import {
   getServiceIcon,
   type ServiceGroup,
 } from "@/content/service-icons";
-import { buildPersonJsonLd } from "@/lib/structured-data/person";
 import { PERSON_ID } from "@/lib/structured-data/ids";
+import { localizedImage } from "@/lib/structured-data/image";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/structured-data/breadcrumb";
 import { buildFaqJsonLd } from "@/lib/structured-data/faq";
@@ -93,7 +93,6 @@ export default async function AboutHadiPage({
   ]);
 
   const aboutUrl = getAbsoluteUrl("/om-hadi", locale);
-  const personJsonLd = buildPersonJsonLd(person, locale, aboutUrl);
   const groupedServices = GROUP_ORDER.map((group) => ({
     group,
     label: serviceGroups[group][locale],
@@ -108,10 +107,11 @@ export default async function AboutHadiPage({
         locale={locale}
         url={aboutUrl}
         breadcrumb
+        // The Person node itself is in the root layout's site graph.
         mainEntity={PERSON_ID}
+        primaryImage={localizedImage(page.images.heroPhoto, locale)}
       />
-      <JsonLd data={personJsonLd} />
-      <JsonLd data={buildFaqJsonLd(aboutFaqs, locale, "om-hadi")} />
+      <JsonLd data={buildFaqJsonLd(aboutFaqs, locale, "om-hadi", aboutUrl)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: nav("home"), url: getAbsoluteUrl("/", locale) },

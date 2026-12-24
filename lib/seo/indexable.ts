@@ -36,7 +36,7 @@ export function staticPageKey(href: IndexableStaticRoute): string {
 }
 
 /** The later of two dates, as given (YYYY-MM-DD or a full ISO time). */
-function latest(a: string, b: string | undefined): string {
+export function latest(a: string, b: string | undefined): string {
   return b && Date.parse(b) > Date.parse(a) ? b : a;
 }
 
