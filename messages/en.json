@@ -13,6 +13,7 @@
     "breadcrumb": "Breadcrumb",
     "allAccounting": "See all accounting services",
     "allDevelopment": "See all development services",
+    "allSoftware": "See the full software",
     "offices": "Offices",
     "allSweden": "All of Sweden"
   },
@@ -82,6 +83,7 @@
     "prepareTitle": "What to prepare",
     "ctaQuestion": "Ready to get started?",
     "relatedServicesTitle": "Related services",
+    "onThisPageTitle": "On this page",
     "sourcesTitle": "Sources",
     "reviewedBy": "Reviewed by"
   },

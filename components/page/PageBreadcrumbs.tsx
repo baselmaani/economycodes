@@ -20,12 +20,15 @@ export async function PageBreadcrumbs({
   locale,
   items,
   currentUrl,
+  tone,
 }: {
   locale: AppLocale;
   /** Trail after "Home", ending with the current page. */
   items: TrailItem[];
   /** Absolute URL of the current page (lib/routes.ts). */
   currentUrl: string;
+  /** "dark" on gradient/navy backgrounds. */
+  tone?: "light" | "dark";
 }) {
   const nav = await getTranslations({ locale, namespace: "nav" });
   const trail: TrailItem[] = [{ label: nav("home"), routeKey: "/" }, ...items];
@@ -45,6 +48,7 @@ export async function PageBreadcrumbs({
       />
       <Breadcrumbs
         label={nav("breadcrumb")}
+        tone={tone}
         items={trail.map((item, index) =>
           index === trail.length - 1 ? { label: item.label } : item,
         )}

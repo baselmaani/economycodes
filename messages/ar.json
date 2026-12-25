@@ -13,6 +13,7 @@
     "breadcrumb": "مسار التنقل",
     "allAccounting": "عرض جميع خدمات المحاسبة",
     "allDevelopment": "عرض جميع خدمات التطوير",
+    "allSoftware": "عرض البرنامج كاملًا",
     "offices": "المكاتب",
     "allSweden": "كل السويد"
   },
@@ -82,6 +83,7 @@
     "prepareTitle": "ما الذي ينبغي تجهيزه",
     "ctaQuestion": "هل تريد البدء؟",
     "relatedServicesTitle": "خدمات ذات صلة",
+    "onThisPageTitle": "في هذه الصفحة",
     "sourcesTitle": "المصادر",
     "reviewedBy": "مراجعة المحتوى:"
   },

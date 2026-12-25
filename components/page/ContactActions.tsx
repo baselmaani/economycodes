@@ -14,6 +14,7 @@ export async function ContactActions({
   href,
   label,
   tone = "light",
+  showPhone = true,
   showWhatsApp = true,
   ctaId,
   className,
@@ -23,6 +24,7 @@ export async function ContactActions({
   label: string;
   /** "dark" on gradient/navy backgrounds. */
   tone?: "light" | "dark";
+  showPhone?: boolean;
   showWhatsApp?: boolean;
   /** data-cta value, for click tracking. */
   ctaId?: string;
@@ -59,10 +61,12 @@ export async function ContactActions({
         {label}
         <ArrowRight size={18} aria-hidden="true" className="rtl:rotate-180" />
       </NextLink>
-      <a href={business.phoneHref} className={secondaryLink}>
-        <Phone size={16} className={iconClass} aria-hidden="true" />
-        <span dir="ltr">{business.phone}</span>
-      </a>
+      {showPhone ? (
+        <a href={business.phoneHref} className={secondaryLink}>
+          <Phone size={16} className={iconClass} aria-hidden="true" />
+          <span dir="ltr">{business.phone}</span>
+        </a>
+      ) : null}
       {showWhatsApp && business.whatsappHref ? (
         <a
           href={business.whatsappHref}

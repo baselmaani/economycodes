@@ -21,6 +21,7 @@ export function PersonProfileCard({
   facebookLabel,
   showLink = true,
   compact = false,
+  sidebar = false,
 }: {
   person: PersonProfile;
   locale: AppLocale;
@@ -28,9 +29,16 @@ export function PersonProfileCard({
   facebookLabel: string;
   showLink?: boolean;
   compact?: boolean;
+  /** In a narrow side column from lg up: photo above the text there. */
+  sidebar?: boolean;
 }) {
   return (
-    <div className="group flex flex-col items-start gap-6 sm:flex-row">
+    <div
+      className={cn(
+        "group flex flex-col items-start gap-6 sm:flex-row",
+        sidebar && "lg:flex-col",
+      )}
+    >
       <div className="relative shrink-0">
         <div
           className={cn(

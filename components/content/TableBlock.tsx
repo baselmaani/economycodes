@@ -1,5 +1,6 @@
 import type { ContentBlock } from "@/content/types";
 import type { LinkContext } from "@/lib/content/links";
+import { cn } from "@/lib/utils";
 import { InlineText } from "@/components/content/InlineText";
 
 /**
@@ -10,9 +11,12 @@ import { InlineText } from "@/components/content/InlineText";
 export function TableBlock({
   table,
   links,
+  strong = false,
 }: {
   table: Extract<ContentBlock, { type: "table" }>;
   links: LinkContext;
+  /** Navy header and striped rows, on the service pages. */
+  strong?: boolean;
 }) {
   return (
     <div className="not-prose border-border my-6 overflow-x-auto rounded-xl border">
@@ -22,7 +26,9 @@ export function TableBlock({
             {table.caption}
           </caption>
         )}
-        <thead className="bg-secondary/60">
+        <thead
+          className={strong ? "bg-brand-navy text-white" : "bg-secondary/60"}
+        >
           <tr>
             {table.head.map((cell, index) => (
               <th
@@ -37,7 +43,13 @@ export function TableBlock({
         </thead>
         <tbody>
           {table.rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="border-border border-t align-top">
+            <tr
+              key={rowIndex}
+              className={cn(
+                "border-border border-t align-top",
+                strong && "even:bg-secondary/60",
+              )}
+            >
               {row.map((cell, index) =>
                 index === 0 ? (
                   <th

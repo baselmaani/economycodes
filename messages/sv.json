@@ -13,6 +13,7 @@
     "breadcrumb": "Brödsmulor",
     "allAccounting": "Se alla redovisningstjänster",
     "allDevelopment": "Se alla utvecklingstjänster",
+    "allSoftware": "Se hela programmet",
     "offices": "Kontor",
     "allSweden": "Hela Sverige"
   },
@@ -82,6 +83,7 @@
     "prepareTitle": "Förbered gärna",
     "ctaQuestion": "Vill du komma igång?",
     "relatedServicesTitle": "Relaterade tjänster",
+    "onThisPageTitle": "På den här sidan",
     "sourcesTitle": "Källor",
     "reviewedBy": "Granskad av"
   },
