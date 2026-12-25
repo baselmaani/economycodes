@@ -15,6 +15,10 @@ import {
   staticPageKey,
 } from "@/lib/seo/indexable";
 
+// Regenerated hourly, like llms.txt, so articles published from the dashboard
+// are listed without a rebuild.
+export const revalidate = 3600;
+
 // The code date of a static page or office without its own `updated` date.
 // Each entry shows the later of its code date and its last dashboard save.
 const STATIC_LAST_MODIFIED = "2026-12-06";
