@@ -231,7 +231,7 @@ export const arabicSpeakingAccounting: Service = {
       },
       {
         type: "paragraph",
-        text: "Underlagen skickar du digitalt, och vi arbetar i Fortnox, vårt eget bokföringsprogram eller det program du redan använder. Du har kontakt med Hadi Al Maani på arabiska, svenska eller engelska, via telefon, video eller e-post, eller på kontoret i Trollhättan eller Mellerud. Vi tar emot kunder från hela Sverige. [Skriv till oss på arabiska](contact:arabic-speaking-accounting) och berätta vad du behöver hjälp med.",
+        text: "Underlagen skickar du digitalt, och vi arbetar i Fortnox, vårt systerbolags program [Boknova](boknova:arabic) eller det program du redan använder. Du har kontakt med Hadi Al Maani på arabiska, svenska eller engelska, via telefon, video eller e-post, eller på kontoret i Trollhättan eller Mellerud. Vi tar emot kunder från hela Sverige. [Skriv till oss på arabiska](contact:arabic-speaking-accounting) och berätta vad du behöver hjälp med.",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
     ],
@@ -358,7 +358,7 @@ export const arabicSpeakingAccounting: Service = {
       },
       {
         type: "paragraph",
-        text: "You send documents digitally, and we work in Fortnox, our own accounting software or the program you already use. You talk to Hadi Al Maani in Arabic, Swedish or English, by phone, video or email, or at our office in Trollhättan or Mellerud. We take on clients from all over Sweden. [Write to us in Arabic](contact:arabic-speaking-accounting) and tell us what you need help with.",
+        text: "You send documents digitally, and we work in Fortnox, our sister company's software [Boknova](boknova:arabic) or the program you already use. You talk to Hadi Al Maani in Arabic, Swedish or English, by phone, video or email, or at our office in Trollhättan or Mellerud. We take on clients from all over Sweden. [Write to us in Arabic](contact:arabic-speaking-accounting) and tell us what you need help with.",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
     ],
@@ -485,7 +485,7 @@ export const arabicSpeakingAccounting: Service = {
       },
       {
         type: "paragraph",
-        text: "ترسل مستنداتك إلكترونيًا، ونعمل على Fortnox أو على برنامجنا الخاص أو على البرنامج الذي تستخدمه حاليًا. تتواصل مع هادي المعاني بالعربية أو السويدية أو الإنجليزية، عبر الهاتف أو الفيديو أو البريد الإلكتروني، أو في مكتبنا في ترولهتان أو ميلرود. ونستقبل العملاء من كل أنحاء السويد. [راسلنا بالعربية](contact:arabic-speaking-accounting) وأخبرنا بما تحتاج إليه.",
+        text: "ترسل مستنداتك إلكترونيًا، ونعمل على Fortnox أو على برنامج [Boknova](boknova:arabic) من شركتنا الشقيقة أو على البرنامج الذي تستخدمه حاليًا. تتواصل مع هادي المعاني بالعربية أو السويدية أو الإنجليزية، عبر الهاتف أو الفيديو أو البريد الإلكتروني، أو في مكتبنا في ترولهتان أو ميلرود. ونستقبل العملاء من كل أنحاء السويد. [راسلنا بالعربية](contact:arabic-speaking-accounting) وأخبرنا بما تحتاج إليه.",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
     ],

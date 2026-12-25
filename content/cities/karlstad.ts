@@ -109,7 +109,7 @@ export const karlstad: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Economy Codes finns inte på plats i Karlstad. Med ett företag i staden sker arbetet digitalt från början till slut. Kvitton, leverantörsfakturor och kontoutdrag hamnar i programmet, oavsett om du använder Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller ett annat system, och därifrån bokför vi och stämmer av. När du undrar något ringer eller mejlar du Hadi Al Maani, eller så bokar ni ett videomöte. Ett möte i person kan ordnas på [kontoret i Mellerud](office:mellerud), men samarbetet bygger inte på att du reser dit.",
+        text: "Economy Codes finns inte på plats i Karlstad. Med ett företag i staden sker arbetet digitalt från början till slut. Kvitton, leverantörsfakturor och kontoutdrag hamnar i programmet, oavsett om du använder Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller ett annat system, och därifrån bokför vi och stämmer av. När du undrar något ringer eller mejlar du Hadi Al Maani, eller så bokar ni ett videomöte. Ett möte i person kan ordnas på [kontoret i Mellerud](office:mellerud), men samarbetet bygger inte på att du reser dit.",
       },
       {
         type: "heading",
@@ -180,7 +180,7 @@ export const karlstad: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Economy Codes is not based in Karlstad. With a business in the city, the work is digital from start to finish. Receipts, supplier invoices and bank statements go into the program, whether you use Fortnox, our own [accounting software](page:/bokforingsprogram) or another system, and we do the bookkeeping and reconciliation from there. When you have a question you call or e-mail Hadi Al Maani, or book a video meeting. A meeting in person can be arranged at [the Mellerud office](office:mellerud), but working together doesn't rely on you travelling there.",
+        text: "Economy Codes is not based in Karlstad. With a business in the city, the work is digital from start to finish. Receipts, supplier invoices and bank statements go into the program, whether you use Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or another system, and we do the bookkeeping and reconciliation from there. When you have a question you call or e-mail Hadi Al Maani, or book a video meeting. A meeting in person can be arranged at [the Mellerud office](office:mellerud), but working together doesn't rely on you travelling there.",
       },
       {
         type: "heading",
@@ -251,7 +251,7 @@ export const karlstad: CityPage = {
       },
       {
         type: "paragraph",
-        text: "ليس لـ Economy Codes حضور في كارلستاد. ومع الشركات في المدينة يجري العمل رقميًا من أوله إلى آخره. تدخل الإيصالات وفواتير الموردين وكشوف الحساب إلى البرنامج، سواء كنت تستخدم Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو نظامًا آخر، ومن هناك نقوم بمسك الدفاتر والمطابقة. وعندما يكون لديك سؤال تتصل بهادي المعاني أو تراسله، أو تحجز معه لقاء فيديو. ويمكن ترتيب لقاء شخصي في [مكتب ميلرود](office:mellerud)، لكن التعاون لا يقوم على سفرك إليه.",
+        text: "ليس لـ Economy Codes حضور في كارلستاد. ومع الشركات في المدينة يجري العمل رقميًا من أوله إلى آخره. تدخل الإيصالات وفواتير الموردين وكشوف الحساب إلى البرنامج، سواء كنت تستخدم Fortnox أو [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو نظامًا آخر، ومن هناك نقوم بمسك الدفاتر والمطابقة. وعندما يكون لديك سؤال تتصل بهادي المعاني أو تراسله، أو تحجز معه لقاء فيديو. ويمكن ترتيب لقاء شخصي في [مكتب ميلرود](office:mellerud)، لكن التعاون لا يقوم على سفرك إليه.",
       },
       {
         type: "heading",

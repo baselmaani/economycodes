@@ -43,7 +43,7 @@ type Shot =
   | { path: string; area: "element"; text: Record<Locale, string> };
 
 const shots: Record<SoftwareShotId, Shot> = {
-  dashboard: { path: "/dashboard", area: "viewport" },
+  overview: { path: "/dashboard", area: "main" },
   "invoice-edit": { path: `/invoices/edit/${ids.draftInvoice}`, area: "main" },
   "invoice-list": { path: "/invoices", area: "main" },
   "invoice-paid": { path: `/invoices/${ids.paidInvoice}`, area: "main" },

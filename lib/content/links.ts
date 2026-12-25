@@ -1,6 +1,7 @@
 import { localePathPrefix, routing, type AppLocale } from "@/i18n/routing";
 import { SERVICE_ROUTES } from "@/config/service-redirects";
 import { getServiceOffering } from "@/content/service-groups";
+import { getBoknovaUrl, isBoknovaPage } from "@/content/boknova";
 import { locationPages } from "@/content/location-pages";
 import { cityPages, visibleCityPages } from "@/content/city-pages";
 import { getGlossaryTerm } from "@/content/glossary";
@@ -98,6 +99,8 @@ export function resolveLink(
       const slug = articles?.find((a) => a.id === value)?.slug[locale];
       return slug ? pathFor(locale, "/artiklar/[slug]", slug) : null;
     }
+    case "boknova":
+      return isBoknovaPage(value) ? getBoknovaUrl(value, locale) : null;
     case "contact": {
       // Same link as lib/contact-links.ts getContactHref.
       const query = value ? `?${new URLSearchParams({ amne: value })}` : "";
@@ -136,9 +139,13 @@ export function linkTargetProblem(target: string): string | null {
         : `No glossary term with the id "${value}"`;
     case "article":
       return value ? null : "An article link needs the article's id";
+    case "boknova":
+      return isBoknovaPage(value)
+        ? null
+        : `No page on boknova.se with the key "${value}"`;
     case "contact":
       return null;
     default:
-      return `Unknown link "${target}": use service:, page:, office:, city:, term:, article:, contact or https://`;
+      return `Unknown link "${target}": use service:, page:, office:, city:, term:, article:, boknova:, contact or https://`;
   }
 }

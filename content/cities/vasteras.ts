@@ -109,7 +109,7 @@ export const vasteras: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Vi finns inte på plats i Västerås, och det behövs sällan för den löpande redovisningen. Du laddar upp kvitton och fakturor i det program du väljer, Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller det du har i dag, och vi bokför, stämmer av mot banken och säger till om något saknas. Du pratar med Hadi Al Maani, auktoriserad redovisnings- och lönekonsult genom Srf konsulterna, på telefon, mejl eller video. Om du vill sitta ner tillsammans någon gång bokar vi ett möte på [kontoret i Trollhättan](office:trollhattan).",
+        text: "Vi finns inte på plats i Västerås, och det behövs sällan för den löpande redovisningen. Du laddar upp kvitton och fakturor i det program du väljer, Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller det du har i dag, och vi bokför, stämmer av mot banken och säger till om något saknas. Du pratar med Hadi Al Maani, auktoriserad redovisnings- och lönekonsult genom Srf konsulterna, på telefon, mejl eller video. Om du vill sitta ner tillsammans någon gång bokar vi ett möte på [kontoret i Trollhättan](office:trollhattan).",
       },
       {
         type: "heading",
@@ -173,7 +173,7 @@ export const vasteras: CityPage = {
       },
       {
         type: "paragraph",
-        text: "We are not based in Västerås, and ongoing accounting rarely requires it. You upload receipts and invoices to the program you choose, Fortnox, our own [accounting software](page:/bokforingsprogram) or what you use today, and we post them, reconcile against the bank and tell you if anything is missing. You talk to Hadi Al Maani, an authorized accounting and payroll consultant through Srf konsulterna, by phone, e-mail or video. If you want to sit down together at some point, we book a meeting at [the Trollhättan office](office:trollhattan).",
+        text: "We are not based in Västerås, and ongoing accounting rarely requires it. You upload receipts and invoices to the program you choose, Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or what you use today, and we post them, reconcile against the bank and tell you if anything is missing. You talk to Hadi Al Maani, an authorized accounting and payroll consultant through Srf konsulterna, by phone, e-mail or video. If you want to sit down together at some point, we book a meeting at [the Trollhättan office](office:trollhattan).",
       },
       {
         type: "heading",
@@ -237,7 +237,7 @@ export const vasteras: CityPage = {
       },
       {
         type: "paragraph",
-        text: "لسنا موجودين في فيستيروس، ونادرًا ما يتطلب العمل المحاسبي المستمر ذلك. ترفع الإيصالات والفواتير في البرنامج الذي تختاره، سواء Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو ما تستخدمه اليوم، فنقيّدها ونطابقها مع الحساب البنكي ونخبرك إذا نقص شيء. ويكون تواصلك مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf konsulterna، بالهاتف أو البريد الإلكتروني أو الفيديو. وإذا أردت أن نجلس معًا في وقت ما، نحجز موعدًا في [مكتب ترولهتان](office:trollhattan).",
+        text: "لسنا موجودين في فيستيروس، ونادرًا ما يتطلب العمل المحاسبي المستمر ذلك. ترفع الإيصالات والفواتير في البرنامج الذي تختاره، سواء Fortnox أو [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو ما تستخدمه اليوم، فنقيّدها ونطابقها مع الحساب البنكي ونخبرك إذا نقص شيء. ويكون تواصلك مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf konsulterna، بالهاتف أو البريد الإلكتروني أو الفيديو. وإذا أردت أن نجلس معًا في وقت ما، نحجز موعدًا في [مكتب ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",

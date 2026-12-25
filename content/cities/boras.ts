@@ -109,7 +109,7 @@ export const boras: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Allt löpande arbete går att sköta utan att vi sitter i Borås. Fakturor, kvitton och bankunderlag kommer in elektroniskt, vi stämmer av och bokför, och vi hör av oss när ett underlag saknas eller behöver förklaras. Programmet väljer du: Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller det du redan har. Vill du gå igenom årsbokslutet eller en större förändring öga mot öga tar vi emot på [kontoret i Trollhättan](office:trollhattan). Din kontakt är Hadi Al Maani, auktoriserad redovisningskonsult och lönekonsult genom Srf konsulterna.",
+        text: "Allt löpande arbete går att sköta utan att vi sitter i Borås. Fakturor, kvitton och bankunderlag kommer in elektroniskt, vi stämmer av och bokför, och vi hör av oss när ett underlag saknas eller behöver förklaras. Programmet väljer du: Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller det du redan har. Vill du gå igenom årsbokslutet eller en större förändring öga mot öga tar vi emot på [kontoret i Trollhättan](office:trollhattan). Din kontakt är Hadi Al Maani, auktoriserad redovisningskonsult och lönekonsult genom Srf konsulterna.",
       },
       {
         type: "heading",
@@ -177,7 +177,7 @@ export const boras: CityPage = {
       },
       {
         type: "paragraph",
-        text: "All the ongoing work can be done without us being in Borås. Invoices, receipts and bank records come in electronically, we reconcile and post them, and we get in touch when a document is missing or needs explaining. You choose the program: Fortnox, our own [accounting software](page:/bokforingsprogram) or the one you already have. If you want to go through the year-end accounts or a bigger change face to face, we meet at [the Trollhättan office](office:trollhattan). Your contact is Hadi Al Maani, an authorized accounting and payroll consultant through Srf konsulterna.",
+        text: "All the ongoing work can be done without us being in Borås. Invoices, receipts and bank records come in electronically, we reconcile and post them, and we get in touch when a document is missing or needs explaining. You choose the program: Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or the one you already have. If you want to go through the year-end accounts or a bigger change face to face, we meet at [the Trollhättan office](office:trollhattan). Your contact is Hadi Al Maani, an authorized accounting and payroll consultant through Srf konsulterna.",
       },
       {
         type: "heading",
@@ -244,7 +244,7 @@ export const boras: CityPage = {
       },
       {
         type: "paragraph",
-        text: "يمكن إنجاز العمل المستمر كله دون أن نكون في بوروس. تصلنا الفواتير والإيصالات والمستندات البنكية إلكترونيًا، فنطابقها ونقيّدها، ونتواصل معك إذا نقص مستند أو احتاج إلى توضيح. وأنت تختار البرنامج: Fortnox، أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو البرنامج الذي لديك. وإذا أردت مراجعة الحسابات الختامية (bokslut) أو تغيير كبير وجهًا لوجه، نلتقي في [مكتب ترولهتان](office:trollhattan). ومسؤول التواصل معك هو هادي المعاني، مستشار محاسبة معتمد ومستشار رواتب معتمد من Srf konsulterna.",
+        text: "يمكن إنجاز العمل المستمر كله دون أن نكون في بوروس. تصلنا الفواتير والإيصالات والمستندات البنكية إلكترونيًا، فنطابقها ونقيّدها، ونتواصل معك إذا نقص مستند أو احتاج إلى توضيح. وأنت تختار البرنامج: Fortnox، أو [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو البرنامج الذي لديك. وإذا أردت مراجعة الحسابات الختامية (bokslut) أو تغيير كبير وجهًا لوجه، نلتقي في [مكتب ترولهتان](office:trollhattan). ومسؤول التواصل معك هو هادي المعاني، مستشار محاسبة معتمد ومستشار رواتب معتمد من Srf konsulterna.",
       },
       {
         type: "heading",

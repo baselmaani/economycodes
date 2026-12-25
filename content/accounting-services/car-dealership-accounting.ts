@@ -225,7 +225,7 @@ export const carDealershipAccounting: Service = {
       },
       {
         type: "paragraph",
-        text: "Du skickar köpeavtal, fakturor och kvitton digitalt, och vi bokför i Fortnox, vårt eget bokföringsprogram eller det program du redan använder. Hadi Al Maani, auktoriserad redovisningskonsult (Srf), är din kontakt, på svenska, engelska eller arabiska. Vi hjälper dig med [den löpande bokföringen](service:bookkeeping), underlaget till [momsdeklarationen](service:vat-reporting) och [bokslutet](service:annual-closing). Vilka underlag som ska sparas beskriver vi i [vår guide om bokföringsunderlag](article:bookkeeping-records-sweden). [Kontakta oss](contact:car-dealership-accounting) och berätta hur din bilhandel ser ut.",
+        text: "Du skickar köpeavtal, fakturor och kvitton digitalt, och vi bokför i Fortnox, vårt systerbolags program [Boknova](boknova:carDealers) eller det program du redan använder. Hadi Al Maani, auktoriserad redovisningskonsult (Srf), är din kontakt, på svenska, engelska eller arabiska. Vi hjälper dig med [den löpande bokföringen](service:bookkeeping), underlaget till [momsdeklarationen](service:vat-reporting) och [bokslutet](service:annual-closing). Vilka underlag som ska sparas beskriver vi i [vår guide om bokföringsunderlag](article:bookkeeping-records-sweden). [Kontakta oss](contact:car-dealership-accounting) och berätta hur din bilhandel ser ut.",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
     ],
@@ -346,7 +346,7 @@ export const carDealershipAccounting: Service = {
       },
       {
         type: "paragraph",
-        text: "You send purchase contracts, invoices and receipts digitally, and we keep the books in Fortnox, our own accounting software or the program you already use. Hadi Al Maani, authorized accounting consultant (Srf), is your contact, in Swedish, English or Arabic. We help with [the ongoing bookkeeping](service:bookkeeping), the figures for [your VAT return](service:vat-reporting) and [the year-end accounts](service:annual-closing). Our [guide to bookkeeping records](article:bookkeeping-records-sweden) explains which documents to keep. [Contact us](contact:car-dealership-accounting) and tell us about your dealership.",
+        text: "You send purchase contracts, invoices and receipts digitally, and we keep the books in Fortnox, our sister company's software [Boknova](boknova:carDealers) or the program you already use. Hadi Al Maani, authorized accounting consultant (Srf), is your contact, in Swedish, English or Arabic. We help with [the ongoing bookkeeping](service:bookkeeping), the figures for [your VAT return](service:vat-reporting) and [the year-end accounts](service:annual-closing). Our [guide to bookkeeping records](article:bookkeeping-records-sweden) explains which documents to keep. [Contact us](contact:car-dealership-accounting) and tell us about your dealership.",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
     ],
@@ -468,7 +468,7 @@ export const carDealershipAccounting: Service = {
       },
       {
         type: "paragraph",
-        text: "ترسل عقود الشراء والفواتير والإيصالات إلكترونيًا، ونمسك الدفاتر على Fortnox أو على برنامجنا الخاص أو على البرنامج الذي تستخدمه حاليًا. هادي المعاني، مستشار محاسبة معتمد (Srf)، هو جهة تواصلك بالسويدية أو الإنجليزية أو العربية. نساعدك في [مسك الدفاتر المستمر](service:bookkeeping)، وبيانات [إقرار ضريبة القيمة المضافة](service:vat-reporting)، و[الحسابات الختامية](service:annual-closing). ويشرح [دليلنا عن المستندات المحاسبية](article:bookkeeping-records-sweden) ما يجب حفظه. [تواصل معنا](contact:car-dealership-accounting) وأخبرنا عن نشاطك.",
+        text: "ترسل عقود الشراء والفواتير والإيصالات إلكترونيًا، ونمسك الدفاتر على Fortnox أو على برنامج [Boknova](boknova:carDealers) من شركتنا الشقيقة أو على البرنامج الذي تستخدمه حاليًا. هادي المعاني، مستشار محاسبة معتمد (Srf)، هو جهة تواصلك بالسويدية أو الإنجليزية أو العربية. نساعدك في [مسك الدفاتر المستمر](service:bookkeeping)، وبيانات [إقرار ضريبة القيمة المضافة](service:vat-reporting)، و[الحسابات الختامية](service:annual-closing). ويشرح [دليلنا عن المستندات المحاسبية](article:bookkeeping-records-sweden) ما يجب حفظه. [تواصل معنا](contact:car-dealership-accounting) وأخبرنا عن نشاطك.",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
     ],

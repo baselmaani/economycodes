@@ -109,7 +109,7 @@ export const uppsala: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Economy Codes har sina kontor i Trollhättan och Mellerud, inte i Uppsala, och vi kommer inte ut till företag i staden. Det praktiska fungerar ändå: kvitton, fakturor och avtal når oss genom bokföringsprogrammet, banktransaktionerna läses in automatiskt, och avstämningar och frågor tar vi via telefon, e-post eller videomöte. Vi arbetar i Fortnox, i vårt [eget bokföringsprogram](page:/bokforingsprogram) eller i det du redan använder. Den du pratar med är Hadi Al Maani, auktoriserad redovisningskonsult genom Srf konsulterna. Föredrar du ett möte öga mot öga bokar vi det på [kontoret i Trollhättan](office:trollhattan).",
+        text: "Economy Codes har sina kontor i Trollhättan och Mellerud, inte i Uppsala, och vi kommer inte ut till företag i staden. Det praktiska fungerar ändå: kvitton, fakturor och avtal når oss genom bokföringsprogrammet, banktransaktionerna läses in automatiskt, och avstämningar och frågor tar vi via telefon, e-post eller videomöte. Vi arbetar i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det du redan använder. Den du pratar med är Hadi Al Maani, auktoriserad redovisningskonsult genom Srf konsulterna. Föredrar du ett möte öga mot öga bokar vi det på [kontoret i Trollhättan](office:trollhattan).",
       },
       {
         type: "heading",
@@ -164,7 +164,7 @@ export const uppsala: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Economy Codes has its offices in Trollhättan and Mellerud, not in Uppsala, and we do not visit businesses in the city. The practical side still works: receipts, invoices and contracts reach us through the accounting software, bank transactions are imported automatically, and reconciliations and questions are handled by phone, e-mail or video meeting. We work in Fortnox, in our [own accounting software](page:/bokforingsprogram) or in the one you already use. The person you talk to is Hadi Al Maani, an authorized accounting consultant through Srf konsulterna. If you prefer to meet face to face, we book it at [the Trollhättan office](office:trollhattan).",
+        text: "Economy Codes has its offices in Trollhättan and Mellerud, not in Uppsala, and we do not visit businesses in the city. The practical side still works: receipts, invoices and contracts reach us through the accounting software, bank transactions are imported automatically, and reconciliations and questions are handled by phone, e-mail or video meeting. We work in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the one you already use. The person you talk to is Hadi Al Maani, an authorized accounting consultant through Srf konsulterna. If you prefer to meet face to face, we book it at [the Trollhättan office](office:trollhattan).",
       },
       {
         type: "heading",
@@ -219,7 +219,7 @@ export const uppsala: CityPage = {
       },
       {
         type: "paragraph",
-        text: "مكاتب Economy Codes في ترولهتان وميلرود، لا في أوبسالا، ولا نزور الشركات في المدينة. ومع ذلك يسير العمل بسلاسة: تصلنا الإيصالات والفواتير والعقود عبر برنامج المحاسبة، وتُستورد المعاملات البنكية تلقائيًا، ونتابع المطابقات والأسئلة بالهاتف أو البريد الإلكتروني أو لقاء الفيديو. نعمل في Fortnox أو في [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو في البرنامج الذي تستخدمه. ومن تتحدث معه هو هادي المعاني، مستشار المحاسبة المعتمد (Srf) من Srf konsulterna. وإذا فضّلت لقاءً وجهًا لوجه نحدده في [مكتب ترولهتان](office:trollhattan).",
+        text: "مكاتب Economy Codes في ترولهتان وميلرود، لا في أوبسالا، ولا نزور الشركات في المدينة. ومع ذلك يسير العمل بسلاسة: تصلنا الإيصالات والفواتير والعقود عبر برنامج المحاسبة، وتُستورد المعاملات البنكية تلقائيًا، ونتابع المطابقات والأسئلة بالهاتف أو البريد الإلكتروني أو لقاء الفيديو. نعمل في Fortnox أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو في البرنامج الذي تستخدمه. ومن تتحدث معه هو هادي المعاني، مستشار المحاسبة المعتمد (Srf) من Srf konsulterna. وإذا فضّلت لقاءً وجهًا لوجه نحدده في [مكتب ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",

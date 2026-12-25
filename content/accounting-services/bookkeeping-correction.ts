@@ -234,7 +234,7 @@ export const bookkeepingCorrection: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi" },
       {
         type: "paragraph",
-        text: "Vi arbetar i vårt eget bokföringsprogram, i Fortnox eller i det program du redan använder, och tar emot underlagen digitalt. Hadi Al Maani, auktoriserad redovisningskonsult och auktoriserad lönekonsult (Srf), går igenom felen med dig på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och hjälper företag i hela Sverige. När bokföringen är rättad kan vi också sköta [den löpande bokföringen](service:bookkeeping) om du vill.",
+        text: "Vi arbetar i vårt systerbolags program [Boknova](boknova:bokforing), i Fortnox eller i det program du redan använder, och tar emot underlagen digitalt. Hadi Al Maani, auktoriserad redovisningskonsult och auktoriserad lönekonsult (Srf), går igenom felen med dig på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och hjälper företag i hela Sverige. När bokföringen är rättad kan vi också sköta [den löpande bokföringen](service:bookkeeping) om du vill.",
       },
       {
         type: "paragraph",
@@ -365,7 +365,7 @@ export const bookkeepingCorrection: Service = {
       { type: "heading", level: 2, text: "How we work" },
       {
         type: "paragraph",
-        text: "We work in our own accounting software, in Fortnox or in the program you already use, and receive records digitally. Hadi Al Maani, authorized accounting consultant and authorized payroll consultant (Srf), goes through the errors with you in Swedish, English or Arabic. We have offices in Trollhättan and Mellerud and help businesses all over Sweden. Once the books are corrected, we can also take care of [your ongoing bookkeeping](service:bookkeeping) if you wish.",
+        text: "We work in our sister company's software [Boknova](boknova:bokforing), in Fortnox or in the program you already use, and receive records digitally. Hadi Al Maani, authorized accounting consultant and authorized payroll consultant (Srf), goes through the errors with you in Swedish, English or Arabic. We have offices in Trollhättan and Mellerud and help businesses all over Sweden. Once the books are corrected, we can also take care of [your ongoing bookkeeping](service:bookkeeping) if you wish.",
       },
       {
         type: "paragraph",
@@ -496,7 +496,7 @@ export const bookkeepingCorrection: Service = {
       { type: "heading", level: 2, text: "كيف نعمل" },
       {
         type: "paragraph",
-        text: "نعمل في برنامج المحاسبة الخاص بنا أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا، ونستلم المستندات رقميًا. يراجع هادي المعاني، مستشار محاسبة معتمد ومستشار رواتب معتمد (Srf)، الأخطاء معك بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونساعد الشركات في كل أنحاء السويد. وبعد تصحيح الدفاتر يمكننا أيضًا تولي [مسك الدفاتر المستمر](service:bookkeeping) إذا رغبت.",
+        text: "نعمل في برنامج [Boknova](boknova:bokforing) من شركتنا الشقيقة أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا، ونستلم المستندات رقميًا. يراجع هادي المعاني، مستشار محاسبة معتمد ومستشار رواتب معتمد (Srf)، الأخطاء معك بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونساعد الشركات في كل أنحاء السويد. وبعد تصحيح الدفاتر يمكننا أيضًا تولي [مسك الدفاتر المستمر](service:bookkeeping) إذا رغبت.",
       },
       {
         type: "paragraph",

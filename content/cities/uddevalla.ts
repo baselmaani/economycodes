@@ -95,7 +95,7 @@ export const uddevalla: CityPage = {
         type: "list",
         items: [
           "Du skickar kvitton, kundfakturor och bankunderlag elektroniskt, löpande under månaden.",
-          "Vi bokför i Fortnox, i vårt [eget program](page:/bokforingsprogram) eller i det system ni redan använder, och stämmer av mot banken.",
+          "Vi bokför i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det system ni redan använder, och stämmer av mot banken.",
           "Vi tar fram momsdeklaration och arbetsgivardeklaration och visar vad som ska betalas in till skattekontot.",
           "Frågor löser vi per telefon, mejl eller video. När något kräver ett möte ses vi på [kontoret i Trollhättan](office:trollhattan).",
         ],
@@ -159,7 +159,7 @@ export const uddevalla: CityPage = {
         type: "list",
         items: [
           "You send receipts, sales invoices and bank records electronically throughout the month.",
-          "We keep the books in Fortnox, in our [own software](page:/bokforingsprogram) or in the system you already use, and reconcile them against the bank.",
+          "We keep the books in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the system you already use, and reconcile them against the bank.",
           "We prepare the VAT return and the employer declaration (AGI) and show what needs to be paid into the tax account.",
           "Questions are handled by phone, email or video. When something needs a meeting, we meet at [the Trollhättan office](office:trollhattan).",
         ],
@@ -223,7 +223,7 @@ export const uddevalla: CityPage = {
         type: "list",
         items: [
           "ترسل الإيصالات وفواتير المبيعات والمستندات البنكية إلكترونيًا على مدار الشهر.",
-          "نمسك الدفاتر (bokföring) في Fortnox، أو في [برنامجنا الخاص](page:/bokforingsprogram)، أو في النظام الذي تستخدمه، ونطابقها مع البنك.",
+          "نمسك الدفاتر (bokföring) في Fortnox، أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو في النظام الذي تستخدمه، ونطابقها مع البنك.",
           "نعدّ إقرار ضريبة القيمة المضافة (momsdeklaration) وإقرار صاحب العمل (arbetsgivardeklaration) ونوضح المبلغ المطلوب دفعه إلى حساب الضرائب.",
           "نجيب عن الأسئلة بالهاتف أو البريد الإلكتروني أو الفيديو، وعندما يلزم لقاء نلتقي في [مكتب ترولهتان](office:trollhattan).",
         ],

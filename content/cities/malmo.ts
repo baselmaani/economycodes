@@ -109,7 +109,7 @@ export const malmo: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Vi säger det rakt: Economy Codes finns inte på plats i Malmö, och vi gör inga besök hos kunder där. Samarbetet bygger på att allt kan skötas digitalt. Kvitton och fakturor laddar du upp i programmet, oavsett om det är Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller det system företaget redan har. Frågor och avstämningar tar du med Hadi Al Maani per telefon, e-post eller videosamtal. Den som vill träffas personligen kan boka tid på [kontoret i Trollhättan](office:trollhattan), men för det löpande arbetet behövs inget möte.",
+        text: "Vi säger det rakt: Economy Codes finns inte på plats i Malmö, och vi gör inga besök hos kunder där. Samarbetet bygger på att allt kan skötas digitalt. Kvitton och fakturor laddar du upp i programmet, oavsett om det är Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller det system företaget redan har. Frågor och avstämningar tar du med Hadi Al Maani per telefon, e-post eller videosamtal. Den som vill träffas personligen kan boka tid på [kontoret i Trollhättan](office:trollhattan), men för det löpande arbetet behövs inget möte.",
       },
       {
         type: "heading",
@@ -181,7 +181,7 @@ export const malmo: CityPage = {
       },
       {
         type: "paragraph",
-        text: "To be clear from the start: Economy Codes has no presence in Malmö, and we do not visit clients there. The arrangement works because everything can be done online. You upload receipts and invoices in the software, whether that is Fortnox, our own [accounting software](page:/bokforingsprogram) or the system your company already uses. You take questions and reconciliations to Hadi Al Maani by phone, e-mail or video call. If you want to meet in person you can book a time at [the Trollhättan office](office:trollhattan), but the day-to-day work needs no meeting.",
+        text: "To be clear from the start: Economy Codes has no presence in Malmö, and we do not visit clients there. The arrangement works because everything can be done online. You upload receipts and invoices in the software, whether that is Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or the system your company already uses. You take questions and reconciliations to Hadi Al Maani by phone, e-mail or video call. If you want to meet in person you can book a time at [the Trollhättan office](office:trollhattan), but the day-to-day work needs no meeting.",
       },
       {
         type: "heading",
@@ -253,7 +253,7 @@ export const malmo: CityPage = {
       },
       {
         type: "paragraph",
-        text: "نقولها بوضوح: ليس لدى Economy Codes حضور في مالمو، ولا نزور العملاء هناك. يقوم التعاون على أن كل شيء يمكن إنجازه إلكترونيًا. ترفع الإيصالات والفواتير في البرنامج، سواء كان Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو النظام الذي تستخدمه شركتك. وتطرح أسئلتك وتجري المطابقات مع هادي المعاني بالهاتف أو البريد الإلكتروني أو مكالمة الفيديو. ومن يرغب في لقاء شخصي يمكنه حجز موعد في [مكتب ترولهتان](office:trollhattan)، لكن العمل اليومي لا يحتاج إلى لقاء.",
+        text: "نقولها بوضوح: ليس لدى Economy Codes حضور في مالمو، ولا نزور العملاء هناك. يقوم التعاون على أن كل شيء يمكن إنجازه إلكترونيًا. ترفع الإيصالات والفواتير في البرنامج، سواء كان Fortnox أو [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو النظام الذي تستخدمه شركتك. وتطرح أسئلتك وتجري المطابقات مع هادي المعاني بالهاتف أو البريد الإلكتروني أو مكالمة الفيديو. ومن يرغب في لقاء شخصي يمكنه حجز موعد في [مكتب ترولهتان](office:trollhattan)، لكن العمل اليومي لا يحتاج إلى لقاء.",
       },
       {
         type: "heading",

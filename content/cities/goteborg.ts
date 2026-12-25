@@ -109,7 +109,7 @@ export const goteborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Economy Codes har inget kontor i Göteborg. Det vi erbjuder Göteborgsföretag är en auktoriserad redovisningsbyrå som sköter arbetet digitalt. Kvitton, leverantörsfakturor och kontoutdrag laddar du upp eller skickar elektroniskt, och vi bokför i Fortnox, i vårt eget [bokföringsprogram](page:/bokforingsprogram) eller i det program du redan använder. Frågorna tar du med Hadi Al Maani per telefon eller digitalt. När ett möte ansikte mot ansikte behövs, till exempel inför bokslutet, ses vi på [kontoret i Trollhättan](office:trollhattan).",
+        text: "Economy Codes har inget kontor i Göteborg. Det vi erbjuder Göteborgsföretag är en auktoriserad redovisningsbyrå som sköter arbetet digitalt. Kvitton, leverantörsfakturor och kontoutdrag laddar du upp eller skickar elektroniskt, och vi bokför i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det program du redan använder. Frågorna tar du med Hadi Al Maani per telefon eller digitalt. När ett möte ansikte mot ansikte behövs, till exempel inför bokslutet, ses vi på [kontoret i Trollhättan](office:trollhattan).",
       },
       {
         type: "heading",
@@ -168,7 +168,7 @@ export const goteborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Economy Codes has no office in Gothenburg. What we offer Gothenburg businesses is an authorized accounting firm that does the work online. You upload or send receipts, supplier invoices and bank statements electronically, and we keep the books in Fortnox, in our own [accounting software](page:/bokforingsprogram) or in the program you already use. You take your questions to Hadi Al Maani by phone or online. When a face-to-face meeting makes sense, for example before the annual accounts, we meet at [the Trollhättan office](office:trollhattan).",
+        text: "Economy Codes has no office in Gothenburg. What we offer Gothenburg businesses is an authorized accounting firm that does the work online. You upload or send receipts, supplier invoices and bank statements electronically, and we keep the books in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already use. You take your questions to Hadi Al Maani by phone or online. When a face-to-face meeting makes sense, for example before the annual accounts, we meet at [the Trollhättan office](office:trollhattan).",
       },
       {
         type: "heading",
@@ -227,7 +227,7 @@ export const goteborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "ليس لدى Economy Codes مكتب في يوتبوري. ما نقدمه لشركات يوتبوري هو مكتب محاسبة (redovisningsbyrå) معتمد ينجز العمل إلكترونيًا. ترفع الإيصالات وفواتير الموردين وكشوف الحساب أو ترسلها رقميًا، ونقوم بمسك الدفاتر (bokföring) في Fortnox، أو في [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. وتطرح أسئلتك على هادي المعاني عبر الهاتف أو الإنترنت. وعندما يلزم لقاء شخصي، مثلًا قبل الحسابات الختامية (bokslut)، نلتقي في [مكتب ترولهتان](office:trollhattan).",
+        text: "ليس لدى Economy Codes مكتب في يوتبوري. ما نقدمه لشركات يوتبوري هو مكتب محاسبة (redovisningsbyrå) معتمد ينجز العمل إلكترونيًا. ترفع الإيصالات وفواتير الموردين وكشوف الحساب أو ترسلها رقميًا، ونقوم بمسك الدفاتر (bokföring) في Fortnox، أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. وتطرح أسئلتك على هادي المعاني عبر الهاتف أو الإنترنت. وعندما يلزم لقاء شخصي، مثلًا قبل الحسابات الختامية (bokslut)، نلتقي في [مكتب ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",
@@ -288,9 +288,9 @@ export const goteborg: CityPage = {
         ar: "هل لدى Economy Codes مكتب في يوتبوري؟",
       },
       answer: {
-        sv: "Nej. Våra kontor ligger i Trollhättan och Mellerud, och med företag i Göteborg arbetar vi digitalt. Underlagen skickas elektroniskt, bokföringen görs i Fortnox, vårt eget program eller det program du redan har, och frågorna tar du med Hadi per telefon eller digitalt. Vill du träffas på plats bokar vi en tid på kontoret i Trollhättan.",
-        en: "No. Our offices are in Trollhättan and Mellerud, and we work with Gothenburg businesses online. Documents are sent electronically, the books are kept in Fortnox, our own program or the one you already have, and you take your questions to Hadi by phone or online. If you want to meet in person, we book a time at the Trollhättan office.",
-        ar: "لا. مكاتبنا في ترولهتان وميلرود، ونعمل مع شركات يوتبوري إلكترونيًا. تُرسل المستندات رقميًا، ونمسك الدفاتر في Fortnox أو في برنامجنا أو في البرنامج الذي لديك، وتطرح أسئلتك على هادي عبر الهاتف أو الإنترنت. وإذا أردت لقاءً شخصيًا نحدد موعدًا في مكتب ترولهتان.",
+        sv: "Nej. Våra kontor ligger i Trollhättan och Mellerud, och med företag i Göteborg arbetar vi digitalt. Underlagen skickas elektroniskt, bokföringen görs i Fortnox, Boknova eller det program du redan har, och frågorna tar du med Hadi per telefon eller digitalt. Vill du träffas på plats bokar vi en tid på kontoret i Trollhättan.",
+        en: "No. Our offices are in Trollhättan and Mellerud, and we work with Gothenburg businesses online. Documents are sent electronically, the books are kept in Fortnox, Boknova or the one you already have, and you take your questions to Hadi by phone or online. If you want to meet in person, we book a time at the Trollhättan office.",
+        ar: "لا. مكاتبنا في ترولهتان وميلرود، ونعمل مع شركات يوتبوري إلكترونيًا. تُرسل المستندات رقميًا، ونمسك الدفاتر في Fortnox أو في برنامج Boknova أو في البرنامج الذي لديك، وتطرح أسئلتك على هادي عبر الهاتف أو الإنترنت. وإذا أردت لقاءً شخصيًا نحدد موعدًا في مكتب ترولهتان.",
       },
     },
     {

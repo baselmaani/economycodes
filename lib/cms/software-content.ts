@@ -292,7 +292,7 @@ export function overviewContent(cms: CmsInput): SoftwareOverviewContent {
       page: pageOf(item.page),
       anchor: anchorOf(item.anchor),
       // Every overview card has a screenshot; fall back to the dashboard one.
-      shot: shotOf(item.shot) ?? "dashboard",
+      shot: shotOf(item.shot) ?? "overview",
       badge: optional(item.badge),
       title: text(item.title),
       body: text(item.body),

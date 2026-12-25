@@ -164,6 +164,19 @@
   }
 }
 
+@layer components {
+  /* Icon tile in the header dropdowns; fills when its link is hovered. A class
+     of its own because every page's HTML holds some 30 of them. */
+  .menu-icon {
+    @apply bg-secondary text-primary flex shrink-0 items-center justify-center shadow-sm transition-colors;
+  }
+  @media (hover: hover) {
+    a:hover > .menu-icon {
+      @apply bg-primary text-primary-foreground;
+    }
+  }
+}
+
 @layer utilities {
   /* Marketing paragraph copy: ~17px/1.65, the readable floor the brief calls
      for. Reserve plain text-sm for captions/meta/nav labels only. */

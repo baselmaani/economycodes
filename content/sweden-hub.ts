@@ -61,7 +61,7 @@ export const swedenHubBody: Localized<ContentBlock[]> = {
     },
     {
       type: "paragraph",
-      text: "Kvitton, fakturor och kontoutdrag skickar du elektroniskt, och vi bokför i Fortnox, i vårt eget [bokföringsprogram](page:/bokforingsprogram) eller i det program du redan använder. Frågor tar vi per telefon, e-post, WhatsApp eller videomöte, och deklarationerna lämnar vi till Skatteverket digitalt. Därför spelar det ingen roll för arbetet om företaget ligger i Malmö, Göteborg eller Kiruna.",
+      text: "Kvitton, fakturor och kontoutdrag skickar du elektroniskt, och vi bokför i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det program du redan använder. Frågor tar vi per telefon, e-post, WhatsApp eller videomöte, och deklarationerna lämnar vi till Skatteverket digitalt. Därför spelar det ingen roll för arbetet om företaget ligger i Malmö, Göteborg eller Kiruna.",
     },
     {
       type: "list",
@@ -101,7 +101,7 @@ export const swedenHubBody: Localized<ContentBlock[]> = {
     },
     {
       type: "paragraph",
-      text: "You send receipts, invoices and bank statements electronically, and we keep the books in Fortnox, in our own [accounting software](page:/bokforingsprogram) or in the program you already use. Questions are handled by phone, email, WhatsApp or video call, and we file the returns with Skatteverket digitally. So it makes no difference to the work whether your business is in Malmö, Gothenburg or Kiruna.",
+      text: "You send receipts, invoices and bank statements electronically, and we keep the books in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already use. Questions are handled by phone, email, WhatsApp or video call, and we file the returns with Skatteverket digitally. So it makes no difference to the work whether your business is in Malmö, Gothenburg or Kiruna.",
     },
     {
       type: "list",
@@ -141,7 +141,7 @@ export const swedenHubBody: Localized<ContentBlock[]> = {
     },
     {
       type: "paragraph",
-      text: "ترسل الإيصالات والفواتير وكشوف الحساب إلكترونيًا، ونقوم بمسك الدفاتر (bokföring) في Fortnox، أو في [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. ونجيب عن أسئلتك بالهاتف أو البريد الإلكتروني أو واتساب أو مكالمة فيديو، ونقدّم الإقرارات إلى مصلحة الضرائب (Skatteverket) إلكترونيًا. لذلك لا يهم إن كانت شركتك في مالمو أو يوتبوري أو كيرونا.",
+      text: "ترسل الإيصالات والفواتير وكشوف الحساب إلكترونيًا، ونقوم بمسك الدفاتر (bokföring) في Fortnox، أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. ونجيب عن أسئلتك بالهاتف أو البريد الإلكتروني أو واتساب أو مكالمة فيديو، ونقدّم الإقرارات إلى مصلحة الضرائب (Skatteverket) إلكترونيًا. لذلك لا يهم إن كانت شركتك في مالمو أو يوتبوري أو كيرونا.",
     },
     {
       type: "list",

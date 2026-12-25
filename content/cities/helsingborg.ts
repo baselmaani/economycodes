@@ -109,7 +109,7 @@ export const helsingborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Det finns inget Economy Codes-kontor i Helsingborg, och vi kommer inte ut till företag i staden. Det vi erbjuder är en auktoriserad byrå som tar emot underlagen digitalt och håller ordning på siffrorna därifrån. Du fotograferar eller laddar upp kvitton och leverantörsfakturor, kontoutdragen kommer in elektroniskt, och vi bokför, stämmer av och hör av oss när något saknas. Programmet kan vara Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller det du redan använder. Din kontakt är Hadi Al Maani, och ni hörs per telefon, e-post eller video. Ett möte ansikte mot ansikte går att boka på [kontoret i Trollhättan](office:trollhattan) för den som hellre vill det.",
+        text: "Det finns inget Economy Codes-kontor i Helsingborg, och vi kommer inte ut till företag i staden. Det vi erbjuder är en auktoriserad byrå som tar emot underlagen digitalt och håller ordning på siffrorna därifrån. Du fotograferar eller laddar upp kvitton och leverantörsfakturor, kontoutdragen kommer in elektroniskt, och vi bokför, stämmer av och hör av oss när något saknas. Programmet kan vara Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller det du redan använder. Din kontakt är Hadi Al Maani, och ni hörs per telefon, e-post eller video. Ett möte ansikte mot ansikte går att boka på [kontoret i Trollhättan](office:trollhattan) för den som hellre vill det.",
       },
       {
         type: "heading",
@@ -163,7 +163,7 @@ export const helsingborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "There is no Economy Codes office in Helsingborg, and we do not come out to businesses in the city. What we offer is an authorized firm that receives your documents online and keeps the numbers in order from there. You photograph or upload receipts and supplier invoices, bank statements come in electronically, and we post, reconcile and get in touch when something is missing. The software can be Fortnox, our own [accounting software](page:/bokforingsprogram) or the one you already use. Your contact is Hadi Al Maani, and you talk by phone, e-mail or video. A face-to-face meeting can be booked at [the Trollhättan office](office:trollhattan) if you prefer.",
+        text: "There is no Economy Codes office in Helsingborg, and we do not come out to businesses in the city. What we offer is an authorized firm that receives your documents online and keeps the numbers in order from there. You photograph or upload receipts and supplier invoices, bank statements come in electronically, and we post, reconcile and get in touch when something is missing. The software can be Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or the one you already use. Your contact is Hadi Al Maani, and you talk by phone, e-mail or video. A face-to-face meeting can be booked at [the Trollhättan office](office:trollhattan) if you prefer.",
       },
       {
         type: "heading",
@@ -217,7 +217,7 @@ export const helsingborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "لا يوجد مكتب لـ Economy Codes في هلسنبوري، ولا نزور الشركات في المدينة. ما نقدمه هو مكتب محاسبة معتمد يستلم مستنداتك إلكترونيًا وينظّم أرقامك من هناك. تصوّر الإيصالات وفواتير الموردين أو ترفعها، وتصل كشوف الحساب إلكترونيًا، ونقوم نحن بالقيد والمطابقة ونتواصل معك إذا نقص شيء. يمكن أن يكون البرنامج Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو البرنامج الذي تستخدمه الآن. ويكون تواصلك مع هادي المعاني بالهاتف أو البريد الإلكتروني أو الفيديو. ومن يفضّل لقاءً وجهًا لوجه يمكنه حجز موعد في [مكتب ترولهتان](office:trollhattan).",
+        text: "لا يوجد مكتب لـ Economy Codes في هلسنبوري، ولا نزور الشركات في المدينة. ما نقدمه هو مكتب محاسبة معتمد يستلم مستنداتك إلكترونيًا وينظّم أرقامك من هناك. تصوّر الإيصالات وفواتير الموردين أو ترفعها، وتصل كشوف الحساب إلكترونيًا، ونقوم نحن بالقيد والمطابقة ونتواصل معك إذا نقص شيء. يمكن أن يكون البرنامج Fortnox أو [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو البرنامج الذي تستخدمه الآن. ويكون تواصلك مع هادي المعاني بالهاتف أو البريد الإلكتروني أو الفيديو. ومن يفضّل لقاءً وجهًا لوجه يمكنه حجز موعد في [مكتب ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",

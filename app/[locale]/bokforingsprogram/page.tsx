@@ -25,6 +25,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { Badge } from "@/components/ui/badge";
 import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
+import { BoknovaBand } from "@/components/software/BoknovaBand";
 import { SoftwareScreenshot } from "@/components/software/SoftwareScreenshot";
 import {
   SoftwareCtaBand,
@@ -60,7 +61,7 @@ export default async function SoftwareOverviewPage({
   const softwareOrAccounting = content.orAccounting;
   const pageUrl = getAbsoluteUrl(entry.route, locale);
   const label = getLocalized(entry.navLabel, locale);
-  const heroShot = getSoftwareShot("dashboard", locale);
+  const heroShot = getSoftwareShot("overview", locale);
 
   return (
     <>
@@ -94,12 +95,14 @@ export default async function SoftwareOverviewPage({
             locale={locale}
             items={[{ label }]}
             currentUrl={pageUrl}
+            tone="dark"
           />
         }
         eyebrow={getLocalized(content.hero.eyebrow, locale)}
         title={getLocalized(content.hero.title, locale)}
         lead={getLocalized(content.hero.lead, locale)}
-        shot="dashboard"
+        shot="overview"
+        boknova={entry.boknova}
         featuresAnchor={FEATURES_ID}
       />
 
@@ -112,7 +115,7 @@ export default async function SoftwareOverviewPage({
       />
 
       {/* What the software covers, in the customer's own workflow */}
-      <Section tone="tint">
+      <Section tone="card">
         <Container size="narrow">
           <Reveal>
             <h2 className="text-section-h2 font-semibold text-balance">
@@ -191,7 +194,7 @@ export default async function SoftwareOverviewPage({
       </Section>
 
       {/* Verified integrations: what each one does and who it helps */}
-      <Section tone="tint" id="integrationer" className="scroll-mt-20">
+      <Section tone="card" id="integrationer" className="scroll-mt-20">
         <Container size="wide">
           <Reveal>
             <SectionHeading
@@ -274,8 +277,9 @@ export default async function SoftwareOverviewPage({
         </Container>
       </Section>
 
+      <BoknovaBand locale={locale} boknova="home" tone="card" />
       <SoftwareFaqSection faqs={content.faqs} locale={locale} url={pageUrl} />
-      <SoftwareCtaBand locale={locale} />
+      <SoftwareCtaBand locale={locale} boknova={entry.boknova} />
     </>
   );
 }

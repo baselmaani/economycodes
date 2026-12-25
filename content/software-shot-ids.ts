@@ -4,7 +4,7 @@
  * Kept free of imports so the capture script can use it outside Next.
  */
 export const SOFTWARE_SHOT_IDS = [
-  "dashboard",
+  "overview",
   "invoice-edit",
   "invoice-list",
   "invoice-paid",

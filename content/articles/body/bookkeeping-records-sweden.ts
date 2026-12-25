@@ -140,7 +140,7 @@ export const body: Localized<ContentBlock[]> = {
     },
     {
       type: "paragraph",
-      text: "De flesta småföretag fotograferar eller laddar upp kvitton direkt i bokföringsprogrammet, till exempel Fortnox, [vårt eget bokföringsprogram](page:/bokforingsprogram) eller det program de redan använder. Kontrollera att programmet sparar bilderna så att de går att läsa och ta fram i hela sjuårsperioden, även om du byter program. Gör en enkel rutin: kvittot fotograferas samma dag, kontrolleras mot bilden och kopplas till rätt verifikation.",
+      text: "De flesta småföretag fotograferar eller laddar upp kvitton direkt i bokföringsprogrammet, till exempel Fortnox, vårt systerbolags program [Boknova](boknova:kvitton) eller det program de redan använder. Kontrollera att programmet sparar bilderna så att de går att läsa och ta fram i hela sjuårsperioden, även om du byter program. Gör en enkel rutin: kvittot fotograferas samma dag, kontrolleras mot bilden och kopplas till rätt verifikation.",
     },
     {
       type: "paragraph",
@@ -290,7 +290,7 @@ export const body: Localized<ContentBlock[]> = {
     },
     {
       type: "paragraph",
-      text: "Most small businesses photograph or upload receipts straight into their accounting software, such as Fortnox, [our own accounting program](page:/bokforingsprogram) or the program they already use. Check that the software stores the images so they can be read and retrieved for the whole seven years, even if you change programs. Keep a simple routine: photograph the receipt the same day, check it against the image and attach it to the right voucher.",
+      text: "Most small businesses photograph or upload receipts straight into their accounting software, such as Fortnox, our sister company's software [Boknova](boknova:kvitton) or the program they already use. Check that the software stores the images so they can be read and retrieved for the whole seven years, even if you change programs. Keep a simple routine: photograph the receipt the same day, check it against the image and attach it to the right voucher.",
     },
     {
       type: "paragraph",
@@ -444,7 +444,7 @@ export const body: Localized<ContentBlock[]> = {
     },
     {
       type: "paragraph",
-      text: "تصوّر معظم الشركات الصغيرة إيصالاتها أو ترفعها مباشرة إلى برنامج المحاسبة، مثل Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو البرنامج الذي تستخدمه أصلًا. تأكد أن البرنامج يحفظ الصور بحيث يمكن قراءتها واسترجاعها طوال السنوات السبع، حتى لو غيّرت البرنامج. واتبع روتينًا بسيطًا: صوّر الإيصال في اليوم نفسه، وطابقه مع الصورة، واربطه بالمستند المحاسبي الصحيح.",
+      text: "تصوّر معظم الشركات الصغيرة إيصالاتها أو ترفعها مباشرة إلى برنامج المحاسبة، مثل Fortnox أو برنامج [Boknova](boknova:kvitton) من شركتنا الشقيقة أو البرنامج الذي تستخدمه أصلًا. تأكد أن البرنامج يحفظ الصور بحيث يمكن قراءتها واسترجاعها طوال السنوات السبع، حتى لو غيّرت البرنامج. واتبع روتينًا بسيطًا: صوّر الإيصال في اليوم نفسه، وطابقه مع الصورة، واربطه بالمستند المحاسبي الصحيح.",
     },
     {
       type: "paragraph",

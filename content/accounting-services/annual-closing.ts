@@ -212,7 +212,7 @@ export const annualClosing: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi med ditt bokslut" },
       {
         type: "paragraph",
-        text: "Vi arbetar i Fortnox, vårt eget program eller det program du redan använder, och tar emot underlag digitalt. Sköter vi din [löpande bokföring](service:bookkeeping) under året blir bokslutet en fortsättning på samma arbete. Du har kontakt med Hadi Al Maani, auktoriserad redovisningskonsult, på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och hjälper företag i hela Sverige digitalt. [Kontakta oss om ditt bokslut](contact:annual-closing).",
+        text: "Vi arbetar i Fortnox, vårt systerbolags program [Boknova](boknova:bokslut) eller det program du redan använder, och tar emot underlag digitalt. Sköter vi din [löpande bokföring](service:bookkeeping) under året blir bokslutet en fortsättning på samma arbete. Du har kontakt med Hadi Al Maani, auktoriserad redovisningskonsult, på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och hjälper företag i hela Sverige digitalt. [Kontakta oss om ditt bokslut](contact:annual-closing).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
     ],
@@ -325,7 +325,7 @@ export const annualClosing: Service = {
       },
       {
         type: "paragraph",
-        text: "We work in Fortnox, our own program or the one you already use, and receive documents digitally. If we handle your [bookkeeping](service:bookkeeping) during the year, the closing continues the same work. You deal directly with Hadi Al Maani, an authorized accounting consultant, in English, Swedish or Arabic. We have offices in Trollhättan and Mellerud and help businesses all over Sweden digitally. [Contact us about your annual accounts](contact:annual-closing).",
+        text: "We work in Fortnox, our sister company's software [Boknova](boknova:bokslut) or the one you already use, and receive documents digitally. If we handle your [bookkeeping](service:bookkeeping) during the year, the closing continues the same work. You deal directly with Hadi Al Maani, an authorized accounting consultant, in English, Swedish or Arabic. We have offices in Trollhättan and Mellerud and help businesses all over Sweden digitally. [Contact us about your annual accounts](contact:annual-closing).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
     ],
@@ -438,7 +438,7 @@ export const annualClosing: Service = {
       },
       {
         type: "paragraph",
-        text: "نعمل في Fortnox أو في برنامجنا الخاص أو في البرنامج الذي تستخدمه حاليًا، ونستلم المستندات رقميًا. وإذا كنا نتولى [مسك دفاترك](service:bookkeeping) خلال السنة، تكون الحسابات الختامية امتدادًا للعمل نفسه. تتواصل مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد (Srf)، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان وميلرود، ونخدم الشركات في كل السويد رقميًا. [تواصل معنا بشأن حساباتك الختامية](contact:annual-closing).",
+        text: "نعمل في Fortnox أو في برنامج [Boknova](boknova:bokslut) من شركتنا الشقيقة أو في البرنامج الذي تستخدمه حاليًا، ونستلم المستندات رقميًا. وإذا كنا نتولى [مسك دفاترك](service:bookkeeping) خلال السنة، تكون الحسابات الختامية امتدادًا للعمل نفسه. تتواصل مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد (Srf)، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان وميلرود، ونخدم الشركات في كل السويد رقميًا. [تواصل معنا بشأن حساباتك الختامية](contact:annual-closing).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
     ],

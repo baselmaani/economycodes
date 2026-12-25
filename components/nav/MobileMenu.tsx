@@ -33,7 +33,12 @@ import { offeringIcons } from "@/components/marketing/offering-icons";
 import { business as brand } from "@/content/business";
 import type { ContactLinks } from "@/content/types";
 import { primaryNav } from "@/content/nav";
-import { APP_LOGIN_URL } from "@/content/software";
+import {
+  APP_LOGIN_URL,
+  SOFTWARE_NAME,
+  type SoftwarePageKey,
+} from "@/content/software";
+import { softwareIcons } from "@/components/software/feature-icons";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/nav/NavLink";
 import { LanguageSwitcher } from "@/components/nav/LanguageSwitcher";
@@ -105,9 +110,17 @@ export interface MobileOfferingMenu {
 
 /** One accounting-software page for the mobile accordion, already localized. */
 export interface MobileSoftwareLink {
+  key: SoftwarePageKey;
   routeKey: StaticAppPathname;
   label: string;
   summary: string;
+}
+
+/** The software's own site, already localized. */
+export interface BoknovaMenuCopy {
+  madeBy: string;
+  tryLabel: string;
+  href: string;
 }
 
 export function MobileMenu({
@@ -116,6 +129,8 @@ export function MobileMenu({
   serviceGroups,
   offeringMenus,
   softwareLinks,
+  softwareHubLabel,
+  boknova,
   logInLabel,
   accountingHubLabel,
   demoLabel,
@@ -126,6 +141,8 @@ export function MobileMenu({
   serviceGroups: MobileServiceGroup[];
   offeringMenus: MobileOfferingMenu[];
   softwareLinks: MobileSoftwareLink[];
+  softwareHubLabel: string;
+  boknova: BoknovaMenuCopy;
   logInLabel: string;
   accountingHubLabel: string;
   demoLabel: string;
@@ -301,48 +318,98 @@ export function MobileMenu({
               </AccordionTrigger>
               <AccordionContent className="[&_a]:no-underline">
                 <ul className="border-border/70 ms-6 mt-1 flex flex-col gap-0.5 border-s ps-4">
-                  {softwareLinks.map((link) => (
-                    <li key={link.routeKey}>
-                      <Link
-                        href={link.routeKey}
-                        onClick={() => setOpen(false)}
-                        className="hover:bg-accent hover:text-accent-foreground -mx-2 flex flex-col rounded-lg px-2 py-2 text-sm transition-colors"
-                      >
-                        <span className="font-medium">{link.label}</span>
-                        <span className="text-muted-foreground text-xs">
-                          {link.summary}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
                   <li>
-                    <a
-                      href={demoHref}
+                    <Link
+                      href="/bokforingsprogram"
                       onClick={() => setOpen(false)}
-                      data-cta="mobile-nav-book-demo"
                       className="text-primary hover:bg-accent -mx-2 flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold"
                     >
-                      {demoLabel}
+                      {softwareHubLabel}
                       <ChevronRight
                         size={15}
                         aria-hidden="true"
                         className="rtl:rotate-180"
                       />
-                    </a>
+                    </Link>
                   </li>
-                  <li>
-                    <a
-                      href={APP_LOGIN_URL}
-                      rel="noopener"
-                      className="text-primary hover:bg-accent -mx-2 flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold"
-                    >
-                      <LogIn
-                        size={16}
-                        aria-hidden="true"
-                        className="rtl:-scale-x-100"
+                  {softwareLinks.map((link) => {
+                    const Icon = softwareIcons[link.key];
+                    return (
+                      <li key={link.routeKey}>
+                        <Link
+                          href={link.routeKey}
+                          onClick={() => setOpen(false)}
+                          className="hover:bg-accent hover:text-accent-foreground -mx-2 flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors"
+                        >
+                          <Icon
+                            size={16}
+                            aria-hidden="true"
+                            className="text-primary mt-0.5 shrink-0"
+                          />
+                          <span className="flex flex-col">
+                            <span className="font-medium">{link.label}</span>
+                            <span className="text-muted-foreground text-xs">
+                              {link.summary}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  <li className="from-brand-navy to-primary mt-2 rounded-xl bg-gradient-to-br p-4 text-white">
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src="/media/optimized/boknova-mark.webp"
+                        alt=""
+                        width={40}
+                        height={40}
+                        className="size-10 shrink-0"
                       />
-                      {logInLabel}
-                    </a>
+                      {/* Spans: the accordion gives every <p> a bottom margin. */}
+                      <span className="flex flex-col">
+                        <span className="text-base font-semibold">
+                          {SOFTWARE_NAME}
+                        </span>
+                        <span className="text-xs text-white/85">
+                          {boknova.madeBy}
+                        </span>
+                      </span>
+                    </div>
+                    <div className="mt-4 flex flex-col gap-2 text-sm font-semibold">
+                      <a
+                        href={boknova.href}
+                        rel="noopener"
+                        data-cta="mobile-nav-try-boknova"
+                        className="text-primary hover:text-primary flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3"
+                      >
+                        {boknova.tryLabel}
+                        <ChevronRight
+                          size={15}
+                          aria-hidden="true"
+                          className="rtl:rotate-180"
+                        />
+                      </a>
+                      <a
+                        href={demoHref}
+                        onClick={() => setOpen(false)}
+                        data-cta="mobile-nav-book-demo"
+                        className="flex min-h-11 items-center justify-center rounded-lg border border-white/40 px-3 hover:text-white"
+                      >
+                        {demoLabel}
+                      </a>
+                      <a
+                        href={APP_LOGIN_URL}
+                        rel="noopener"
+                        className="flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 hover:text-white"
+                      >
+                        <LogIn
+                          size={16}
+                          aria-hidden="true"
+                          className="rtl:-scale-x-100"
+                        />
+                        {logInLabel}
+                      </a>
+                    </div>
                   </li>
                 </ul>
               </AccordionContent>

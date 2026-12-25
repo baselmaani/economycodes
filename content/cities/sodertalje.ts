@@ -100,7 +100,7 @@ export const sodertalje: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Vi har inget kontor i Södertälje, och vi kommer inte på besök. Det vi erbjuder är en auktoriserad redovisningsbyrå som du arbetar med på distans. Du fotograferar eller laddar upp kvitton och fakturor i programmet, banken kopplas in elektroniskt, och vi bokför i Fortnox, i vårt eget program eller i det program du redan har. När något behöver förklaras ringer, mejlar eller videopratar du med Hadi Al Maani. Ett möte på plats går att boka på [kontoret i Trollhättan](office:trollhattan), för den som vill det.",
+        text: "Vi har inget kontor i Södertälje, och vi kommer inte på besök. Det vi erbjuder är en auktoriserad redovisningsbyrå som du arbetar med på distans. Du fotograferar eller laddar upp kvitton och fakturor i programmet, banken kopplas in elektroniskt, och vi bokför i Fortnox, i Boknova eller i det program du redan har. När något behöver förklaras ringer, mejlar eller videopratar du med Hadi Al Maani. Ett möte på plats går att boka på [kontoret i Trollhättan](office:trollhattan), för den som vill det.",
       },
       {
         type: "heading",
@@ -154,7 +154,7 @@ export const sodertalje: CityPage = {
       },
       {
         type: "paragraph",
-        text: "We have no office in Södertälje, and we do not come out on visits. What we offer is an authorized accounting firm that you work with remotely. You photograph or upload receipts and invoices in the software, your bank is connected electronically, and we keep the books in Fortnox, in our own program or in the one you already have. When something needs explaining, you call, e-mail or video-chat with Hadi Al Maani. A meeting in person can be booked at [the Trollhättan office](office:trollhattan) for those who want one.",
+        text: "We have no office in Södertälje, and we do not come out on visits. What we offer is an authorized accounting firm that you work with remotely. You photograph or upload receipts and invoices in the software, your bank is connected electronically, and we keep the books in Fortnox, in Boknova or in the one you already have. When something needs explaining, you call, e-mail or video-chat with Hadi Al Maani. A meeting in person can be booked at [the Trollhättan office](office:trollhattan) for those who want one.",
       },
       {
         type: "heading",
@@ -208,7 +208,7 @@ export const sodertalje: CityPage = {
       },
       {
         type: "paragraph",
-        text: "ليس لدينا مكتب في سودرتاليه، ولا نقوم بزيارات. ما نقدمه هو مكتب محاسبة معتمد تتعامل معه عن بُعد. تصوّر الإيصالات والفواتير أو ترفعها في البرنامج، ويُربط حسابك البنكي إلكترونيًا، ونقوم بمسك الدفاتر (bokföring) في Fortnox أو في برنامجنا أو في البرنامج الذي لديك. وعندما يحتاج أمر إلى شرح، تتصل بهادي المعاني أو تراسله أو تتحدث معه بالفيديو. ويمكن لمن يرغب حجز لقاء شخصي في [مكتب ترولهتان](office:trollhattan).",
+        text: "ليس لدينا مكتب في سودرتاليه، ولا نقوم بزيارات. ما نقدمه هو مكتب محاسبة معتمد تتعامل معه عن بُعد. تصوّر الإيصالات والفواتير أو ترفعها في البرنامج، ويُربط حسابك البنكي إلكترونيًا، ونقوم بمسك الدفاتر (bokföring) في Fortnox أو في برنامج Boknova أو في البرنامج الذي لديك. وعندما يحتاج أمر إلى شرح، تتصل بهادي المعاني أو تراسله أو تتحدث معه بالفيديو. ويمكن لمن يرغب حجز لقاء شخصي في [مكتب ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",

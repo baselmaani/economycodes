@@ -222,7 +222,7 @@ export const advisory: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi med dig" },
       {
         type: "paragraph",
-        text: "Rådgivningen bygger på din bokföring, oavsett om den finns i Fortnox, vårt eget program eller det program du redan använder. Du pratar med Hadi Al Maani, Srf-auktoriserad redovisningskonsult och lönekonsult, på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och arbetar digitalt med företag i hela Sverige. Rådgivningen hänger ofta ihop med [bokslut och årsredovisning](service:annual-closing) och [lönerna](service:payroll), och inför en ny satsning tar vi fram [affärsplan och budget](service:feasibility-budget). [Kontakta oss om ekonomisk rådgivning](contact:advisory).",
+        text: "Rådgivningen bygger på din bokföring, oavsett om den finns i Fortnox, vårt systerbolags program [Boknova](boknova:software) eller det program du redan använder. Du pratar med Hadi Al Maani, Srf-auktoriserad redovisningskonsult och lönekonsult, på svenska, engelska eller arabiska. Vi har kontor i Trollhättan och Mellerud och arbetar digitalt med företag i hela Sverige. Rådgivningen hänger ofta ihop med [bokslut och årsredovisning](service:annual-closing) och [lönerna](service:payroll), och inför en ny satsning tar vi fram [affärsplan och budget](service:feasibility-budget). [Kontakta oss om ekonomisk rådgivning](contact:advisory).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
     ],
@@ -330,7 +330,7 @@ export const advisory: Service = {
       { type: "heading", level: 2, text: "How we work with you" },
       {
         type: "paragraph",
-        text: "Our advice is based on your bookkeeping, whether it is in Fortnox, our own program or the one you already use. You talk to Hadi Al Maani, an Srf-authorized accounting and payroll consultant, in English, Swedish or Arabic. We have offices in Trollhättan and Mellerud and work digitally with companies all over Sweden. Advice often goes hand in hand with [year-end accounts and annual reports](service:annual-closing) and [payroll](service:payroll), and before a new venture we prepare a [business plan and budget](service:feasibility-budget). [Contact us about financial advice](contact:advisory).",
+        text: "Our advice is based on your bookkeeping, whether it is in Fortnox, our sister company's software [Boknova](boknova:software) or the one you already use. You talk to Hadi Al Maani, an Srf-authorized accounting and payroll consultant, in English, Swedish or Arabic. We have offices in Trollhättan and Mellerud and work digitally with companies all over Sweden. Advice often goes hand in hand with [year-end accounts and annual reports](service:annual-closing) and [payroll](service:payroll), and before a new venture we prepare a [business plan and budget](service:feasibility-budget). [Contact us about financial advice](contact:advisory).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
     ],
@@ -438,7 +438,7 @@ export const advisory: Service = {
       { type: "heading", level: 2, text: "كيف نعمل معك" },
       {
         type: "paragraph",
-        text: "تقوم استشاراتنا على دفاترك، سواء كانت في Fortnox أو برنامجنا الخاص أو البرنامج الذي تستخدمه. تتحدث مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان وميلرود، ونعمل رقميًا مع الشركات في كل السويد. وكثيرًا ما ترتبط الاستشارة بـ[الحسابات الختامية (bokslut) والتقرير السنوي](service:annual-closing) و[إدارة الرواتب](service:payroll)، وقبل أي مشروع جديد نعدّ [خطة العمل والميزانية](service:feasibility-budget). [تواصل معنا بشأن الاستشارات المالية](contact:advisory).",
+        text: "تقوم استشاراتنا على دفاترك، سواء كانت في Fortnox أو برنامج [Boknova](boknova:software) من شركتنا الشقيقة أو البرنامج الذي تستخدمه. تتحدث مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf، بالعربية أو السويدية أو الإنجليزية. لدينا مكتبان في ترولهتان وميلرود، ونعمل رقميًا مع الشركات في كل السويد. وكثيرًا ما ترتبط الاستشارة بـ[الحسابات الختامية (bokslut) والتقرير السنوي](service:annual-closing) و[إدارة الرواتب](service:payroll)، وقبل أي مشروع جديد نعدّ [خطة العمل والميزانية](service:feasibility-budget). [تواصل معنا بشأن الاستشارات المالية](contact:advisory).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
     ],

@@ -88,7 +88,7 @@ export const inquiryTopics: Record<InquiryTopicKey, InquiryTopic> = {
     label: softwareDemoInquiryLabel,
     message: softwareDemoMessage,
     email: {
-      label: "Produktdemo – bokföringsprogrammet Economy Codes",
+      label: "Produktdemo – bokföringsprogrammet Boknova",
       subject: "Demoförfrågan bokföringsprogram",
     },
   },

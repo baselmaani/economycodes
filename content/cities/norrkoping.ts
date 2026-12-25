@@ -109,7 +109,7 @@ export const norrkoping: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Något kontor i Norrköping har vi inte, och sidan påstår inget annat. Det vi kan erbjuda är en auktoriserad redovisningsbyrå där samarbetet sköts på distans. Kvitton och fakturor fotograferar eller laddar du upp i programmet, vare sig det är Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller det system företaget redan använder. Frågor ställer du till Hadi Al Maani per telefon, e-post eller i ett videomöte. Den som hellre vill ses på riktigt kan boka en tid på [kontoret i Trollhättan](office:trollhattan). Det är en lång resa från Östergötland, och arbetet förutsätter inte att vi träffas.",
+        text: "Något kontor i Norrköping har vi inte, och sidan påstår inget annat. Det vi kan erbjuda är en auktoriserad redovisningsbyrå där samarbetet sköts på distans. Kvitton och fakturor fotograferar eller laddar du upp i programmet, vare sig det är Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller det system företaget redan använder. Frågor ställer du till Hadi Al Maani per telefon, e-post eller i ett videomöte. Den som hellre vill ses på riktigt kan boka en tid på [kontoret i Trollhättan](office:trollhattan). Det är en lång resa från Östergötland, och arbetet förutsätter inte att vi träffas.",
       },
       {
         type: "heading",
@@ -174,7 +174,7 @@ export const norrkoping: CityPage = {
       },
       {
         type: "paragraph",
-        text: "We have no office in Norrköping, and this page doesn't pretend otherwise. What we offer is an authorized accounting firm that works with you remotely. You photograph or upload receipts and invoices in the program, whether that is Fortnox, our own [accounting software](page:/bokforingsprogram) or the system your business already uses. You put your questions to Hadi Al Maani by phone, e-mail or video call. If you would rather meet in person, you can book a time at [the Trollhättan office](office:trollhattan). It is a long trip from Östergötland, and the work doesn't depend on meeting.",
+        text: "We have no office in Norrköping, and this page doesn't pretend otherwise. What we offer is an authorized accounting firm that works with you remotely. You photograph or upload receipts and invoices in the program, whether that is Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or the system your business already uses. You put your questions to Hadi Al Maani by phone, e-mail or video call. If you would rather meet in person, you can book a time at [the Trollhättan office](office:trollhattan). It is a long trip from Östergötland, and the work doesn't depend on meeting.",
       },
       {
         type: "heading",
@@ -239,7 +239,7 @@ export const norrkoping: CityPage = {
       },
       {
         type: "paragraph",
-        text: "ليس لدينا مكتب في نورشوبينغ، ولا تدّعي هذه الصفحة غير ذلك. ما نقدمه هو مكتب محاسبة (redovisningsbyrå) معتمد يعمل معك عن بُعد. تصوّر الإيصالات والفواتير أو ترفعها في البرنامج، سواء كان Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو النظام الذي تستخدمه شركتك. وتطرح أسئلتك على هادي المعاني عبر الهاتف أو البريد الإلكتروني أو مكالمة فيديو. وإذا فضّلت اللقاء شخصيًا يمكنك حجز موعد في [مكتب ترولهتان](office:trollhattan). الطريق من Östergötland طويل، والعمل لا يتوقف على اللقاء.",
+        text: "ليس لدينا مكتب في نورشوبينغ، ولا تدّعي هذه الصفحة غير ذلك. ما نقدمه هو مكتب محاسبة (redovisningsbyrå) معتمد يعمل معك عن بُعد. تصوّر الإيصالات والفواتير أو ترفعها في البرنامج، سواء كان Fortnox أو [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو النظام الذي تستخدمه شركتك. وتطرح أسئلتك على هادي المعاني عبر الهاتف أو البريد الإلكتروني أو مكالمة فيديو. وإذا فضّلت اللقاء شخصيًا يمكنك حجز موعد في [مكتب ترولهتان](office:trollhattan). الطريق من Östergötland طويل، والعمل لا يتوقف على اللقاء.",
       },
       {
         type: "heading",

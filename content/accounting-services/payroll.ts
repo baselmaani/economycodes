@@ -42,21 +42,21 @@ export const payroll: Service = {
       "Skatteavdrag enligt skattetabell, med 30 procent på sidoinkomst eller enligt beslut om jämkning",
       "Arbetsgivaravgifter med rätt nedsättning för unga och äldre anställda",
       "Arbetsgivardeklaration på individnivå varje månad, med frånvarouppgifter och nolldeklaration när ingen lön betalats",
-      "Bokföring av lönerna i Fortnox, vårt eget program eller det du redan använder",
+      "Bokföring av lönerna i Fortnox, Boknova eller det du redan använder",
     ],
     en: [
       "Pay runs and a payslip for every employee",
       "Tax withholding by the tax table, 30% on secondary income, or according to an adjustment decision",
       "Employer contributions with the right reduction for young and older staff",
       "The employer declaration (AGI) at individual level every month, with absence data, and a zero return when no pay was made",
-      "Posting payroll in Fortnox, our own program or the one you already use",
+      "Posting payroll in Fortnox, Boknova or the one you already use",
     ],
     ar: [
       "تشغيل الرواتب وقسيمة راتب لكل موظف",
       "اقتطاع الضريبة وفق جدول الضرائب، أو بنسبة 30% على الدخل الثانوي، أو وفق قرار تعديل من مصلحة الضرائب",
       "رسوم صاحب العمل مع التخفيض الصحيح للموظفين الشباب وكبار السن",
       "إقرار صاحب العمل لكل موظف شهريًا، مع بيانات الغياب، وإقرار صفري عند عدم صرف رواتب",
-      "تسجيل الرواتب في Fortnox أو في برنامجنا الخاص أو في البرنامج الذي تستخدمه",
+      "تسجيل الرواتب في Fortnox أو في برنامج Boknova أو في البرنامج الذي تستخدمه",
     ],
   },
   process: {
@@ -202,7 +202,7 @@ export const payroll: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi som lönebyrå" },
       {
         type: "paragraph",
-        text: "Hadi Al Maani är auktoriserad lönekonsult hos Srf konsulterna och arbetar med lön på svenska, engelska och arabiska. Det gör det enklare att förklara lönespecifikationen för anställda som inte har svenska som förstaspråk. Vi kör lönerna i Fortnox, vårt eget program eller det program du redan använder. Vill du byta finns [lönemodulen i vårt bokföringsprogram](page:/bokforingsprogram/lon) som ett alternativ. Sköter vi också din [löpande bokföring](service:bookkeeping) bokförs lönerna direkt där.",
+        text: "Hadi Al Maani är auktoriserad lönekonsult hos Srf konsulterna och arbetar med lön på svenska, engelska och arabiska. Det gör det enklare att förklara lönespecifikationen för anställda som inte har svenska som förstaspråk. Vi kör lönerna i Fortnox, vårt systerbolags program [Boknova](boknova:lon) eller det program du redan använder. Vill du byta finns [lönemodulen i Boknova](page:/bokforingsprogram/lon) som ett alternativ. Sköter vi också din [löpande bokföring](service:bookkeeping) bokförs lönerna direkt där.",
       },
       {
         type: "paragraph",
@@ -309,7 +309,7 @@ export const payroll: Service = {
       },
       {
         type: "paragraph",
-        text: "Hadi Al Maani is an authorized payroll consultant with Srf konsulterna and works on payroll in English, Swedish and Arabic. That makes it easier to explain payslips to employees whose first language is not Swedish. We run payroll in Fortnox, our own program or the one you already use. If you want to switch, the [payroll module in our accounting software](page:/bokforingsprogram/lon) is one option. If we also handle your [bookkeeping](service:bookkeeping), payroll is posted there directly.",
+        text: "Hadi Al Maani is an authorized payroll consultant with Srf konsulterna and works on payroll in English, Swedish and Arabic. That makes it easier to explain payslips to employees whose first language is not Swedish. We run payroll in Fortnox, our sister company's software [Boknova](boknova:lon) or the one you already use. If you want to switch, the [payroll module in Boknova](page:/bokforingsprogram/lon) is one option. If we also handle your [bookkeeping](service:bookkeeping), payroll is posted there directly.",
       },
       {
         type: "paragraph",
@@ -400,7 +400,7 @@ export const payroll: Service = {
       { type: "heading", level: 2, text: "كيف نعمل كمكتب رواتب" },
       {
         type: "paragraph",
-        text: "هادي المعاني مستشار رواتب معتمد (Srf) لدى Srf konsulterna، ويعمل على الرواتب بالعربية والسويدية والإنجليزية. وهذا يسهّل شرح قسيمة الراتب للموظفين الذين ليست السويدية لغتهم الأولى. نشغّل الرواتب في Fortnox أو في برنامجنا الخاص أو في البرنامج الذي تستخدمه حاليًا. وإذا أردت التغيير فإن [وحدة الرواتب في برنامجنا المحاسبي](page:/bokforingsprogram/lon) خيار متاح. وإذا كنا نتولى أيضًا [مسك دفاترك](service:bookkeeping)، تُسجَّل الرواتب فيها مباشرة.",
+        text: "هادي المعاني مستشار رواتب معتمد (Srf) لدى Srf konsulterna، ويعمل على الرواتب بالعربية والسويدية والإنجليزية. وهذا يسهّل شرح قسيمة الراتب للموظفين الذين ليست السويدية لغتهم الأولى. نشغّل الرواتب في Fortnox أو في برنامج [Boknova](boknova:lon) من شركتنا الشقيقة أو في البرنامج الذي تستخدمه حاليًا. وإذا أردت التغيير فإن [وحدة الرواتب في Boknova](page:/bokforingsprogram/lon) خيار متاح. وإذا كنا نتولى أيضًا [مسك دفاترك](service:bookkeeping)، تُسجَّل الرواتب فيها مباشرة.",
       },
       {
         type: "paragraph",
@@ -522,9 +522,9 @@ export const payrollFaqs: Faq[] = [
       ar: "هل يجب أن نغيّر برنامج الرواتب إذا أصبحتم مكتب الرواتب الخاص بنا؟",
     },
     answer: {
-      sv: "Nej. Vi kör lönerna i Fortnox, i vårt eget program eller i det program ni redan använder, så länge vi kan få tillgång till det. Vill ni byta finns lönemodulen i vårt bokföringsprogram som ett alternativ, men det är inget krav. Det viktiga är att vi kommer överens om hur tid, frånvaro och ändringar skickas till oss inför varje lönekörning.",
-      en: "No. We run payroll in Fortnox, our own program or the one you already use, as long as we can get access to it. If you want to switch, the payroll module in our accounting software is one option, but it is not a requirement. What matters is agreeing how hours, absence and changes reach us before each pay run.",
-      ar: "لا. نشغّل الرواتب في Fortnox أو في برنامجنا الخاص أو في البرنامج الذي تستخدمونه حاليًا، ما دام بإمكاننا الوصول إليه. وإذا أردتم التغيير فإن وحدة الرواتب في برنامجنا المحاسبي خيار متاح، لكنه ليس شرطًا. المهم أن نتفق على طريقة إرسال ساعات العمل والغياب والتغييرات إلينا قبل كل دورة رواتب.",
+      sv: "Nej. Vi kör lönerna i Fortnox, i Boknova eller i det program ni redan använder, så länge vi kan få tillgång till det. Vill ni byta finns lönemodulen i Boknova som ett alternativ, men det är inget krav. Det viktiga är att vi kommer överens om hur tid, frånvaro och ändringar skickas till oss inför varje lönekörning.",
+      en: "No. We run payroll in Fortnox, Boknova or the one you already use, as long as we can get access to it. If you want to switch, the payroll module in Boknova is one option, but it is not a requirement. What matters is agreeing how hours, absence and changes reach us before each pay run.",
+      ar: "لا. نشغّل الرواتب في Fortnox أو في برنامج Boknova أو في البرنامج الذي تستخدمونه حاليًا، ما دام بإمكاننا الوصول إليه. وإذا أردتم التغيير فإن وحدة الرواتب في Boknova خيار متاح، لكنه ليس شرطًا. المهم أن نتفق على طريقة إرسال ساعات العمل والغياب والتغييرات إلينا قبل كل دورة رواتب.",
     },
   },
 ];

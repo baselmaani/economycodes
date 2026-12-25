@@ -125,7 +125,7 @@ export const swedenHubPage = definePage({
   label: "Redovisningsbyrå i hela Sverige (hub)",
   group: "Pages",
   routeKey: "/redovisningsbyra",
-  updated: "2026-12-07",
+  updated: "2026-12-25",
   seo: swedenHubSeo,
   sections: [
     { key: "hero", label: "Heading and intro" },

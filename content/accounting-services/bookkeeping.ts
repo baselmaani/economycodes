@@ -63,21 +63,21 @@ export const bookkeeping: Service = {
   process: {
     sv: [
       "Vi går igenom företaget, bolagsformen, momsperioden och hur du hanterar underlag i dag",
-      "Vi bestämmer program: vårt eget, Fortnox eller det du redan använder",
+      "Vi bestämmer program: Boknova, Fortnox eller det du redan använder",
       "Du skickar kvitton och fakturor digitalt, och vi kopplar dem till bankens transaktioner",
       "Vi bokför, stämmer av och hör av oss när ett underlag saknas",
       "Vi tar fram underlagen för moms, lön och bokslut ur bokföringen",
     ],
     en: [
       "We go through your company, legal form, VAT period and how you handle records today",
-      "We agree on the program: our own, Fortnox or the one you already use",
+      "We agree on the program: Boknova, Fortnox or the one you already use",
       "You send receipts and invoices digitally, and we match them to your bank transactions",
       "We book, reconcile and get in touch when a record is missing",
       "We prepare the figures for VAT, payroll and year-end from the books",
     ],
     ar: [
       "نراجع معك الشركة وشكلها القانوني وفترة ضريبة القيمة المضافة وطريقة تعاملك مع المستندات اليوم",
-      "نتفق على البرنامج: برنامجنا الخاص أو Fortnox أو البرنامج الذي تستخدمه حاليًا",
+      "نتفق على البرنامج: Boknova أو Fortnox أو البرنامج الذي تستخدمه حاليًا",
       "ترسل الإيصالات والفواتير رقميًا، ونربطها بحركات حسابك البنكي",
       "نسجل القيود ونطابقها، ونتواصل معك عندما ينقص مستند",
       "نجهز من الدفاتر الأرقام اللازمة لضريبة القيمة المضافة والرواتب والحسابات الختامية",
@@ -233,7 +233,7 @@ export const bookkeeping: Service = {
       },
       {
         type: "paragraph",
-        text: "Du skickar underlagen digitalt, och vi arbetar i vårt eget bokföringsprogram, i Fortnox eller i det program du redan använder. Kvitton och fakturor kopplas till rätt transaktion på banken. Ansvarig är Hadi Al Maani, auktoriserad redovisningskonsult och auktoriserad lönekonsult (Srf). Vi har kontor i Trollhättan och Mellerud och arbetar digitalt med företag i hela Sverige, på svenska, engelska och arabiska.",
+        text: "Du skickar underlagen digitalt, och vi arbetar i vårt systerbolags program [Boknova](boknova:bokforing), i Fortnox eller i det program du redan använder. Kvitton och fakturor kopplas till rätt transaktion på banken. Ansvarig är Hadi Al Maani, auktoriserad redovisningskonsult och auktoriserad lönekonsult (Srf). Vi har kontor i Trollhättan och Mellerud och arbetar digitalt med företag i hela Sverige, på svenska, engelska och arabiska.",
       },
       {
         type: "paragraph",
@@ -370,7 +370,7 @@ export const bookkeeping: Service = {
       },
       {
         type: "paragraph",
-        text: "You send your records digitally, and we work in our own accounting software, in Fortnox or in the program you already use. Receipts and invoices are matched to the right bank transaction. The person responsible is Hadi Al Maani, authorized accounting consultant and authorized payroll consultant (Srf). We have offices in Trollhättan and Mellerud and work digitally with businesses all over Sweden, in Swedish, English and Arabic.",
+        text: "You send your records digitally, and we work in our sister company's software [Boknova](boknova:bokforing), in Fortnox or in the program you already use. Receipts and invoices are matched to the right bank transaction. The person responsible is Hadi Al Maani, authorized accounting consultant and authorized payroll consultant (Srf). We have offices in Trollhättan and Mellerud and work digitally with businesses all over Sweden, in Swedish, English and Arabic.",
       },
       {
         type: "paragraph",
@@ -507,7 +507,7 @@ export const bookkeeping: Service = {
       },
       {
         type: "paragraph",
-        text: "ترسل المستندات رقميًا، ونعمل في برنامج المحاسبة الخاص بنا أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا. نربط الإيصالات والفواتير بالحركة الصحيحة في البنك. المسؤول هو هادي المعاني (Hadi Al Maani)، مستشار محاسبة معتمد ومستشار رواتب معتمد (Srf). لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونعمل رقميًا مع الشركات في كل أنحاء السويد، بالعربية والسويدية والإنجليزية.",
+        text: "ترسل المستندات رقميًا، ونعمل في برنامج [Boknova](boknova:bokforing) من شركتنا الشقيقة أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا. نربط الإيصالات والفواتير بالحركة الصحيحة في البنك. المسؤول هو هادي المعاني (Hadi Al Maani)، مستشار محاسبة معتمد ومستشار رواتب معتمد (Srf). لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونعمل رقميًا مع الشركات في كل أنحاء السويد، بالعربية والسويدية والإنجليزية.",
       },
       {
         type: "paragraph",
@@ -569,9 +569,9 @@ export const bookkeepingFaqs: Faq[] = [
       ar: "هل يجب أن أستخدم برنامج محاسبة معينًا؟",
     },
     answer: {
-      sv: "Nej. Vi arbetar i vårt eget bokföringsprogram, i Fortnox eller i det program du redan använder. Byter du till oss behöver du alltså inte byta system. Vill du ändå byta program går vi igenom hur tidigare bokföring och öppna fakturor flyttas över, så att ingenting tappas bort på vägen. Underlagen kan du skicka digitalt oavsett vilket program vi arbetar i.",
-      en: "No. We work in our own accounting software, in Fortnox or in the program you already use, so switching to us does not mean switching systems. If you do want to change program, we go through how previous bookkeeping and open invoices are moved across so that nothing gets lost on the way. You can send your records digitally whichever program we work in.",
-      ar: "لا. نعمل في برنامج المحاسبة الخاص بنا أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا، فانتقالك إلينا لا يعني تغيير النظام. وإذا أردت تغيير البرنامج، نراجع معك طريقة نقل المحاسبة السابقة والفواتير المفتوحة حتى لا يضيع شيء أثناء الانتقال. ويمكنك إرسال المستندات رقميًا أيًا كان البرنامج الذي نعمل فيه.",
+      sv: "Nej. Vi arbetar i Boknova, i Fortnox eller i det program du redan använder. Byter du till oss behöver du alltså inte byta system. Vill du ändå byta program går vi igenom hur tidigare bokföring och öppna fakturor flyttas över, så att ingenting tappas bort på vägen. Underlagen kan du skicka digitalt oavsett vilket program vi arbetar i.",
+      en: "No. We work in Boknova, in Fortnox or in the program you already use, so switching to us does not mean switching systems. If you do want to change program, we go through how previous bookkeeping and open invoices are moved across so that nothing gets lost on the way. You can send your records digitally whichever program we work in.",
+      ar: "لا. نعمل في برنامج Boknova أو في Fortnox أو في البرنامج الذي تستخدمه حاليًا، فانتقالك إلينا لا يعني تغيير النظام. وإذا أردت تغيير البرنامج، نراجع معك طريقة نقل المحاسبة السابقة والفواتير المفتوحة حتى لا يضيع شيء أثناء الانتقال. ويمكنك إرسال المستندات رقميًا أيًا كان البرنامج الذي نعمل فيه.",
     },
   },
   {

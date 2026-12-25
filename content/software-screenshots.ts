@@ -5,15 +5,15 @@ import sizes from "./software-screenshots.json";
 export { SOFTWARE_SHOT_IDS, type SoftwareShotId };
 
 /**
- * Screens from the Economy Codes app, captured with the fictional demo company
+ * Screens from the Boknova app, captured with the fictional demo company
  * "Demo Installation AB" (scripts/capture-app-screenshots.ts). Each locale has
  * its own capture in the app's matching language.
  */
 export const softwareShotAlt: Record<SoftwareShotId, Localized<string>> = {
-  dashboard: {
-    sv: "Översikten i Economy Codes: en förfallen faktura att åtgärda, total intäkt, kassaflöde och åldersanalys av kundfordringar.",
-    en: "The Economy Codes overview: one overdue invoice to deal with, total revenue, cash flow and an ageing analysis of receivables.",
-    ar: "نظرة عامة في Economy Codes: فاتورة متأخرة تحتاج إلى متابعة، وإجمالي الإيرادات، والتدفق النقدي، وتحليل أعمار الذمم.",
+  overview: {
+    sv: "Översikten i Boknova: en förfallen faktura att åtgärda, total intäkt, kassaflöde och åldersanalys av kundfordringar.",
+    en: "The Boknova overview: one overdue invoice to deal with, total revenue, cash flow and an ageing analysis of receivables.",
+    ar: "نظرة عامة في Boknova: فاتورة متأخرة تحتاج إلى متابعة، وإجمالي الإيرادات، والتدفق النقدي، وتحليل أعمار الذمم.",
   },
   "invoice-edit": {
     sv: "En faktura till Brf Solgläntan under arbete, med kund, fakturadatum, förfallodatum och knapparna Skapa faktura och Spara utkast.",

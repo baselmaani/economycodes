@@ -209,7 +209,7 @@ export const businessRegistration: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi med dig" },
       {
         type: "paragraph",
-        text: "Vi har kontor i Trollhättan och Mellerud och tar emot underlag digitalt från hela Sverige. Du pratar med Hadi Al Maani, Srf-auktoriserad redovisningskonsult och lönekonsult, på svenska, engelska eller arabiska. När företaget är registrerat kan vi ta över den [löpande bokföringen](service:bookkeeping) i Fortnox, vårt eget program eller det program du redan använder.",
+        text: "Vi har kontor i Trollhättan och Mellerud och tar emot underlag digitalt från hela Sverige. Du pratar med Hadi Al Maani, Srf-auktoriserad redovisningskonsult och lönekonsult, på svenska, engelska eller arabiska. När företaget är registrerat kan vi ta över den [löpande bokföringen](service:bookkeeping) i Fortnox, vårt systerbolags program [Boknova](boknova:software) eller det program du redan använder.",
       },
       {
         type: "paragraph",
@@ -326,7 +326,7 @@ export const businessRegistration: Service = {
       { type: "heading", level: 2, text: "How we work with you" },
       {
         type: "paragraph",
-        text: "We have offices in Trollhättan and Mellerud and receive documents digitally from all over Sweden. You talk to Hadi Al Maani, an Srf-authorized accounting and payroll consultant, in English, Swedish or Arabic. Once the company is registered, we can take over the [ongoing bookkeeping](service:bookkeeping) in Fortnox, our own program or the one you already use.",
+        text: "We have offices in Trollhättan and Mellerud and receive documents digitally from all over Sweden. You talk to Hadi Al Maani, an Srf-authorized accounting and payroll consultant, in English, Swedish or Arabic. Once the company is registered, we can take over the [ongoing bookkeeping](service:bookkeeping) in Fortnox, our sister company's software [Boknova](boknova:software) or the one you already use.",
       },
       {
         type: "paragraph",
@@ -425,7 +425,7 @@ export const businessRegistration: Service = {
       { type: "heading", level: 2, text: "كيف نعمل معك" },
       {
         type: "paragraph",
-        text: "لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونستلم المستندات رقميًا من كل أنحاء السويد. تتحدث مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf، بالعربية أو السويدية أو الإنجليزية. وبعد تسجيل الشركة يمكننا تولّي [مسك الدفاتر (bokföring) بشكل مستمر](service:bookkeeping) في Fortnox أو برنامجنا الخاص أو البرنامج الذي تستخدمه حاليًا.",
+        text: "لدينا مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud)، ونستلم المستندات رقميًا من كل أنحاء السويد. تتحدث مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf، بالعربية أو السويدية أو الإنجليزية. وبعد تسجيل الشركة يمكننا تولّي [مسك الدفاتر (bokföring) بشكل مستمر](service:bookkeeping) في Fortnox أو برنامج [Boknova](boknova:software) من شركتنا الشقيقة أو البرنامج الذي تستخدمه حاليًا.",
       },
       {
         type: "paragraph",

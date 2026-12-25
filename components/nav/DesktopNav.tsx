@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
+
 import { ArrowRight, LogIn } from "@/components/icons/lucide";
 import { Link } from "@/i18n/navigation";
 import type { StaticAppPathname } from "@/i18n/routing";
 import { getServiceIcon } from "@/content/service-icons";
-import { APP_LOGIN_URL } from "@/content/software";
+import { APP_LOGIN_URL, SOFTWARE_NAME } from "@/content/software";
+import { softwareIcons } from "@/components/software/feature-icons";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -15,6 +18,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { NavLink } from "@/components/nav/NavLink";
 import type {
+  BoknovaMenuCopy,
   MobileOfferingMenu,
   MobileServiceGroup,
   MobileSoftwareLink,
@@ -27,6 +31,10 @@ const TRIGGER_CLASS =
 // Tighter padding below xl so the four offerings fit at 1024px.
 const DESKTOP_LINK_CLASS =
   "text-foreground/75 hover:text-foreground focus:text-foreground hover:bg-background/80 focus:bg-background/80 data-[active]:bg-background data-[active]:text-primary h-9 rounded-full px-3 py-0 text-sm whitespace-nowrap xl:px-4 font-medium data-[active]:font-semibold data-[active]:shadow-sm";
+
+/** Links on the Boknova card's blue background. */
+const ON_DARK_CLASS =
+  "text-white hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white focus-visible:ring-white/60";
 
 export interface DesktopNavProps {
   menuLabel: string;
@@ -49,6 +57,9 @@ export interface DesktopNavProps {
   flatMenus: (MobileOfferingMenu & { whoDoesIt: string })[];
   software: {
     label: string;
+    whoDoesIt: string;
+    allLabel: string;
+    boknova: BoknovaMenuCopy;
     links: MobileSoftwareLink[];
     demoLabel: string;
     /** /kontakt with the demo topic preselected (lib/contact-links). */
@@ -120,11 +131,11 @@ export function DesktopNav({
                           render={
                             <Link
                               href={service.href}
-                              className="hover:bg-accent hover:text-accent-foreground group/service-link flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors"
+                              className="hover:bg-accent hover:text-accent-foreground flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors"
                             />
                           }
                         >
-                          <span className="bg-secondary text-primary group-hover/service-link:bg-primary group-hover/service-link:text-primary-foreground mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md shadow-sm transition-colors group-hover/service-link:shadow">
+                          <span className="menu-icon mt-0.5 size-7 rounded-md">
                             <Icon size={15} aria-hidden="true" />
                           </span>
                           <span className="pt-1">{service.name}</span>
@@ -213,11 +224,11 @@ export function DesktopNav({
                         render={
                           <Link
                             href={service.href}
-                            className="hover:bg-accent hover:text-accent-foreground group/service-link flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors"
+                            className="hover:bg-accent hover:text-accent-foreground flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors"
                           />
                         }
                       >
-                        <span className="bg-secondary text-primary group-hover/service-link:bg-primary group-hover/service-link:text-primary-foreground mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md shadow-sm transition-colors group-hover/service-link:shadow">
+                        <span className="menu-icon mt-0.5 size-7 rounded-md">
                           <Icon size={15} aria-hidden="true" />
                         </span>
                         <span className="pt-1">{service.name}</span>
@@ -234,61 +245,102 @@ export function DesktopNav({
             {software.label}
           </NavigationMenuTrigger>
           <NavigationMenuContent keepMounted>
-            <div className="w-[420px] p-2">
-              <ul className="flex flex-col gap-0.5">
-                {software.links.map((link) => (
-                  <li key={link.routeKey}>
+            <div className="w-[680px]">
+              <div className="border-border/70 flex items-center justify-between border-b px-5 py-3">
+                <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+                  {software.whoDoesIt}
+                </span>
+                <NavigationMenuLink
+                  render={
+                    <Link
+                      href="/bokforingsprogram"
+                      className="text-primary group/all-software inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold"
+                    />
+                  }
+                >
+                  {software.allLabel}
+                  <ArrowRight
+                    size={13}
+                    aria-hidden="true"
+                    className="transition-transform group-hover/all-software:translate-x-0.5 rtl:rotate-180 rtl:group-hover/all-software:-translate-x-0.5"
+                  />
+                </NavigationMenuLink>
+              </div>
+              <div className="grid grid-cols-[1fr_244px] gap-3 p-3">
+                <ul className="flex flex-col gap-0.5">
+                  {software.links.map((link) => {
+                    const Icon = softwareIcons[link.key];
+                    return (
+                      <li key={link.routeKey}>
+                        <NavigationMenuLink
+                          className="hover:bg-accent hover:text-accent-foreground items-start gap-3 px-2 py-2.5"
+                          render={<Link href={link.routeKey} />}
+                        >
+                          <span className="menu-icon size-9 rounded-lg">
+                            <Icon size={18} aria-hidden="true" />
+                          </span>
+                          <span className="flex flex-col gap-0.5">
+                            <span className="font-semibold">{link.label}</span>
+                            <span className="text-muted-foreground text-xs leading-snug">
+                              {link.summary}
+                            </span>
+                          </span>
+                        </NavigationMenuLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="from-brand-navy to-primary flex flex-col rounded-lg bg-gradient-to-br p-5 text-white">
+                  <Image
+                    src="/media/optimized/boknova-mark.webp"
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="size-12"
+                  />
+                  <p className="mt-4 text-xl font-semibold">{SOFTWARE_NAME}</p>
+                  <p className="mt-1 text-sm text-white/85">
+                    {software.boknova.madeBy}
+                  </p>
+                  <div className="mt-auto flex flex-col gap-2 pt-6">
                     <NavigationMenuLink
+                      className="text-primary hover:text-primary focus:text-primary justify-center bg-white px-3 py-2.5 font-semibold hover:bg-white/90 focus:bg-white/90 focus-visible:ring-white/60"
                       render={
-                        <Link
-                          href={link.routeKey}
-                          className="hover:bg-accent hover:text-accent-foreground flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-colors"
+                        <a
+                          href={software.boknova.href}
+                          rel="noopener"
+                          data-cta="nav-try-boknova"
                         />
                       }
                     >
-                      <span className="text-sm font-semibold">
-                        {link.label}
-                      </span>
-                      <span className="text-muted-foreground text-xs">
-                        {link.summary}
-                      </span>
+                      {software.boknova.tryLabel}
+                      <ArrowRight
+                        size={15}
+                        aria-hidden="true"
+                        className="rtl:rotate-180"
+                      />
                     </NavigationMenuLink>
-                  </li>
-                ))}
-              </ul>
-              <div className="border-border/70 mt-1 flex items-center justify-between gap-2 border-t px-1 pt-2">
-                <NavigationMenuLink
-                  render={
-                    <a
-                      href={software.demoHref}
-                      data-cta="nav-book-demo"
-                      className="bg-primary text-primary-foreground hover:bg-primary/90 focus:bg-primary/90 hover:text-primary-foreground focus:text-primary-foreground inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold"
-                    />
-                  }
-                >
-                  {software.demoLabel}
-                  <ArrowRight
-                    size={15}
-                    aria-hidden="true"
-                    className="rtl:rotate-180"
-                  />
-                </NavigationMenuLink>
-                <NavigationMenuLink
-                  render={
-                    <a
-                      href={APP_LOGIN_URL}
-                      rel="noopener"
-                      className="text-primary hover:bg-accent inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold"
-                    />
-                  }
-                >
-                  <LogIn
-                    size={15}
-                    aria-hidden="true"
-                    className="rtl:-scale-x-100"
-                  />
-                  {software.logInLabel}
-                </NavigationMenuLink>
+                    <NavigationMenuLink
+                      className={`justify-center border border-white/40 px-3 py-2.5 font-semibold ${ON_DARK_CLASS}`}
+                      render={
+                        <a href={software.demoHref} data-cta="nav-book-demo" />
+                      }
+                    >
+                      {software.demoLabel}
+                    </NavigationMenuLink>
+                    <NavigationMenuLink
+                      className={`justify-center px-3 py-2 font-medium ${ON_DARK_CLASS}`}
+                      render={<a href={APP_LOGIN_URL} rel="noopener" />}
+                    >
+                      <LogIn
+                        size={15}
+                        aria-hidden="true"
+                        className="rtl:-scale-x-100"
+                      />
+                      {software.logInLabel}
+                    </NavigationMenuLink>
+                  </div>
+                </div>
               </div>
             </div>
           </NavigationMenuContent>

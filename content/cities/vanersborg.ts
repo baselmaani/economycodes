@@ -92,7 +92,7 @@ export const vanersborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Ett företag i Vänersborg behöver ingen byrå i samma stad för att få ordning på ekonomin. Hos oss sker nästan allt via nätet: du fotograferar eller laddar upp kvitton och leverantörsfakturor, kopplar bankens kontoutdrag och tar frågorna per mejl, telefon eller videomöte. Vi arbetar i Fortnox, i vårt eget [bokföringsprogram](page:/bokforingsprogram) eller i det program du redan har. Vill du hellre sitta ner tillsammans, till exempel när bokslutet ska gås igenom, bokar vi ett möte på [kontoret i Trollhättan](office:trollhattan).",
+        text: "Ett företag i Vänersborg behöver ingen byrå i samma stad för att få ordning på ekonomin. Hos oss sker nästan allt via nätet: du fotograferar eller laddar upp kvitton och leverantörsfakturor, kopplar bankens kontoutdrag och tar frågorna per mejl, telefon eller videomöte. Vi arbetar i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det program du redan har. Vill du hellre sitta ner tillsammans, till exempel när bokslutet ska gås igenom, bokar vi ett möte på [kontoret i Trollhättan](office:trollhattan).",
       },
       {
         type: "heading",
@@ -152,7 +152,7 @@ export const vanersborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "A business in Vänersborg doesn't need an accountant in the same town to keep its finances in order. Almost everything we do happens online: you photograph or upload receipts and supplier invoices, connect your bank statements and ask questions by email, phone or video call. We work in Fortnox, in our own [accounting software](page:/bokforingsprogram) or in the program you already have. If you would rather sit down together, for example to go through the annual accounts, we book a meeting at [our Trollhättan office](office:trollhattan).",
+        text: "A business in Vänersborg doesn't need an accountant in the same town to keep its finances in order. Almost everything we do happens online: you photograph or upload receipts and supplier invoices, connect your bank statements and ask questions by email, phone or video call. We work in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already have. If you would rather sit down together, for example to go through the annual accounts, we book a meeting at [our Trollhättan office](office:trollhattan).",
       },
       {
         type: "heading",
@@ -212,7 +212,7 @@ export const vanersborg: CityPage = {
       },
       {
         type: "paragraph",
-        text: "لا تحتاج شركتك في فينرسبوري إلى مكتب محاسبة في المدينة نفسها كي تنظم أمورها المالية. معنا يتم كل شيء تقريبًا عبر الإنترنت: تصوّر الإيصالات وفواتير الموردين أو ترفعها، وتربط كشوف الحساب البنكية، وتطرح أسئلتك بالبريد الإلكتروني أو الهاتف أو مكالمة الفيديو. نعمل في Fortnox، أو في [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه. وإذا فضّلت اللقاء وجهًا لوجه، مثلًا لمراجعة الحسابات الختامية (bokslut)، نحدد موعدًا في [مكتبنا في ترولهتان](office:trollhattan).",
+        text: "لا تحتاج شركتك في فينرسبوري إلى مكتب محاسبة في المدينة نفسها كي تنظم أمورها المالية. معنا يتم كل شيء تقريبًا عبر الإنترنت: تصوّر الإيصالات وفواتير الموردين أو ترفعها، وتربط كشوف الحساب البنكية، وتطرح أسئلتك بالبريد الإلكتروني أو الهاتف أو مكالمة الفيديو. نعمل في Fortnox، أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه. وإذا فضّلت اللقاء وجهًا لوجه، مثلًا لمراجعة الحسابات الختامية (bokslut)، نحدد موعدًا في [مكتبنا في ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",

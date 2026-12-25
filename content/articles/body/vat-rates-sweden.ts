@@ -185,7 +185,7 @@ export const body: Localized<ContentBlock[]> = {
     { type: "heading", level: 2, text: "Hur vi kan hjälpa till" },
     {
       type: "paragraph",
-      text: "Economy Codes är en Srf-auktoriserad redovisningsbyrå med kontor i Trollhättan och Mellerud och kunder i hela Sverige. Vi kan hjälpa dig att lägga upp rätt momssatser i kassa och bokföringsprogram, med Fortnox, vårt eget program eller det du redan använder, och att redovisa momsen. [Kontakta oss](contact:vat-reporting) så går vi igenom vilka satser som gäller för din försäljning.",
+      text: "Economy Codes är en Srf-auktoriserad redovisningsbyrå med kontor i Trollhättan och Mellerud och kunder i hela Sverige. Vi kan hjälpa dig att lägga upp rätt momssatser i kassa och bokföringsprogram, med Fortnox, Boknova eller det du redan använder, och att redovisa momsen. [Kontakta oss](contact:vat-reporting) så går vi igenom vilka satser som gäller för din försäljning.",
     },
     { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
   ],
@@ -372,7 +372,7 @@ export const body: Localized<ContentBlock[]> = {
     { type: "heading", level: 2, text: "How we can help" },
     {
       type: "paragraph",
-      text: "Economy Codes is an Srf-authorized accounting firm with offices in Trollhättan and Mellerud and clients all over Sweden. We can help you set up the right VAT rates in your till and accounting software, whether Fortnox, our own program or the one you already use, and report the VAT. [Contact us](contact:vat-reporting) and we will go through which rates apply to your sales.",
+      text: "Economy Codes is an Srf-authorized accounting firm with offices in Trollhättan and Mellerud and clients all over Sweden. We can help you set up the right VAT rates in your till and accounting software, whether Fortnox, Boknova or the one you already use, and report the VAT. [Contact us](contact:vat-reporting) and we will go through which rates apply to your sales.",
     },
     { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
   ],
@@ -559,7 +559,7 @@ export const body: Localized<ContentBlock[]> = {
     { type: "heading", level: 2, text: "كيف يمكننا المساعدة" },
     {
       type: "paragraph",
-      text: "Economy Codes مكتب محاسبة (redovisningsbyrå) معتمد من Srf konsulterna، له مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud) وعملاء في كل السويد. يمكننا مساعدتك في ضبط نسب الضريبة الصحيحة في نظام الصندوق وبرنامج المحاسبة، سواء Fortnox أو برنامجنا الخاص أو البرنامج الذي تستخدمه، وفي التصريح بالضريبة. [تواصل معنا](contact:vat-reporting) لنراجع النسب التي تنطبق على مبيعاتك.",
+      text: "Economy Codes مكتب محاسبة (redovisningsbyrå) معتمد من Srf konsulterna، له مكتبان في ترولهتان (Trollhättan) وميلرود (Mellerud) وعملاء في كل السويد. يمكننا مساعدتك في ضبط نسب الضريبة الصحيحة في نظام الصندوق وبرنامج المحاسبة، سواء Fortnox أو برنامج Boknova أو البرنامج الذي تستخدمه، وفي التصريح بالضريبة. [تواصل معنا](contact:vat-reporting) لنراجع النسب التي تنطبق على مبيعاتك.",
     },
     { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
   ],

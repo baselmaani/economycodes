@@ -1,31 +1,16 @@
-import type { IconComponent } from "@/components/icons/create-icon";
-import {
-  ArrowRight,
-  BookOpenCheck,
-  Bot,
-  FileText,
-  Landmark,
-  Users,
-} from "@/components/icons/lucide";
+import { ArrowRight } from "@/components/icons/lucide";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 import { getLocalized } from "@/lib/i18n-content";
-import { liveSoftwarePages, type SoftwarePageKey } from "@/content/software";
+import { liveSoftwarePages } from "@/content/software";
 import { LinkCard } from "@/components/marketing/LinkCard";
 import { RevealGroup } from "@/components/motion/RevealGroup";
+import { softwareIcons } from "@/components/software/feature-icons";
 import { SoftwareCtas } from "@/components/software/SoftwareCtas";
 import { SoftwareScreenshot } from "@/components/software/SoftwareScreenshot";
 import type { SectionProps } from "../types";
 import { OfferingImage, OfferingSection } from "./OfferingSection";
-
-const FEATURE_ICONS: Partial<Record<SoftwarePageKey, IconComponent>> = {
-  fakturering: FileText,
-  bokforing: BookOpenCheck,
-  lon: Users,
-  skatteverket: Landmark,
-  aiMcp: Bot,
-};
 
 /**
  * Bokföringsprogram: heading with the demo/login actions beside the app
@@ -45,7 +30,7 @@ export async function SoftwareSection({ locale, content }: SectionProps) {
       lead={getLocalized(text.softwareLead, locale)}
       actions={
         <>
-          <SoftwareCtas locale={locale} />
+          <SoftwareCtas locale={locale} boknova="home" />
           <Link
             href={overview.route}
             className="text-primary group/more focus-visible:ring-ring mt-4 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm font-semibold focus-visible:ring-3 focus-visible:outline-none"
@@ -64,7 +49,7 @@ export async function SoftwareSection({ locale, content }: SectionProps) {
           <OfferingImage image={images.softwareImage} locale={locale} />
         ) : (
           <SoftwareScreenshot
-            id="dashboard"
+            id="overview"
             locale={locale}
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
@@ -80,7 +65,7 @@ export async function SoftwareSection({ locale, content }: SectionProps) {
           <LinkCard
             key={page.key}
             href={page.route}
-            icon={FEATURE_ICONS[page.key] ?? FileText}
+            icon={softwareIcons[page.key]}
             title={getLocalized(page.navLabel, locale)}
             text={getLocalized(page.summary, locale)}
             readMoreLabel={common("readMore")}

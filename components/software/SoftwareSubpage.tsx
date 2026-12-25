@@ -12,6 +12,7 @@ import { getSoftwareShot } from "@/content/software-screenshots";
 import { buildSoftwareRef } from "@/lib/structured-data/software";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { PageBreadcrumbs } from "@/components/page/PageBreadcrumbs";
+import { BoknovaBand } from "./BoknovaBand";
 import {
   SoftwareCtaBand,
   SoftwareFaqSection,
@@ -70,12 +71,14 @@ export async function SoftwareSubpage({
               { label: pageLabel },
             ]}
             currentUrl={pageUrl}
+            tone="dark"
           />
         }
         eyebrow={getLocalized(content.hero.eyebrow, locale)}
         title={title}
         lead={lead}
         shot={content.hero.shot}
+        boknova={entry.boknova}
         pending={pending}
       />
 
@@ -103,9 +106,15 @@ export async function SoftwareSubpage({
         />
       ))}
 
+      {/* Continues the feature sections' alternating background. */}
+      <BoknovaBand
+        locale={locale}
+        boknova={entry.boknova}
+        tone={content.features.length % 2 === 0 ? "card" : "base"}
+      />
       <SoftwareFaqSection faqs={content.faqs} locale={locale} url={pageUrl} />
       <SoftwareRelated pages={related} locale={locale} />
-      <SoftwareCtaBand locale={locale} />
+      <SoftwareCtaBand locale={locale} boknova={entry.boknova} />
     </>
   );
 }

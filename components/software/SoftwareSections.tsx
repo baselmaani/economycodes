@@ -1,11 +1,13 @@
 import { ArrowRight, Info, Lightbulb } from "@/components/icons/lucide";
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getLocalized } from "@/lib/i18n-content";
 import { cn } from "@/lib/utils";
-import type { SoftwarePageEntry } from "@/content/software";
+import type { BoknovaPageKey } from "@/content/boknova";
+import { SOFTWARE_NAME, type SoftwarePageEntry } from "@/content/software";
 import {
   softwareCommon,
   type SoftwareFaq,
@@ -20,6 +22,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/page/CtaBand";
 import { FaqBlock } from "@/components/page/FaqBlock";
 import { PageHero } from "@/components/page/PageHero";
+import { CheckList } from "@/components/page/CheckList";
 import { Badge } from "@/components/ui/badge";
 import { SoftwareCtas } from "./SoftwareCtas";
 import {
@@ -35,20 +38,24 @@ export function SoftwareHero({
   lead,
   shot,
   featuresAnchor,
+  boknova,
   pending = false,
 }: {
   locale: AppLocale;
-  /** <PageBreadcrumbs/> for the page. */
+  /** <PageBreadcrumbs tone="dark"/> for the page. */
   breadcrumbs: ReactNode;
   eyebrow: string;
   title: string;
   lead: string;
   shot?: SoftwareShotId;
   featuresAnchor?: string;
+  /** The boknova.se page the main button opens. */
+  boknova: BoknovaPageKey;
   pending?: boolean;
 }) {
   return (
     <PageHero
+      tone="dark"
       breadcrumbs={breadcrumbs}
       notice={
         pending ? (
@@ -58,10 +65,30 @@ export function SoftwareHero({
           </p>
         ) : null
       }
+      brand={
+        <span className="flex items-center gap-3 text-xl font-semibold">
+          <Image
+            src="/media/optimized/boknova-mark.webp"
+            alt=""
+            width={44}
+            height={44}
+            className="size-11"
+          />
+          {SOFTWARE_NAME}
+        </span>
+      }
       eyebrow={eyebrow}
       title={title}
       lead={<p>{lead}</p>}
-      actions={<SoftwareCtas locale={locale} featuresAnchor={featuresAnchor} />}
+      actions={
+        <SoftwareCtas
+          locale={locale}
+          boknova={boknova}
+          featuresAnchor={featuresAnchor}
+          tone="dark"
+          className="justify-start"
+        />
+      }
       visual={
         shot ? (
           <SoftwareScreenshot
@@ -69,6 +96,7 @@ export function SoftwareHero({
             locale={locale}
             priority
             sizes="(min-width: 1024px) 720px, 100vw"
+            className="[&_figcaption]:text-white/80"
           />
         ) : (
           <SoftwareScreenshotPending locale={locale} />
@@ -193,17 +221,7 @@ export function SoftwareFeatureRow({
         </p>
       ))}
       {bullets.length > 0 ? (
-        <ul className="text-body mt-4 flex flex-col gap-3">
-          {bullets.map((bullet) => (
-            <li key={bullet} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="bg-primary mt-2.5 size-1.5 shrink-0 rounded-full"
-              />
-              <span className="text-muted-foreground">{bullet}</span>
-            </li>
-          ))}
-        </ul>
+        <CheckList variant="dot" className="text-body mt-5" items={bullets} />
       ) : null}
       {feature.example ? (
         <FeatureExample example={feature.example} locale={locale} />
@@ -214,7 +232,7 @@ export function SoftwareFeatureRow({
   return (
     <Section
       id={feature.id}
-      tone={index % 2 === 0 ? "base" : "tint"}
+      tone={index % 2 === 0 ? "base" : "card"}
       className="scroll-mt-20"
     >
       <Container size="wide">
@@ -254,6 +272,7 @@ export function SoftwareFaqSection({
       // Each software page has its own questions.
       page="bokforingsprogram"
       url={url}
+      layout="split"
     />
   );
 }
@@ -268,7 +287,7 @@ export function SoftwareRelated({
 }) {
   if (pages.length === 0) return null;
   return (
-    <Section tone="tint">
+    <Section tone="card">
       <Container size="wide">
         <Reveal>
           <SectionHeading
@@ -305,12 +324,18 @@ export function SoftwareRelated({
   );
 }
 
-export function SoftwareCtaBand({ locale }: { locale: AppLocale }) {
+export function SoftwareCtaBand({
+  locale,
+  boknova,
+}: {
+  locale: AppLocale;
+  boknova: BoknovaPageKey;
+}) {
   return (
     <CtaBand
       title={getLocalized(softwareCommon.ctaTitle, locale)}
       body={getLocalized(softwareCommon.ctaBody, locale)}
-      actions={<SoftwareCtas locale={locale} tone="dark" />}
+      actions={<SoftwareCtas locale={locale} boknova={boknova} tone="dark" />}
     />
   );
 }

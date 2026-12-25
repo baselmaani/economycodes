@@ -86,7 +86,7 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "På kontoret i Trollhättan träffar du oss när du vill gå igenom bokslutet, starta ett nytt företag eller få ordning på underlagen. Det löpande arbetet sköter vi digitalt: kvitton, fakturor och kontoutdrag skickar du in elektroniskt, och vi bokför i Fortnox, i vårt eget [bokföringsprogram](page:/bokforingsprogram) eller i det program du redan använder. Ligger företaget närmare Dalsland finns vi också på [kontoret i Mellerud](office:mellerud).",
+          text: "På kontoret i Trollhättan träffar du oss när du vill gå igenom bokslutet, starta ett nytt företag eller få ordning på underlagen. Det löpande arbetet sköter vi digitalt: kvitton, fakturor och kontoutdrag skickar du in elektroniskt, och vi bokför i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det program du redan använder. Ligger företaget närmare Dalsland finns vi också på [kontoret i Mellerud](office:mellerud).",
         },
         {
           type: "heading",
@@ -138,7 +138,7 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "Meet us at the Trollhättan office when you want to go through your annual accounts, start a new company or get your paperwork in order. The day-to-day work happens online: you send receipts, invoices and bank statements electronically, and we keep the books in Fortnox, in our own [accounting software](page:/bokforingsprogram) or in the program you already use. If your business is closer to Dalsland, we also have [an office in Mellerud](office:mellerud).",
+          text: "Meet us at the Trollhättan office when you want to go through your annual accounts, start a new company or get your paperwork in order. The day-to-day work happens online: you send receipts, invoices and bank statements electronically, and we keep the books in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already use. If your business is closer to Dalsland, we also have [an office in Mellerud](office:mellerud).",
         },
         {
           type: "heading",
@@ -190,7 +190,7 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "تلتقي بنا في مكتب ترولهتان عندما تريد مراجعة الحسابات الختامية، أو فتح شركة جديدة، أو ترتيب مستنداتك. أما العمل اليومي فيتم إلكترونيًا: ترسل الإيصالات والفواتير وكشوف الحساب، ونقوم بمسك الدفاتر في Fortnox، أو في [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. وإذا كانت شركتك أقرب إلى دالسلاند، فلدينا أيضًا [مكتب في ميلرود](office:mellerud).",
+          text: "تلتقي بنا في مكتب ترولهتان عندما تريد مراجعة الحسابات الختامية، أو فتح شركة جديدة، أو ترتيب مستنداتك. أما العمل اليومي فيتم إلكترونيًا: ترسل الإيصالات والفواتير وكشوف الحساب، ونقوم بمسك الدفاتر في Fortnox، أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. وإذا كانت شركتك أقرب إلى دالسلاند، فلدينا أيضًا [مكتب في ميلرود](office:mellerud).",
         },
         {
           type: "heading",
@@ -274,9 +274,9 @@ export const locationPages: LocationPage[] = [
           ar: "هل يجب أن أغيّر برنامج المحاسبة إذا تعاملت معكم؟",
         },
         answer: {
-          sv: "Nej. Vi arbetar i Fortnox, i vårt eget bokföringsprogram eller i det program du redan använder. Har du inget program ännu går vi igenom vad som passar ditt företag. Det viktiga är att kvitton, fakturor och kontoutdrag kommer in digitalt och i tid, så att bokföringen och momsdeklarationen blir rätt.",
-          en: "No. We work in Fortnox, in our own accounting software or in the program you already use. If you don't have one yet, we go through what suits your company. What matters is that receipts, invoices and bank statements come in digitally and on time, so the books and the VAT return are correct.",
-          ar: "لا. نعمل في Fortnox، أو في برنامج المحاسبة الخاص بنا، أو في البرنامج الذي تستخدمه حاليًا. وإذا لم يكن لديك برنامج بعد، نراجع معك ما يناسب شركتك. المهم أن تصل الإيصالات والفواتير وكشوف الحساب إلكترونيًا وفي وقتها، حتى تكون الدفاتر وإقرار ضريبة القيمة المضافة صحيحة.",
+          sv: "Nej. Vi arbetar i Fortnox, i Boknova eller i det program du redan använder. Har du inget program ännu går vi igenom vad som passar ditt företag. Det viktiga är att kvitton, fakturor och kontoutdrag kommer in digitalt och i tid, så att bokföringen och momsdeklarationen blir rätt.",
+          en: "No. We work in Fortnox, in Boknova or in the program you already use. If you don't have one yet, we go through what suits your company. What matters is that receipts, invoices and bank statements come in digitally and on time, so the books and the VAT return are correct.",
+          ar: "لا. نعمل في Fortnox، أو في برنامج Boknova، أو في البرنامج الذي تستخدمه حاليًا. وإذا لم يكن لديك برنامج بعد، نراجع معك ما يناسب شركتك. المهم أن تصل الإيصالات والفواتير وكشوف الحساب إلكترونيًا وفي وقتها، حتى تكون الدفاتر وإقرار ضريبة القيمة المضافة صحيحة.",
         },
       },
       {
@@ -338,7 +338,7 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "Från kontoret i Mellerud hjälper vi företag i hela Dalsland. Du träffar oss på plats när det behövs, till exempel inför bokslutet, och sköter resten digitalt. Underlagen skickar du elektroniskt, och vi bokför i Fortnox, i vårt eget [bokföringsprogram](page:/bokforingsprogram) eller i det program du redan använder. Avståndet till kontoret spelar alltså ingen roll för det löpande arbetet. Söderut finns vi också på [kontoret i Trollhättan](office:trollhattan).",
+          text: "Från kontoret i Mellerud hjälper vi företag i hela Dalsland. Du träffar oss på plats när det behövs, till exempel inför bokslutet, och sköter resten digitalt. Underlagen skickar du elektroniskt, och vi bokför i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det program du redan använder. Avståndet till kontoret spelar alltså ingen roll för det löpande arbetet. Söderut finns vi också på [kontoret i Trollhättan](office:trollhattan).",
         },
         {
           type: "heading",
@@ -390,7 +390,7 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "From the office in Mellerud we help businesses across Dalsland. You meet us in person when you need to, for example before the annual accounts, and handle the rest online. You send documents electronically, and we keep the books in Fortnox, in our own [accounting software](page:/bokforingsprogram) or in the program you already use. The distance to the office makes no difference to the day-to-day work. Further south, we also have [an office in Trollhättan](office:trollhattan).",
+          text: "From the office in Mellerud we help businesses across Dalsland. You meet us in person when you need to, for example before the annual accounts, and handle the rest online. You send documents electronically, and we keep the books in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already use. The distance to the office makes no difference to the day-to-day work. Further south, we also have [an office in Trollhättan](office:trollhattan).",
         },
         {
           type: "heading",
@@ -442,7 +442,7 @@ export const locationPages: LocationPage[] = [
         },
         {
           type: "paragraph",
-          text: "من مكتبنا في ميلرود نساعد الشركات في جميع أنحاء دالسلاند. تلتقي بنا شخصيًا عند الحاجة، مثلًا قبل الحسابات الختامية، وتنجز بقية الأمور إلكترونيًا. ترسل مستنداتك إلكترونيًا، ونقوم بمسك الدفاتر في Fortnox، أو في [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. لذلك لا تؤثر المسافة إلى المكتب على العمل اليومي. وجنوبًا لدينا أيضًا [مكتب في ترولهتان](office:trollhattan).",
+          text: "من مكتبنا في ميلرود نساعد الشركات في جميع أنحاء دالسلاند. تلتقي بنا شخصيًا عند الحاجة، مثلًا قبل الحسابات الختامية، وتنجز بقية الأمور إلكترونيًا. ترسل مستنداتك إلكترونيًا، ونقوم بمسك الدفاتر في Fortnox، أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو في البرنامج الذي تستخدمه حاليًا. لذلك لا تؤثر المسافة إلى المكتب على العمل اليومي. وجنوبًا لدينا أيضًا [مكتب في ترولهتان](office:trollhattan).",
         },
         {
           type: "heading",
@@ -526,9 +526,9 @@ export const locationPages: LocationPage[] = [
           ar: "كيف يتم العمل إذا كنت بعيدًا عن مكتب ميلرود؟",
         },
         answer: {
-          sv: "Det löpande arbetet sköts digitalt. Du skickar kvitton, fakturor och kontoutdrag elektroniskt, och vi bokför i Fortnox, i vårt eget program eller i det du redan använder. Frågor tar vi per telefon, e-post, WhatsApp eller videomöte. Kontoret använder du när du vill träffas på plats, till exempel inför bokslutet.",
-          en: "The ongoing work is handled online. You send receipts, invoices and bank statements electronically, and we keep the books in Fortnox, in our own software or in the program you already use. Questions are handled by phone, email, WhatsApp or video call. You use the office when you want to meet in person, for example before the annual accounts.",
-          ar: "العمل المستمر يتم إلكترونيًا. ترسل الإيصالات والفواتير وكشوف الحساب إلكترونيًا، ونقوم بمسك الدفاتر في Fortnox أو في برنامجنا أو في البرنامج الذي تستخدمه. ونجيب عن أسئلتك بالهاتف أو البريد الإلكتروني أو واتساب أو مكالمة فيديو. أما المكتب فتستخدمه عندما تريد اللقاء شخصيًا، مثلًا قبل الحسابات الختامية.",
+          sv: "Det löpande arbetet sköts digitalt. Du skickar kvitton, fakturor och kontoutdrag elektroniskt, och vi bokför i Fortnox, i Boknova eller i det du redan använder. Frågor tar vi per telefon, e-post, WhatsApp eller videomöte. Kontoret använder du när du vill träffas på plats, till exempel inför bokslutet.",
+          en: "The ongoing work is handled online. You send receipts, invoices and bank statements electronically, and we keep the books in Fortnox, in Boknova or in the program you already use. Questions are handled by phone, email, WhatsApp or video call. You use the office when you want to meet in person, for example before the annual accounts.",
+          ar: "العمل المستمر يتم إلكترونيًا. ترسل الإيصالات والفواتير وكشوف الحساب إلكترونيًا، ونقوم بمسك الدفاتر في Fortnox أو في برنامج Boknova أو في البرنامج الذي تستخدمه. ونجيب عن أسئلتك بالهاتف أو البريد الإلكتروني أو واتساب أو مكالمة فيديو. أما المكتب فتستخدمه عندما تريد اللقاء شخصيًا، مثلًا قبل الحسابات الختامية.",
         },
       },
       {

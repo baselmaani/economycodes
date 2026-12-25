@@ -108,7 +108,7 @@ export const fortnoxSupport: Service = {
       },
       {
         type: "paragraph",
-        text: "Fortnox är ett vanligt bokföringsprogram bland svenska småföretag. Programmet gör mycket av räknearbetet, men det bokför bara så rätt som inställningarna och de val du gör. En felaktig momskod på ett konto eller ett bankkonto som aldrig stäms av syns ofta först när momsdeklarationen inte går ihop eller när bokslutet ska göras. Använder du redan Fortnox behåller du det. Vi arbetar i ditt konto, med samma kontoplan och samma underlag, och hjälper till där det behövs, från uppsättning till periodavslut. Vi arbetar i Fortnox, i vårt [eget bokföringsprogram](page:/bokforingsprogram) eller i det program du redan använder; valet av program är ditt.",
+        text: "Fortnox är ett vanligt bokföringsprogram bland svenska småföretag. Programmet gör mycket av räknearbetet, men det bokför bara så rätt som inställningarna och de val du gör. En felaktig momskod på ett konto eller ett bankkonto som aldrig stäms av syns ofta först när momsdeklarationen inte går ihop eller när bokslutet ska göras. Använder du redan Fortnox behåller du det. Vi arbetar i ditt konto, med samma kontoplan och samma underlag, och hjälper till där det behövs, från uppsättning till periodavslut. Vi arbetar i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i det program du redan använder; valet av program är ditt.",
       },
       {
         type: "heading",
@@ -228,7 +228,7 @@ export const fortnoxSupport: Service = {
       },
       {
         type: "paragraph",
-        text: "Fortnox is a common accounting program among small Swedish companies. It does much of the arithmetic, but it books only as correctly as its settings and the choices you make. A wrong VAT code on an account, or a bank account that is never reconciled, often shows up only when the VAT return doesn't add up or the year-end accounts are due. If you already use Fortnox, you keep it. We work in your account, with the same chart of accounts and the same documents, and help where it is needed, from setup to period closing. We work in Fortnox, in our [own accounting software](page:/bokforingsprogram) or in the program you already use; the choice of program is yours.",
+        text: "Fortnox is a common accounting program among small Swedish companies. It does much of the arithmetic, but it books only as correctly as its settings and the choices you make. A wrong VAT code on an account, or a bank account that is never reconciled, often shows up only when the VAT return doesn't add up or the year-end accounts are due. If you already use Fortnox, you keep it. We work in your account, with the same chart of accounts and the same documents, and help where it is needed, from setup to period closing. We work in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already use; the choice of program is yours.",
       },
       {
         type: "heading",
@@ -347,7 +347,7 @@ export const fortnoxSupport: Service = {
       },
       {
         type: "paragraph",
-        text: "برنامج Fortnox من برامج المحاسبة الشائعة بين الشركات السويدية الصغيرة. وهو يتولى جزءًا كبيرًا من الحسابات، لكن دقة قيوده لا تتجاوز دقة إعداداته والخيارات التي تحددها أنت. فرمز ضريبة خاطئ على حساب ما، أو حساب بنكي لا تُجرى مطابقته أبدًا، كثيرًا ما لا يظهر أثره إلا عندما لا يتطابق إقرار ضريبة القيمة المضافة (momsdeklaration) أو عند إعداد الحسابات الختامية (bokslut). إذا كنت تستخدم Fortnox فاحتفظ به. نعمل داخل حسابك، بدليل الحسابات نفسه والمستندات نفسها، ونساعد حيث تدعو الحاجة، من الإعداد حتى إغلاق الفترة. ونعمل على Fortnox أو على [برنامجنا الخاص للمحاسبة](page:/bokforingsprogram) أو على البرنامج الذي تستخدمه حاليًا، والاختيار لك.",
+        text: "برنامج Fortnox من برامج المحاسبة الشائعة بين الشركات السويدية الصغيرة. وهو يتولى جزءًا كبيرًا من الحسابات، لكن دقة قيوده لا تتجاوز دقة إعداداته والخيارات التي تحددها أنت. فرمز ضريبة خاطئ على حساب ما، أو حساب بنكي لا تُجرى مطابقته أبدًا، كثيرًا ما لا يظهر أثره إلا عندما لا يتطابق إقرار ضريبة القيمة المضافة (momsdeklaration) أو عند إعداد الحسابات الختامية (bokslut). إذا كنت تستخدم Fortnox فاحتفظ به. نعمل داخل حسابك، بدليل الحسابات نفسه والمستندات نفسها، ونساعد حيث تدعو الحاجة، من الإعداد حتى إغلاق الفترة. ونعمل على Fortnox أو على [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو على البرنامج الذي تستخدمه حاليًا، والاختيار لك.",
       },
       {
         type: "heading",
@@ -502,9 +502,9 @@ export const fortnoxSupportFaqs: Faq[] = [
       ar: "هل يمكنني الاحتفاظ ببرنامج Fortnox إذا تعاملت معكم كمكتب محاسبة؟",
     },
     answer: {
-      sv: "Ja. Använder du redan Fortnox fortsätter du med det, och vi arbetar i ditt konto med din kontoplan och dina underlag. Du behöver inte byta program för att bli kund. Vi har också ett eget bokföringsprogram, men det är ett alternativ och inget krav. Vi arbetar i Fortnox, i vårt eget program eller i det program du redan använder.",
-      en: "Yes. If you already use Fortnox you carry on with it, and we work in your account with your chart of accounts and your documents. You don't need to change programs to become a client. We also have our own accounting software, but it is an option, not a requirement. We work in Fortnox, in our own program or in the program you already use.",
-      ar: "نعم. إذا كنت تستخدم Fortnox فاستمر فيه، ونعمل نحن داخل حسابك بدليل حساباتك ومستنداتك. لا يلزمك تغيير البرنامج لتصبح عميلًا لدينا. ولدينا أيضًا برنامج محاسبة خاص بنا، لكنه خيار لا شرط. نعمل على Fortnox أو على برنامجنا الخاص أو على البرنامج الذي تستخدمه حاليًا.",
+      sv: "Ja. Använder du redan Fortnox fortsätter du med det, och vi arbetar i ditt konto med din kontoplan och dina underlag. Du behöver inte byta program för att bli kund. Vårt systerbolag har också ett bokföringsprogram, Boknova, men det är ett alternativ och inget krav. Vi arbetar i Fortnox, i Boknova eller i det program du redan använder.",
+      en: "Yes. If you already use Fortnox you carry on with it, and we work in your account with your chart of accounts and your documents. You don't need to change programs to become a client. Our sister company also has an accounting program, Boknova, but it is an option, not a requirement. We work in Fortnox, in Boknova or in the program you already use.",
+      ar: "نعم. إذا كنت تستخدم Fortnox فاستمر فيه، ونعمل نحن داخل حسابك بدليل حساباتك ومستنداتك. لا يلزمك تغيير البرنامج لتصبح عميلًا لدينا. ولدى شركتنا الشقيقة أيضًا برنامج محاسبة هو Boknova، لكنه خيار لا شرط. نعمل على Fortnox أو على برنامج Boknova أو على البرنامج الذي تستخدمه حاليًا.",
     },
   },
   {

@@ -81,11 +81,15 @@ test.describe("accounting software pages", () => {
     const hero = page.locator("section:has(h1)");
     await expect(hero.getByRole("link", { name: "Logga in" })).toHaveAttribute(
       "href",
-      "https://app.economycodes.com/",
+      "https://app.boknova.se/",
     );
     await expect(
       hero.getByRole("link", { name: "Se funktioner" }),
     ).toHaveAttribute("href", "#funktioner");
+
+    await expect(
+      hero.getByRole("link", { name: "Prova Boknova" }),
+    ).toHaveAttribute("href", "https://www.boknova.se/bokforingsprogram");
 
     await hero.getByRole("link", { name: "Boka en demo" }).click();
     await expect(page).toHaveURL(/\/kontakt\?amne=demo#kontaktformular$/);
@@ -104,6 +108,10 @@ test.describe("accounting software pages", () => {
       .getByRole("button", { name: "Bokföringsprogram", exact: true })
       .click();
     // The menu content renders in a portal, outside <header>.
+    await expect(page.locator('[data-cta="nav-try-boknova"]')).toHaveAttribute(
+      "href",
+      "https://www.boknova.se/",
+    );
     await page
       .locator('a[data-slot="navigation-menu-link"]')
       .filter({ hasText: /^Fakturering/ })
@@ -118,6 +126,9 @@ test.describe("accounting software pages", () => {
     await page
       .getByRole("button", { name: "Bokföringsprogram", exact: true })
       .click();
+    await expect(
+      page.locator('[data-cta="mobile-nav-try-boknova"]'),
+    ).toBeVisible();
     await page.getByRole("link", { name: /^Lön/ }).click();
     await expect(page).toHaveURL(/\/bokforingsprogram\/lon$/);
   });
@@ -148,7 +159,7 @@ test.describe("homepage areas and marketing menu", () => {
     const software = page.locator("section#bokforingsprogram");
     await expect(
       software.getByRole("link", { name: "Logga in" }),
-    ).toHaveAttribute("href", "https://app.economycodes.com/");
+    ).toHaveAttribute("href", "https://app.boknova.se/");
     await expect(
       software.getByRole("link", { name: "Boka en demo" }),
     ).toHaveAttribute("href", "/kontakt?amne=demo#kontaktformular");

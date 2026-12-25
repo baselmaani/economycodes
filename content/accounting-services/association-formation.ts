@@ -208,7 +208,7 @@ export const associationFormation: Service = {
       { type: "heading", level: 2, text: "Så arbetar vi med er" },
       {
         type: "paragraph",
-        text: "Vi tar emot underlag digitalt från föreningar i hela Sverige och har kontor i Trollhättan och Mellerud. Ni pratar med Hadi Al Maani, Srf-auktoriserad redovisningskonsult och lönekonsult, på svenska, engelska eller arabiska. När föreningen är igång kan vi sköta [bokföringen](service:bookkeeping), [lönerna](service:payroll) om ni anställer och [bokslut och årsredovisning](service:annual-closing), i Fortnox, vårt eget program eller det ni redan använder. [Kontakta oss om att starta förening](contact:association-formation).",
+        text: "Vi tar emot underlag digitalt från föreningar i hela Sverige och har kontor i Trollhättan och Mellerud. Ni pratar med Hadi Al Maani, Srf-auktoriserad redovisningskonsult och lönekonsult, på svenska, engelska eller arabiska. När föreningen är igång kan vi sköta [bokföringen](service:bookkeeping), [lönerna](service:payroll) om ni anställer och [bokslut och årsredovisning](service:annual-closing), i Fortnox, vårt systerbolags program [Boknova](boknova:software) eller det ni redan använder. [Kontakta oss om att starta förening](contact:association-formation).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.sv },
     ],
@@ -300,7 +300,7 @@ export const associationFormation: Service = {
       { type: "heading", level: 2, text: "How we work with you" },
       {
         type: "paragraph",
-        text: "We receive documents digitally from associations all over Sweden and have offices in Trollhättan and Mellerud. You talk to Hadi Al Maani, an Srf-authorized accounting and payroll consultant, in English, Swedish or Arabic. Once the association is running, we can handle the [bookkeeping](service:bookkeeping), [payroll](service:payroll) if you hire staff and the [year-end accounts and annual report](service:annual-closing), in Fortnox, our own program or the one you already use. [Contact us about starting an association](contact:association-formation).",
+        text: "We receive documents digitally from associations all over Sweden and have offices in Trollhättan and Mellerud. You talk to Hadi Al Maani, an Srf-authorized accounting and payroll consultant, in English, Swedish or Arabic. Once the association is running, we can handle the [bookkeeping](service:bookkeeping), [payroll](service:payroll) if you hire staff and the [year-end accounts and annual report](service:annual-closing), in Fortnox, our sister company's software [Boknova](boknova:software) or the one you already use. [Contact us about starting an association](contact:association-formation).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.en },
     ],
@@ -388,7 +388,7 @@ export const associationFormation: Service = {
       { type: "heading", level: 2, text: "كيف نعمل معكم" },
       {
         type: "paragraph",
-        text: "نستلم المستندات رقميًا من الجمعيات في كل السويد، ولدينا مكتبان في ترولهتان وميلرود. تتحدثون مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf، بالعربية أو السويدية أو الإنجليزية. وبعد انطلاق الجمعية يمكننا تولّي [مسك الدفاتر (bokföring)](service:bookkeeping)، و[إدارة الرواتب (löneadministration)](service:payroll) إذا وظّفتم أحدًا، و[الحسابات الختامية (bokslut) والتقرير السنوي](service:annual-closing)، في Fortnox أو برنامجنا الخاص أو البرنامج الذي تستخدمونه. [تواصلوا معنا بشأن تأسيس جمعيتكم](contact:association-formation).",
+        text: "نستلم المستندات رقميًا من الجمعيات في كل السويد، ولدينا مكتبان في ترولهتان وميلرود. تتحدثون مباشرة مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf، بالعربية أو السويدية أو الإنجليزية. وبعد انطلاق الجمعية يمكننا تولّي [مسك الدفاتر (bokföring)](service:bookkeeping)، و[إدارة الرواتب (löneadministration)](service:payroll) إذا وظّفتم أحدًا، و[الحسابات الختامية (bokslut) والتقرير السنوي](service:annual-closing)، في Fortnox أو برنامج [Boknova](boknova:software) من شركتنا الشقيقة أو البرنامج الذي تستخدمونه. [تواصلوا معنا بشأن تأسيس جمعيتكم](contact:association-formation).",
       },
       { type: "disclaimer", text: TAX_LEGAL_DISCLAIMER.ar },
     ],
@@ -491,9 +491,9 @@ export const associationFormationFaqs: Faq[] = [
       ar: "هل يمكنكم تولّي مسك دفاتر الجمعية وإدارتها بعد التأسيس؟",
     },
     answer: {
-      sv: "Ja. När föreningen är igång kan vi sköta bokföring, löner om ni har anställda och bokslut, och ta fram underlag till årsmötet. För en ekonomisk förening tar vi fram årsredovisningen som ska skickas till Bolagsverket. Ni pratar med Hadi Al Maani på svenska, engelska eller arabiska, och vi arbetar i Fortnox, vårt eget program eller det ni redan använder.",
-      en: "Yes. Once the association is running, we can handle bookkeeping, payroll if you have employees and the year-end accounts, and prepare documents for the annual meeting. For an economic association we prepare the annual report that goes to Bolagsverket. You talk to Hadi Al Maani in English, Swedish or Arabic, and we work in Fortnox, our own program or the one you already use.",
-      ar: "نعم. بعد انطلاق الجمعية يمكننا تولّي مسك الدفاتر، والرواتب إن كان لديكم موظفون، والحسابات الختامية، وتجهيز مستندات الاجتماع السنوي. وللجمعية الاقتصادية نعدّ التقرير السنوي الذي يُرسل إلى هيئة تسجيل الشركات. تتحدثون مع هادي المعاني بالعربية أو السويدية أو الإنجليزية، ونعمل في Fortnox أو برنامجنا الخاص أو البرنامج الذي تستخدمونه.",
+      sv: "Ja. När föreningen är igång kan vi sköta bokföring, löner om ni har anställda och bokslut, och ta fram underlag till årsmötet. För en ekonomisk förening tar vi fram årsredovisningen som ska skickas till Bolagsverket. Ni pratar med Hadi Al Maani på svenska, engelska eller arabiska, och vi arbetar i Fortnox, Boknova eller det ni redan använder.",
+      en: "Yes. Once the association is running, we can handle bookkeeping, payroll if you have employees and the year-end accounts, and prepare documents for the annual meeting. For an economic association we prepare the annual report that goes to Bolagsverket. You talk to Hadi Al Maani in English, Swedish or Arabic, and we work in Fortnox, Boknova or the one you already use.",
+      ar: "نعم. بعد انطلاق الجمعية يمكننا تولّي مسك الدفاتر، والرواتب إن كان لديكم موظفون، والحسابات الختامية، وتجهيز مستندات الاجتماع السنوي. وللجمعية الاقتصادية نعدّ التقرير السنوي الذي يُرسل إلى هيئة تسجيل الشركات. تتحدثون مع هادي المعاني بالعربية أو السويدية أو الإنجليزية، ونعمل في Fortnox أو برنامج Boknova أو البرنامج الذي تستخدمونه.",
     },
   },
 ];

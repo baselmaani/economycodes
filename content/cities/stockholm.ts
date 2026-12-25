@@ -109,7 +109,7 @@ export const stockholm: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Vi har inget kontor i Stockholm och gör inga besök hos företag där. Samarbetet bygger i stället på att allt material finns digitalt. Kvitton och fakturor fotograferar eller laddar du upp i programmet, kontoutdragen hämtas elektroniskt, och vi sköter [den löpande bokföringen](service:bookkeeping) i Fortnox, i vårt eget program eller i det system du redan har. Frågor tar du med Hadi Al Maani, auktoriserad redovisningskonsult och lönekonsult, per telefon, e-post eller videomöte. Den som hellre vill ses kan boka ett möte på [vårt kontor i Trollhättan](office:trollhattan), men inget i samarbetet kräver att du reser dit.",
+        text: "Vi har inget kontor i Stockholm och gör inga besök hos företag där. Samarbetet bygger i stället på att allt material finns digitalt. Kvitton och fakturor fotograferar eller laddar du upp i programmet, kontoutdragen hämtas elektroniskt, och vi sköter [den löpande bokföringen](service:bookkeeping) i Fortnox, i Boknova eller i det system du redan har. Frågor tar du med Hadi Al Maani, auktoriserad redovisningskonsult och lönekonsult, per telefon, e-post eller videomöte. Den som hellre vill ses kan boka ett möte på [vårt kontor i Trollhättan](office:trollhattan), men inget i samarbetet kräver att du reser dit.",
       },
       {
         type: "heading",
@@ -173,7 +173,7 @@ export const stockholm: CityPage = {
       },
       {
         type: "paragraph",
-        text: "We have no office in Stockholm and do not visit businesses there. Instead, the work rests on everything being digital. You photograph or upload receipts and invoices in the software, bank statements come in electronically, and we keep [your books](service:bookkeeping) in Fortnox, in our own program or in the system you already use. You take your questions to Hadi Al Maani, an authorized accounting and payroll consultant, by phone, e-mail or video call. If you prefer to meet, you can book a meeting at [our Trollhättan office](office:trollhattan), but nothing in the arrangement requires you to travel there.",
+        text: "We have no office in Stockholm and do not visit businesses there. Instead, the work rests on everything being digital. You photograph or upload receipts and invoices in the software, bank statements come in electronically, and we keep [your books](service:bookkeeping) in Fortnox, in Boknova or in the system you already use. You take your questions to Hadi Al Maani, an authorized accounting and payroll consultant, by phone, e-mail or video call. If you prefer to meet, you can book a meeting at [our Trollhättan office](office:trollhattan), but nothing in the arrangement requires you to travel there.",
       },
       {
         type: "heading",
@@ -237,7 +237,7 @@ export const stockholm: CityPage = {
       },
       {
         type: "paragraph",
-        text: "ليس لدينا مكتب في ستوكهولم، ولا نزور الشركات هناك. يقوم التعاون على أن تكون كل المستندات رقمية. تصوّر الإيصالات والفواتير أو ترفعها في البرنامج، وتصل كشوف الحساب إلكترونيًا، ونتولى [مسك الدفاتر (bokföring)](service:bookkeeping) في Fortnox أو في برنامجنا أو في النظام الذي تستخدمه حاليًا. وتطرح أسئلتك على هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد (Srf)، بالهاتف أو البريد الإلكتروني أو مكالمة فيديو. وإذا فضّلت اللقاء يمكنك حجز موعد في [مكتبنا في ترولهتان](office:trollhattan)، لكن التعاون لا يتطلب منك السفر إليه.",
+        text: "ليس لدينا مكتب في ستوكهولم، ولا نزور الشركات هناك. يقوم التعاون على أن تكون كل المستندات رقمية. تصوّر الإيصالات والفواتير أو ترفعها في البرنامج، وتصل كشوف الحساب إلكترونيًا، ونتولى [مسك الدفاتر (bokföring)](service:bookkeeping) في Fortnox أو في برنامج Boknova أو في النظام الذي تستخدمه حاليًا. وتطرح أسئلتك على هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد (Srf)، بالهاتف أو البريد الإلكتروني أو مكالمة فيديو. وإذا فضّلت اللقاء يمكنك حجز موعد في [مكتبنا في ترولهتان](office:trollhattan)، لكن التعاون لا يتطلب منك السفر إليه.",
       },
       {
         type: "heading",
@@ -342,9 +342,9 @@ export const stockholm: CityPage = {
         ar: "هل يمكن لمكتب محاسبة ليس له مكتب في ستوكهولم أن يخدم شركتي؟",
       },
       answer: {
-        sv: "Ja. Underlag, bokföring, momsdeklarationer och arbetsgivardeklarationer hanteras digitalt, och kontakten med Skatteverket och Bolagsverket sker via e-tjänster. Vi arbetar i Fortnox, i vårt eget program eller i ditt nuvarande system, och du pratar med Hadi per telefon, e-post eller video. Vill du träffas på plats bokar vi en tid på kontoret i Trollhättan.",
-        en: "Yes. Documents, bookkeeping, VAT returns and employer declarations are handled digitally, and dealings with Skatteverket and Bolagsverket go through e-services. We work in Fortnox, our own program or your current system, and you talk to Hadi by phone, e-mail or video. If you want to meet in person, we book a time at the Trollhättan office.",
-        ar: "نعم. تُدار المستندات ومسك الدفاتر وإقرارات ضريبة القيمة المضافة وإقرارات صاحب العمل إلكترونيًا، ويتم التعامل مع مصلحة الضرائب وهيئة تسجيل الشركات (Bolagsverket) عبر الخدمات الإلكترونية. نعمل في Fortnox أو برنامجنا أو نظامك الحالي، وتتحدث مع هادي بالهاتف أو البريد الإلكتروني أو الفيديو. وإذا أردت لقاءً شخصيًا نحدد موعدًا في مكتب ترولهتان.",
+        sv: "Ja. Underlag, bokföring, momsdeklarationer och arbetsgivardeklarationer hanteras digitalt, och kontakten med Skatteverket och Bolagsverket sker via e-tjänster. Vi arbetar i Fortnox, i Boknova eller i ditt nuvarande system, och du pratar med Hadi per telefon, e-post eller video. Vill du träffas på plats bokar vi en tid på kontoret i Trollhättan.",
+        en: "Yes. Documents, bookkeeping, VAT returns and employer declarations are handled digitally, and dealings with Skatteverket and Bolagsverket go through e-services. We work in Fortnox, Boknova or your current system, and you talk to Hadi by phone, e-mail or video. If you want to meet in person, we book a time at the Trollhättan office.",
+        ar: "نعم. تُدار المستندات ومسك الدفاتر وإقرارات ضريبة القيمة المضافة وإقرارات صاحب العمل إلكترونيًا، ويتم التعامل مع مصلحة الضرائب وهيئة تسجيل الشركات (Bolagsverket) عبر الخدمات الإلكترونية. نعمل في Fortnox أو برنامج Boknova أو نظامك الحالي، وتتحدث مع هادي بالهاتف أو البريد الإلكتروني أو الفيديو. وإذا أردت لقاءً شخصيًا نحدد موعدًا في مكتب ترولهتان.",
       },
     },
   ],

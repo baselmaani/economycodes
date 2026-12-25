@@ -1,8 +1,11 @@
 import type { StaticAppPathname } from "@/i18n/routing";
+import type { BoknovaPageKey } from "./boknova";
 import type { Localized } from "./types";
 
 /**
- * The Economy Codes accounting software section (/bokforingsprogram).
+ * The accounting software section (/bokforingsprogram): Boknova, from the
+ * sister company Boknova AB (formerly Economy Codes Faktura). Its own site is
+ * boknova.se; links there come from content/boknova.ts.
  *
  * Every product claim in content/software-*.ts was checked against the app's
  * code (economycodes-faktura). Features that are not live for customers
@@ -10,10 +13,9 @@ import type { Localized } from "./types";
  * out on purpose; see CLIENT-TODO.md before adding them.
  */
 
-/** The product's name: the company brand, with no name of its own. */
-export const SOFTWARE_NAME = "Economy Codes";
+export const SOFTWARE_NAME = "Boknova";
 
-export const APP_LOGIN_URL = "https://app.economycodes.com/";
+export const APP_LOGIN_URL = "https://app.boknova.se/";
 
 /** Contact form "service" value for a product-demo inquiry (lib/validation/contact.ts). */
 export const SOFTWARE_DEMO_INQUIRY = "bokforingsprogram-demo";
@@ -38,6 +40,8 @@ export interface SoftwarePageEntry {
    * production. Flip to "live" to publish.
    */
   status: "live" | "pending";
+  /** The page on boknova.se about the same thing. */
+  boknova: BoknovaPageKey;
   navLabel: Localized<string>;
   /** One line for nav menus and cross-links. */
   summary: Localized<string>;
@@ -48,6 +52,7 @@ export const softwarePages: Record<SoftwarePageKey, SoftwarePageEntry> = {
     key: "overview",
     route: "/bokforingsprogram",
     cmsKey: "bokforingsprogram",
+    boknova: "software",
     status: "live",
     navLabel: {
       sv: "Bokföringsprogram",
@@ -64,6 +69,7 @@ export const softwarePages: Record<SoftwarePageKey, SoftwarePageEntry> = {
     key: "fakturering",
     route: "/bokforingsprogram/fakturering",
     cmsKey: "bokforingsprogram-fakturering",
+    boknova: "fakturering",
     status: "live",
     navLabel: { sv: "Fakturering", en: "Invoicing", ar: "الفوترة" },
     summary: {
@@ -76,6 +82,7 @@ export const softwarePages: Record<SoftwarePageKey, SoftwarePageEntry> = {
     key: "bokforing",
     route: "/bokforingsprogram/bokforing",
     cmsKey: "bokforingsprogram-bokforing",
+    boknova: "bokforing",
     status: "live",
     navLabel: { sv: "Bokföring", en: "Bookkeeping", ar: "مسك الدفاتر" },
     summary: {
@@ -88,6 +95,7 @@ export const softwarePages: Record<SoftwarePageKey, SoftwarePageEntry> = {
     key: "lon",
     route: "/bokforingsprogram/lon",
     cmsKey: "bokforingsprogram-lon",
+    boknova: "lon",
     status: "live",
     navLabel: { sv: "Lön", en: "Payroll", ar: "الرواتب" },
     summary: {
@@ -100,6 +108,7 @@ export const softwarePages: Record<SoftwarePageKey, SoftwarePageEntry> = {
     key: "skatteverket",
     route: "/bokforingsprogram/integrationer/skatteverket",
     cmsKey: "bokforingsprogram-skatteverket",
+    boknova: "agi",
     status: "live",
     navLabel: {
       sv: "Arbetsgivardeklaration",
@@ -116,6 +125,7 @@ export const softwarePages: Record<SoftwarePageKey, SoftwarePageEntry> = {
     key: "aiMcp",
     route: "/bokforingsprogram/integrationer/ai-mcp",
     cmsKey: "bokforingsprogram-ai-mcp",
+    boknova: "ai",
     status: "live",
     navLabel: {
       sv: "AI-assistent (MCP)",

@@ -109,7 +109,7 @@ export const eskilstuna: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Ett samarbete med oss kräver ingen resa. Du fotograferar eller laddar upp underlagen i Fortnox, i vårt eget [bokföringsprogram](page:/bokforingsprogram) eller i programmet du redan har, och vi tar hand om bokföringen, avstämningarna och deklarationerna. Hadi Al Maani, auktoriserad redovisningskonsult och lönekonsult hos Srf konsulterna, är den du talar med, per telefon, e-post eller video. Vi har inget kontor i Eskilstuna; ett personligt möte bokar vi på [kontoret i Trollhättan](office:trollhattan) för den som vill.",
+        text: "Ett samarbete med oss kräver ingen resa. Du fotograferar eller laddar upp underlagen i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i programmet du redan har, och vi tar hand om bokföringen, avstämningarna och deklarationerna. Hadi Al Maani, auktoriserad redovisningskonsult och lönekonsult hos Srf konsulterna, är den du talar med, per telefon, e-post eller video. Vi har inget kontor i Eskilstuna; ett personligt möte bokar vi på [kontoret i Trollhättan](office:trollhattan) för den som vill.",
       },
       {
         type: "heading",
@@ -183,7 +183,7 @@ export const eskilstuna: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Working with us requires no travel. You photograph or upload your documents in Fortnox, in our own [accounting software](page:/bokforingsprogram) or in the program you already have, and we handle the bookkeeping, reconciliations and returns. Hadi Al Maani, an authorized accounting and payroll consultant with Srf konsulterna, is the person you talk to, by phone, e-mail or video. We have no office in Eskilstuna; for anyone who wants it, we book a personal meeting at [the Trollhättan office](office:trollhattan).",
+        text: "Working with us requires no travel. You photograph or upload your documents in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already have, and we handle the bookkeeping, reconciliations and returns. Hadi Al Maani, an authorized accounting and payroll consultant with Srf konsulterna, is the person you talk to, by phone, e-mail or video. We have no office in Eskilstuna; for anyone who wants it, we book a personal meeting at [the Trollhättan office](office:trollhattan).",
       },
       {
         type: "heading",
@@ -257,7 +257,7 @@ export const eskilstuna: CityPage = {
       },
       {
         type: "paragraph",
-        text: "التعامل معنا لا يتطلب السفر. تصوّر مستنداتك أو ترفعها في Fortnox أو في [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو في البرنامج الذي لديك، ونتولى نحن مسك الدفاتر والمطابقات والإقرارات. ويكون حديثك مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf konsulterna، بالهاتف أو البريد الإلكتروني أو الفيديو. ليس لدينا مكتب في إسكيلستونا، ولمن يرغب نحجز لقاءً شخصيًا في [مكتب ترولهتان](office:trollhattan).",
+        text: "التعامل معنا لا يتطلب السفر. تصوّر مستنداتك أو ترفعها في Fortnox أو في [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو في البرنامج الذي لديك، ونتولى نحن مسك الدفاتر والمطابقات والإقرارات. ويكون حديثك مع هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf konsulterna، بالهاتف أو البريد الإلكتروني أو الفيديو. ليس لدينا مكتب في إسكيلستونا، ولمن يرغب نحجز لقاءً شخصيًا في [مكتب ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",

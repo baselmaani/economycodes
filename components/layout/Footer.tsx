@@ -15,6 +15,7 @@ import { locationPages } from "@/content/location-pages";
 import { swedenHubSeo } from "@/content/sweden-hub";
 import { getLocationSlug } from "@/lib/routes";
 import { localeNames } from "@/i18n/locale-names";
+import { boknovaFooterLabel, getBoknovaUrl } from "@/content/boknova";
 import { footerLegalNav, footerNav } from "@/content/nav";
 import { Container } from "@/components/layout/Container";
 import { CookieSettingsButton } from "@/components/analytics/CookieSettingsButton";
@@ -69,6 +70,15 @@ export async function Footer({ locale }: { locale: AppLocale }) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href={getBoknovaUrl("home", locale)}
+                  rel="noopener"
+                  className={`${TAP} text-sm text-white/70 transition-colors hover:text-white`}
+                >
+                  {getLocalized(boknovaFooterLabel, locale)}
+                </a>
+              </li>
             </ul>
           </div>
 

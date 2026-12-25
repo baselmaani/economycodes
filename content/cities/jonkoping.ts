@@ -114,7 +114,7 @@ export const jonkoping: CityPage = {
       {
         type: "list",
         items: [
-          "Underlagen: kvitton, fakturor och kontoutdrag kommer in digitalt i Fortnox, i vårt eget [bokföringsprogram](page:/bokforingsprogram) eller i programmet du redan har.",
+          "Underlagen: kvitton, fakturor och kontoutdrag kommer in digitalt i Fortnox, i [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller i programmet du redan har.",
           "Kontakten: Hadi Al Maani, auktoriserad redovisningskonsult och lönekonsult genom Srf konsulterna, svarar på frågor per telefon, e-post eller video.",
           "Rapporteringen: vi förbereder momsdeklarationer, arbetsgivardeklarationer och inkomstdeklarationer, som lämnas elektroniskt till Skatteverket.",
           "Mötet: vill du ses personligen bokar vi en tid på [kontoret i Trollhättan](office:trollhattan).",
@@ -178,7 +178,7 @@ export const jonkoping: CityPage = {
       {
         type: "list",
         items: [
-          "Documents: receipts, invoices and bank statements come in digitally in Fortnox, in our own [accounting software](page:/bokforingsprogram) or in the program you already have.",
+          "Documents: receipts, invoices and bank statements come in digitally in Fortnox, in the [Boknova accounting software](page:/bokforingsprogram) or in the program you already have.",
           "Contact: Hadi Al Maani, an authorized accounting and payroll consultant through Srf konsulterna, answers questions by phone, e-mail or video.",
           "Reporting: we prepare VAT returns, employer declarations (AGI) and income tax returns, which are filed electronically with Skatteverket.",
           "Meeting: if you want to meet in person, we book a time at [the Trollhättan office](office:trollhattan).",
@@ -242,7 +242,7 @@ export const jonkoping: CityPage = {
       {
         type: "list",
         items: [
-          "المستندات: تصل الإيصالات والفواتير وكشوف الحساب رقميًا إلى Fortnox أو إلى [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو إلى البرنامج الذي لديك.",
+          "المستندات: تصل الإيصالات والفواتير وكشوف الحساب رقميًا إلى Fortnox أو إلى [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو إلى البرنامج الذي لديك.",
           "التواصل: يجيب هادي المعاني، مستشار المحاسبة ومستشار الرواتب المعتمد من Srf konsulterna، عن أسئلتك بالهاتف أو البريد الإلكتروني أو الفيديو.",
           "التقارير: نُعدّ إقرارات ضريبة القيمة المضافة (momsdeklaration) وإقرارات صاحب العمل (AGI) والإقرارات الضريبية (deklaration)، وتُقدَّم إلكترونيًا إلى مصلحة الضرائب (Skatteverket).",
           "اللقاء: إذا أردت لقاءً شخصيًا نحجز موعدًا في [مكتب ترولهتان](office:trollhattan).",

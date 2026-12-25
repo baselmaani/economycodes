@@ -1,6 +1,7 @@
 import type { AppLocale } from "@/i18n/routing";
-import { APP_LOGIN_URL, SOFTWARE_NAME } from "@/content/software";
-import { SOFTWARE_ID, orgRef } from "@/lib/structured-data/ids";
+import { BOKNOVA_URL, getBoknovaUrl } from "@/content/boknova";
+import { SOFTWARE_NAME } from "@/content/software";
+import { SOFTWARE_ID } from "@/lib/structured-data/ids";
 import {
   buildImageJsonLd,
   type JsonLdImage,
@@ -20,8 +21,8 @@ export function buildSoftwareRef(overviewUrl: string) {
 }
 
 /**
- * The Economy Codes accounting app: runs in the browser, published by the
- * site's Organization node. No `offers`: there is no public price list.
+ * Boknova: runs in the browser, published by the sister company Boknova AB
+ * under the @id its own site uses. No `offers`: there is no public price list.
  */
 export function buildSoftwareApplicationJsonLd({
   locale,
@@ -47,11 +48,15 @@ export function buildSoftwareApplicationJsonLd({
     inLanguage: locale,
     // Built for Swedish bookkeeping rules (BAS, SIE, Skatteverket files).
     countriesSupported: "SE",
-    publisher: orgRef,
-    provider: orgRef,
+    publisher: {
+      "@type": "Organization",
+      "@id": `${BOKNOVA_URL}/#organization`,
+      name: "Boknova AB",
+      url: BOKNOVA_URL,
+    },
     featureList: features,
     ...(screenshot && { screenshot: buildImageJsonLd(screenshot) }),
-    // The app itself, where customers sign in.
-    sameAs: APP_LOGIN_URL,
+    // The product's own site.
+    sameAs: getBoknovaUrl("home", locale),
   };
 }

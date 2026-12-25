@@ -1,7 +1,7 @@
 {
   "sv": {
-    "dashboard": {
-      "width": 2880,
+    "overview": {
+      "width": 2368,
       "height": 1800
     },
     "invoice-edit": {
@@ -50,8 +50,8 @@
     }
   },
   "en": {
-    "dashboard": {
-      "width": 2880,
+    "overview": {
+      "width": 2368,
       "height": 1800
     },
     "invoice-edit": {
@@ -100,8 +100,8 @@
     }
   },
   "ar": {
-    "dashboard": {
-      "width": 2880,
+    "overview": {
+      "width": 2368,
       "height": 1800
     },
     "invoice-edit": {

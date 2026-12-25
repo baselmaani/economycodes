@@ -73,7 +73,7 @@ export const homePage = definePage({
   label: "Home",
   group: "Pages",
   routeKey: "/",
-  updated: "2026-12-14",
+  updated: "2026-12-25",
   seo: {
     title: homeMeta.title,
     description: homeMeta.description,

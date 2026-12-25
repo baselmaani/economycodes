@@ -58,6 +58,32 @@ export const softwareCommon = {
     en: "Accounting software",
     ar: "برنامج المحاسبة",
   },
+  tryBoknova: {
+    sv: "Prova Boknova",
+    en: "Try Boknova",
+    ar: "جرّب Boknova",
+  },
+  /** Under the product name in the menus. */
+  madeBy: {
+    sv: "Från vårt systerbolag Boknova\u00a0AB",
+    en: "From our sister company Boknova\u00a0AB",
+    ar: "من شركتنا الشقيقة Boknova\u00a0AB",
+  },
+  visitBoknova: {
+    sv: "Till boknova.se",
+    en: "Go to boknova.se",
+    ar: "إلى boknova.se",
+  },
+  bandTitle: {
+    sv: "Läs mer på boknova.se",
+    en: "Read more on boknova.se",
+    ar: "اقرأ المزيد على boknova.se",
+  },
+  bandBody: {
+    sv: "Boknova utvecklas av vårt systerbolag Boknova AB. På boknova.se hittar du alla funktioner, guider och hjälpartiklar.",
+    en: "Boknova is developed by our sister company Boknova AB. On boknova.se you will find every feature, guides and help articles.",
+    ar: "تطوّر Boknova شركتنا الشقيقة Boknova AB. ستجد على boknova.se جميع الميزات والأدلة ومقالات المساعدة.",
+  },
   bookDemo: offerings.bokforingsprogram.cta,
   seeFeatures: {
     sv: "Se funktioner",
@@ -72,15 +98,15 @@ export const softwareCommon = {
     ar: "افتح لقطة الشاشة بالحجم الكامل",
   },
   demoData: {
-    sv: "Skärmbild från Economy Codes med exempeldata",
-    en: "Screenshot from Economy Codes with demo data",
-    ar: "لقطة شاشة من Economy Codes ببيانات تجريبية",
+    sv: "Skärmbild från Boknova med exempeldata",
+    en: "Screenshot from Boknova with demo data",
+    ar: "لقطة شاشة من Boknova ببيانات تجريبية",
   },
   exampleLabel: { sv: "Exempel", en: "Example", ar: "مثال" },
   relatedTitle: {
-    sv: "Mer om Economy Codes",
-    en: "More about Economy Codes",
-    ar: "المزيد عن Economy Codes",
+    sv: "Mer om Boknova",
+    en: "More about Boknova",
+    ar: "المزيد عن Boknova",
   },
   ctaTitle: {
     sv: "Vill du se hur det fungerar för ditt företag?",
@@ -111,9 +137,9 @@ export const softwareCommon = {
 
 /** Pre-filled message when a visitor comes from "Boka en demo". */
 export const softwareDemoMessage: Localized<string> = {
-  sv: "Hej! Jag vill boka en demo av bokföringsprogrammet Economy Codes. Mitt företag: ",
-  en: "Hi! I would like to book a demo of the Economy Codes accounting software. My company: ",
-  ar: "مرحبًا! أود حجز عرض توضيحي لبرنامج المحاسبة Economy Codes. شركتي: ",
+  sv: "Hej! Jag vill boka en demo av bokföringsprogrammet Boknova. Mitt företag: ",
+  en: "Hi! I would like to book a demo of the Boknova accounting software. My company: ",
+  ar: "مرحبًا! أود حجز عرض توضيحي لبرنامج المحاسبة Boknova. شركتي: ",
 };
 
 // ---------------------------------------------------------------------------
@@ -122,14 +148,14 @@ export const softwareDemoMessage: Localized<string> = {
 export const softwareOverview = {
   hero: {
     title: {
-      sv: "Bokföringsprogram för svenska företag",
-      en: "Accounting software for Swedish businesses",
-      ar: "برنامج محاسبة للشركات في السويد",
+      sv: "Boknova – bokföringsprogram för svenska företag",
+      en: "Boknova – accounting software for Swedish businesses",
+      ar: "Boknova – برنامج محاسبة للشركات في السويد",
     },
     lead: {
-      sv: "Skapa fakturor, följ upp betalningar och hantera bokföring och lön på ett ställe. Med Economy Codes får du överblick över företagets ekonomi och ser vad du behöver göra härnäst.",
-      en: "Create invoices, follow up payments and handle bookkeeping and payroll in one place. With Economy Codes you get an overview of your company's finances and see what you need to do next.",
-      ar: "أنشئ الفواتير وتابع المدفوعات وأدِر مسك الدفاتر والرواتب في مكان واحد. مع Economy Codes تحصل على نظرة شاملة على مالية شركتك وترى ما عليك فعله بعد ذلك.",
+      sv: "Skapa fakturor, följ upp betalningar och hantera bokföring och lön på ett ställe. Med Boknova får du överblick över företagets ekonomi och ser vad du behöver göra härnäst.",
+      en: "Create invoices, follow up payments and handle bookkeeping and payroll in one place. With Boknova you get an overview of your company's finances and see what you need to do next.",
+      ar: "أنشئ الفواتير وتابع المدفوعات وأدِر مسك الدفاتر والرواتب في مكان واحد. مع Boknova تحصل على نظرة شاملة على مالية شركتك وترى ما عليك فعله بعد ذلك.",
     },
   },
   walkthrough: {
@@ -194,22 +220,22 @@ export const softwareOverview = {
     paragraphs: {
       sv: [
         "När du har gjort ett jobb kan du skapa en faktura, skicka den till kunden och följa betalningen. När en leverantörsfaktura kommer in kan du registrera den och koppla underlaget till bokföringen. När det är dags för lön kan du förbereda lönebeskeden och se vad som ska betalas ut.",
-        "Economy Codes är byggt för svenska företag. Du kan anpassa fakturorna efter företaget, hantera moms och använda SIE-filer när du behöver flytta bokföringsdata. Har du anställda kan du också hantera underlaget till arbetsgivardeklarationen, beroende på vilka funktioner som är aktiverade för ditt företag.",
+        "Boknova kommer från vårt systerbolag Boknova AB och hette tidigare Economy Codes Faktura. Programmet är byggt för svenska företag. Du kan anpassa fakturorna efter företaget, hantera moms och använda SIE-filer när du behöver flytta bokföringsdata. Har du anställda kan du också hantera underlaget till arbetsgivardeklarationen, beroende på vilka funktioner som är aktiverade för ditt företag.",
       ],
       en: [
         "When you have finished a job, you can create an invoice, send it to the customer and follow the payment. When a supplier invoice comes in, you can register it and link the document to your books. When it is time for payroll, you can prepare the payslips and see what needs to be paid out.",
-        "Economy Codes is built for Swedish companies. You can adapt your invoices to your business, handle VAT and use SIE files when you need to move bookkeeping data. If you have employees, you can also handle the information for the employer declaration, depending on which features are enabled for your company.",
+        "Boknova comes from our sister company Boknova AB and was formerly called Economy Codes Faktura. It is built for Swedish companies. You can adapt your invoices to your business, handle VAT and use SIE files when you need to move bookkeeping data. If you have employees, you can also handle the information for the employer declaration, depending on which features are enabled for your company.",
       ],
       ar: [
         "بعد إنجاز العمل يمكنك إنشاء فاتورة وإرسالها إلى العميل ومتابعة الدفع. وعندما تصل فاتورة مورد يمكنك تسجيلها وربط المستند بالدفاتر. وعندما يحين موعد الرواتب يمكنك تجهيز قسائم الرواتب ومعرفة ما يجب دفعه.",
-        "صُمم Economy Codes للشركات السويدية. يمكنك تكييف الفواتير مع شركتك، وإدارة ضريبة القيمة المضافة، واستخدام ملفات SIE عندما تحتاج إلى نقل بيانات المحاسبة. وإذا كان لديك موظفون يمكنك أيضًا إعداد بيانات إقرار صاحب العمل، بحسب الميزات المفعّلة لشركتك.",
+        "يأتي Boknova من شركتنا الشقيقة Boknova AB، وكان اسمه سابقًا Economy Codes Faktura. صُمم البرنامج للشركات السويدية. يمكنك تكييف الفواتير مع شركتك، وإدارة ضريبة القيمة المضافة، واستخدام ملفات SIE عندما تحتاج إلى نقل بيانات المحاسبة. وإذا كان لديك موظفون يمكنك أيضًا إعداد بيانات إقرار صاحب العمل، بحسب الميزات المفعّلة لشركتك.",
       ],
     },
   },
   featuresTitle: {
-    sv: "Det här gör du i Economy Codes",
-    en: "What you do in Economy Codes",
-    ar: "ما يمكنك فعله في Economy Codes",
+    sv: "Det här gör du i Boknova",
+    en: "What you do in Boknova",
+    ar: "ما يمكنك فعله في Boknova",
   },
   featuresLead: {
     sv: "Varje del beskrivs utifrån ett vanligt arbetsmoment, med skärmbilder från programmet.",
@@ -341,9 +367,9 @@ export const softwareOverview = {
         ar: "هل أحتاج إلى تثبيت أي شيء؟",
       },
       answer: {
-        sv: "Nej. Economy Codes används i webbläsaren och du loggar in på app.economycodes.com.",
-        en: "No. Economy Codes runs in your web browser and you log in at app.economycodes.com.",
-        ar: "لا. يعمل Economy Codes في متصفح الويب وتسجّل الدخول عبر app.economycodes.com.",
+        sv: "Nej. Boknova används i webbläsaren och du loggar in på app.boknova.se.",
+        en: "No. Boknova runs in your web browser and you log in at app.boknova.se.",
+        ar: "لا. يعمل Boknova في متصفح الويب وتسجّل الدخول عبر app.boknova.se.",
       },
     },
     {
@@ -354,9 +380,9 @@ export const softwareOverview = {
         ar: "هل يمكنني نقل دفاتري من برنامجي الحالي؟",
       },
       answer: {
-        sv: "Ja, med en SIE 4-fil. Programmet läser in kontoplan, räkenskapsår och verifikationer och visar allt för granskning innan något bokförs. Ingående balanser kan läggas in när räkenskapsåret ännu saknar verifikationer. En fil får vara högst 10 MB och innehålla högst 500 verifikationer.",
-        en: "Yes, with an SIE 4 file. The software reads the chart of accounts, fiscal years and vouchers and shows everything for review before anything is booked. Opening balances can be added while the fiscal year has no vouchers yet. A file can be at most 10 MB with at most 500 vouchers.",
-        ar: "نعم، باستخدام ملف SIE 4. يقرأ البرنامج دليل الحسابات والسنوات المالية والقيود ويعرض كل شيء للمراجعة قبل تسجيل أي شيء. يمكن إدخال الأرصدة الافتتاحية ما دامت السنة المالية بلا قيود. الحد الأقصى للملف 10 ميغابايت و500 قيد.",
+        sv: "Ja, med en SIE 4-fil. Programmet läser in kontoplan, räkenskapsår och verifikationer och visar allt för granskning innan något bokförs. Ingående balanser kan läggas in när räkenskapsåret ännu saknar verifikationer. En fil får vara högst 10 MB.",
+        en: "Yes, with an SIE 4 file. The software reads the chart of accounts, fiscal years and vouchers and shows everything for review before anything is booked. Opening balances can be added while the fiscal year has no vouchers yet. A file can be at most 10 MB.",
+        ar: "نعم، باستخدام ملف SIE 4. يقرأ البرنامج دليل الحسابات والسنوات المالية والقيود ويعرض كل شيء للمراجعة قبل تسجيل أي شيء. يمكن إدخال الأرصدة الافتتاحية ما دامت السنة المالية بلا قيود. الحد الأقصى للملف 10 ميغابايت.",
       },
     },
     {
@@ -424,9 +450,9 @@ export const softwareIntegrations = {
     ar: "التكاملات والملفات",
   } satisfies Localized<string>,
   lead: {
-    sv: "Economy Codes flyttar uppgifter med standardformat: till Skatteverket, till revisorn och mellan bokföringsprogram. Filerna till Skatteverket laddar du ner och lämnar in själv i Skatteverkets e-tjänst.",
-    en: "Economy Codes moves information using standard formats: to Skatteverket, to your auditor and between accounting programs. You download the files for Skatteverket and submit them yourself in Skatteverket's e-service.",
-    ar: "ينقل Economy Codes البيانات بصيغ قياسية: إلى مصلحة الضرائب Skatteverket وإلى مدقق الحسابات وبين برامج المحاسبة. تنزّل الملفات الخاصة بمصلحة الضرائب وتقدّمها بنفسك في خدمتها الإلكترونية.",
+    sv: "Boknova flyttar uppgifter med standardformat: till Skatteverket, till revisorn och mellan bokföringsprogram. Filerna till Skatteverket laddar du ner och lämnar in själv i Skatteverkets e-tjänst.",
+    en: "Boknova moves information using standard formats: to Skatteverket, to your auditor and between accounting programs. You download the files for Skatteverket and submit them yourself in Skatteverket's e-service.",
+    ar: "ينقل Boknova البيانات بصيغ قياسية: إلى مصلحة الضرائب Skatteverket وإلى مدقق الحسابات وبين برامج المحاسبة. تنزّل الملفات الخاصة بمصلحة الضرائب وتقدّمها بنفسك في خدمتها الإلكترونية.",
   } satisfies Localized<string>,
   items: [
     {
@@ -516,9 +542,9 @@ export const softwareOrAccounting = {
     ar: "هل تفضّل أن يتولى شخص آخر مسك الدفاتر؟",
   } satisfies Localized<string>,
   body: {
-    sv: "Economy Codes AB är också en Srf-auktoriserad redovisningsbyrå. Då skickar du underlagen till oss och vi sköter bokföring, lön, moms, bokslut och deklaration.",
-    en: "Economy Codes AB is also an Srf-authorized accounting firm. You send us your documents and we handle bookkeeping, payroll, VAT, annual accounts and tax returns.",
-    ar: "Economy Codes AB هو أيضًا مكتب محاسبة معتمد من Srf. ترسل إلينا مستنداتك ونتولى مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية.",
+    sv: "Economy Codes AB är en Srf-auktoriserad redovisningsbyrå. Då skickar du underlagen till oss och vi sköter bokföring, lön, moms, bokslut och deklaration.",
+    en: "Economy Codes AB is an Srf-authorized accounting firm. You send us your documents and we handle bookkeeping, payroll, VAT, annual accounts and tax returns.",
+    ar: "Economy Codes AB هو مكتب محاسبة معتمد من Srf. ترسل إلينا مستنداتك ونتولى مسك الدفاتر والرواتب وضريبة القيمة المضافة والإغلاق السنوي والإقرارات الضريبية.",
   } satisfies Localized<string>,
   link: {
     sv: "Läs om redovisningstjänsterna",
@@ -620,7 +646,7 @@ const fakturering: SoftwareSubpageContent = {
           "في قائمة فواتير العملاء تصفّي حسب المسودة والمرسلة والمدفوعة والمتأخرة. ويُظهر عمود الاستحقاق موعد دفع كل فاتورة.",
         ],
       },
-      shot: "dashboard",
+      shot: "overview",
     },
     {
       id: "aterkommande",
@@ -924,30 +950,30 @@ const bokforing: SoftwareSubpageContent = {
       },
       paragraphs: {
         sv: [
-          "SIE är ett svenskt filformat som bokföringsprogram använder för att lämna över bokföring till varandra. Economy Codes läser och skapar SIE typ 4, som innehåller verifikationerna och inte bara saldon.",
+          "SIE är ett svenskt filformat som bokföringsprogram använder för att lämna över bokföring till varandra. Boknova läser och skapar SIE typ 4, som innehåller verifikationerna och inte bara saldon.",
         ],
         en: [
-          "SIE is a Swedish file format that accounting software uses to hand bookkeeping over to each other. Economy Codes reads and creates SIE type 4, which contains the vouchers and not only balances.",
+          "SIE is a Swedish file format that accounting software uses to hand bookkeeping over to each other. Boknova reads and creates SIE type 4, which contains the vouchers and not only balances.",
         ],
         ar: [
-          "SIE صيغة ملفات سويدية تستخدمها برامج المحاسبة لتبادل بيانات الدفاتر. يقرأ Economy Codes وينشئ ملفات SIE من النوع 4، وهي تتضمن القيود وليس الأرصدة فقط.",
+          "SIE صيغة ملفات سويدية تستخدمها برامج المحاسبة لتبادل بيانات الدفاتر. يقرأ Boknova وينشئ ملفات SIE من النوع 4، وهي تتضمن القيود وليس الأرصدة فقط.",
         ],
       },
       bullets: {
         sv: [
           "Från ditt tidigare program: välj SIE-filen, granska räkenskapsår, konton och verifikationer och bokför dem sedan i huvudboken. Konton och verifikationsserier som saknas skapas. Ingående balanser kan läggas in om året ännu saknar verifikationer.",
           "Till revisorn: ladda ner en SIE-fil för ett räkenskapsår. Den innehåller kontoplanen, ingående och utgående balanser, resultat och alla verifikationer, och projekt om du använder projektmodulen.",
-          "En fil som läses in får vara högst 10 MB med högst 500 verifikationer.",
+          "En fil som läses in får vara högst 10 MB.",
         ],
         en: [
           "From your previous software: choose the SIE file, review the fiscal year, accounts and vouchers, then commit them to the ledger. Missing accounts and voucher series are created. Opening balances can be added while the year has no vouchers.",
           "For your auditor: download an SIE file for a fiscal year. It contains the chart of accounts, opening and closing balances, results and every voucher, plus projects if you use the projects module.",
-          "An imported file can be at most 10 MB with at most 500 vouchers.",
+          "An imported file can be at most 10 MB.",
         ],
         ar: [
           "من برنامجك السابق: اختر ملف SIE وراجع السنة المالية والحسابات والقيود ثم رحّلها إلى دفتر الأستاذ. تُنشأ الحسابات وسلاسل القيود الناقصة. ويمكن إدخال الأرصدة الافتتاحية ما دامت السنة بلا قيود.",
           "لمدقق الحسابات: نزّل ملف SIE لسنة مالية. يتضمن دليل الحسابات والأرصدة الافتتاحية والختامية والنتائج وجميع القيود، والمشاريع إن كنت تستخدم وحدة المشاريع.",
-          "الحد الأقصى للملف المستورد 10 ميغابايت و500 قيد.",
+          "الحد الأقصى للملف المستورد 10 ميغابايت.",
         ],
       },
       shot: "sie",
@@ -1219,21 +1245,21 @@ const skatteverket: SoftwareSubpageContent = {
       ar: "التكامل مع Skatteverket",
     },
     title: {
-      sv: "Arbetsgivardeklaration med Economy Codes",
-      en: "Employer declarations with Economy Codes",
-      ar: "إقرار صاحب العمل مع Economy Codes",
+      sv: "Arbetsgivardeklaration med Boknova",
+      en: "Employer declarations with Boknova",
+      ar: "إقرار صاحب العمل مع Boknova",
     },
     lead: {
-      sv: "Förbered arbetsgivardeklarationen i Economy Codes och skicka den till Skatteverket. Den som har behörighet granskar och signerar sedan på Mina sidor hos Skatteverket.",
-      en: "Prepare the employer declaration in Economy Codes and send it to Skatteverket. Someone with authority then reviews and signs it on Skatteverket's Mina sidor.",
-      ar: "جهّز إقرار صاحب العمل في Economy Codes وأرسله إلى Skatteverket. ثم يراجعه الشخص المخوّل ويوقّعه في صفحتي لدى Skatteverket.",
+      sv: "Förbered arbetsgivardeklarationen i Boknova och skicka den till Skatteverket. Den som har behörighet granskar och signerar sedan på Mina sidor hos Skatteverket.",
+      en: "Prepare the employer declaration in Boknova and send it to Skatteverket. Someone with authority then reviews and signs it on Skatteverket's Mina sidor.",
+      ar: "جهّز إقرار صاحب العمل في Boknova وأرسله إلى Skatteverket. ثم يراجعه الشخص المخوّل ويوقّعه في صفحتي لدى Skatteverket.",
     },
   },
   workflow: {
     title: {
-      sv: "Förbered arbetsgivardeklarationen i Economy Codes",
-      en: "Prepare the employer declaration in Economy Codes",
-      ar: "جهّز إقرار صاحب العمل في Economy Codes",
+      sv: "Förbered arbetsgivardeklarationen i Boknova",
+      en: "Prepare the employer declaration in Boknova",
+      ar: "جهّز إقرار صاحب العمل في Boknova",
     },
     lead: {
       sv: "Deklarationen är inlämnad först när den har signerats på Mina sidor. Programmet visar status under hela vägen.",
@@ -1289,13 +1315,13 @@ const skatteverket: SoftwareSubpageContent = {
       },
       paragraphs: {
         sv: [
-          "För att Economy Codes ska kunna skicka deklarationen behöver företaget ge Economy Codes AB behörighet som registreringsombud eller deklarationsombud för arbetsgivardeklarationen under Ombud och behörigheter hos Skatteverket. Signeringen görs alltid av företaget självt på Mina sidor.",
+          "För att Boknova ska kunna skicka deklarationen behöver företaget ge Economy Codes AB behörighet som registreringsombud eller deklarationsombud för arbetsgivardeklarationen under Ombud och behörigheter hos Skatteverket. Signeringen görs alltid av företaget självt på Mina sidor.",
         ],
         en: [
-          "For Economy Codes to send the declaration, the company needs to give Economy Codes AB authority as a registration or declaration agent for the employer declaration under agents and authorisations at Skatteverket. Signing is always done by the company itself on Mina sidor.",
+          "For Boknova to send the declaration, the company needs to give Economy Codes AB authority as a registration or declaration agent for the employer declaration under agents and authorisations at Skatteverket. Signing is always done by the company itself on Mina sidor.",
         ],
         ar: [
-          "لكي يتمكن Economy Codes من إرسال الإقرار يجب أن تمنح الشركة Economy Codes AB صلاحية وكيل تسجيل أو وكيل إقرار لإقرار صاحب العمل ضمن الوكلاء والصلاحيات لدى Skatteverket. ويتم التوقيع دائمًا من الشركة نفسها في صفحتي.",
+          "لكي يتمكن Boknova من إرسال الإقرار يجب أن تمنح الشركة Economy Codes AB صلاحية وكيل تسجيل أو وكيل إقرار لإقرار صاحب العمل ضمن الوكلاء والصلاحيات لدى Skatteverket. ويتم التوقيع دائمًا من الشركة نفسها في صفحتي.",
         ],
       },
     },
@@ -1317,9 +1343,9 @@ const aiMcp: SoftwareSubpageContent = {
       ar: "اتصال الذكاء الاصطناعي عبر MCP",
     },
     title: {
-      sv: "Anslut din AI-assistent till Economy Codes",
-      en: "Connect your AI assistant to Economy Codes",
-      ar: "اربط مساعد الذكاء الاصطناعي بـ Economy Codes",
+      sv: "Anslut din AI-assistent till Boknova",
+      en: "Connect your AI assistant to Boknova",
+      ar: "اربط مساعد الذكاء الاصطناعي بـ Boknova",
     },
     lead: {
       sv: "”Vilka kundfakturor har förfallit den här månaden?” Med en AI-anslutning kan en kompatibel AI-assistent svara utifrån företagets egen bokföring, med den behörighet du väljer.",
@@ -1334,9 +1360,9 @@ const aiMcp: SoftwareSubpageContent = {
       ar: "كيف تربط مساعد ذكاء اصطناعي",
     },
     lead: {
-      sv: "MCP (Model Context Protocol) är kopplingen mellan Economy Codes och AI-assistenten. Du ansluter under Inställningar → AI-anslutningar.",
-      en: "MCP (Model Context Protocol) is the connection between Economy Codes and the AI assistant. You connect under Settings → AI connections.",
-      ar: "MCP (بروتوكول سياق النموذج) هو الاتصال بين Economy Codes ومساعد الذكاء الاصطناعي. تُجري الربط من الإعدادات ← اتصالات الذكاء الاصطناعي.",
+      sv: "MCP (Model Context Protocol) är kopplingen mellan Boknova och AI-assistenten. Du ansluter under Inställningar → AI-anslutningar.",
+      en: "MCP (Model Context Protocol) is the connection between Boknova and the AI assistant. You connect under Settings → AI connections.",
+      ar: "MCP (بروتوكول سياق النموذج) هو الاتصال بين Boknova ومساعد الذكاء الاصطناعي. تُجري الربط من الإعدادات ← اتصالات الذكاء الاصطناعي.",
     },
     steps: [
       {
@@ -1358,9 +1384,9 @@ const aiMcp: SoftwareSubpageContent = {
           ar: "سجّل الدخول واختر الصلاحية",
         },
         body: {
-          sv: "AI-appen öppnar Economy Codes. Där väljer du vilka företag appen får arbeta i och vad den får göra: Endast läsa, Läsa och registrera, Registrera och attestera, eller Allt, även stänga perioder. Klicka på ”Tillåt” eller ”Neka”.",
-          en: "The AI app opens Economy Codes. There you choose which companies the app may work in and what it may do: Read only, Read and register, Register and approve, or Everything, including closing. Click “Allow” or “Deny”.",
-          ar: "يفتح تطبيق الذكاء الاصطناعي Economy Codes. هناك تختار الشركات التي يمكن للتطبيق العمل فيها وما يمكنه فعله: قراءة فقط، أو قراءة وتسجيل، أو تسجيل واعتماد، أو كل شيء بما في ذلك الإقفال. ثم انقر على سماح أو رفض.",
+          sv: "AI-appen öppnar Boknova. Där väljer du vilka företag appen får arbeta i och vad den får göra: Endast läsa, Läsa och registrera, Registrera och attestera, eller Allt, även stänga perioder. Klicka på ”Tillåt” eller ”Neka”.",
+          en: "The AI app opens Boknova. There you choose which companies the app may work in and what it may do: Read only, Read and register, Register and approve, or Everything, including closing. Click “Allow” or “Deny”.",
+          ar: "يفتح تطبيق الذكاء الاصطناعي Boknova. هناك تختار الشركات التي يمكن للتطبيق العمل فيها وما يمكنه فعله: قراءة فقط، أو قراءة وتسجيل، أو تسجيل واعتماد، أو كل شيء بما في ذلك الإقفال. ثم انقر على سماح أو رفض.",
         },
       },
       {
@@ -1370,9 +1396,9 @@ const aiMcp: SoftwareSubpageContent = {
           ar: "اطرح سؤالك",
         },
         body: {
-          sv: "Fråga assistenten om fakturor, leverantörsfakturor, verifikationer, moms eller löner. Svaret bygger på uppgifterna i Economy Codes.",
-          en: "Ask the assistant about invoices, supplier invoices, vouchers, VAT or payroll. The answer is based on the data in Economy Codes.",
-          ar: "اسأل المساعد عن الفواتير أو فواتير الموردين أو القيود أو الضريبة أو الرواتب. وتستند الإجابة إلى البيانات في Economy Codes.",
+          sv: "Fråga assistenten om fakturor, leverantörsfakturor, verifikationer, moms eller löner. Svaret bygger på uppgifterna i Boknova.",
+          en: "Ask the assistant about invoices, supplier invoices, vouchers, VAT or payroll. The answer is based on the data in Boknova.",
+          ar: "اسأل المساعد عن الفواتير أو فواتير الموردين أو القيود أو الضريبة أو الرواتب. وتستند الإجابة إلى البيانات في Boknova.",
         },
       },
     ],

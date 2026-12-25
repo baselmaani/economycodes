@@ -11,6 +11,7 @@ import { getInquiryHref } from "@/lib/contact-links";
 import { servicesList } from "@/content/services";
 import { ACCOUNTING_GROUPS, groupServices } from "@/content/service-icons";
 import { business } from "@/content/business";
+import { getBoknovaUrl } from "@/content/boknova";
 import { primaryNav } from "@/content/nav";
 import { offerings } from "@/content/offerings";
 import { liveSoftwarePages } from "@/content/software";
@@ -84,13 +85,15 @@ export async function Header({ locale }: { locale: AppLocale }) {
   }));
   const accountingLabel = getLocalized(offerings.redovisning.navLabel, locale);
 
-  const softwareLinks: MobileSoftwareLink[] = liveSoftwarePages().map(
-    (page) => ({
+  // The overview page is each menu's "see all" link.
+  const softwareLinks: MobileSoftwareLink[] = liveSoftwarePages()
+    .filter((page) => page.key !== "overview")
+    .map((page) => ({
+      key: page.key,
       routeKey: page.route,
       label: getLocalized(page.navLabel, locale),
       summary: getLocalized(page.summary, locale),
-    }),
-  );
+    }));
   const softwareLabel = getLocalized(
     offerings.bokforingsprogram.navLabel,
     locale,
@@ -98,6 +101,11 @@ export async function Header({ locale }: { locale: AppLocale }) {
   const logInLabel = getLocalized(softwareCommon.logIn, locale);
   const demoLabel = getLocalized(softwareCommon.bookDemo, locale);
   const demoHref = getInquiryHref(locale, "demo");
+  const boknova = {
+    madeBy: getLocalized(softwareCommon.madeBy, locale),
+    tryLabel: getLocalized(softwareCommon.tryBoknova, locale),
+    href: getBoknovaUrl("home", locale),
+  };
 
   return (
     <HeaderScrollShell>
@@ -142,6 +150,12 @@ export async function Header({ locale }: { locale: AppLocale }) {
             }))}
             software={{
               label: softwareLabel,
+              whoDoesIt: getLocalized(
+                offerings.bokforingsprogram.whoDoesIt,
+                locale,
+              ),
+              allLabel: tNav("allSoftware"),
+              boknova,
               links: softwareLinks,
               demoLabel,
               demoHref,
@@ -176,6 +190,8 @@ export async function Header({ locale }: { locale: AppLocale }) {
               serviceGroups={mobileGroups}
               offeringMenus={mobileOfferings}
               softwareLinks={softwareLinks}
+              softwareHubLabel={tNav("allSoftware")}
+              boknova={boknova}
               logInLabel={logInLabel}
               accountingHubLabel={tNav("allAccounting")}
               demoLabel={demoLabel}

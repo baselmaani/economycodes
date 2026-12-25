@@ -98,7 +98,7 @@ export const amal: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Att anlita en byrå som saknar kontor i Åmål handlar mest om vanor. Du laddar upp underlagen när de uppstår, vi bokför och stämmer av, och vi går igenom med dig när moms och skatt ska betalas. Programmet väljer du: Fortnox, vårt [eget bokföringsprogram](page:/bokforingsprogram) eller det du redan har. När ett möte behövs ses vi på [kontoret i Mellerud](office:mellerud) på Backegatan 13C.",
+        text: "Att anlita en byrå som saknar kontor i Åmål handlar mest om vanor. Du laddar upp underlagen när de uppstår, vi bokför och stämmer av, och vi går igenom med dig när moms och skatt ska betalas. Programmet väljer du: Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller det du redan har. När ett möte behövs ses vi på [kontoret i Mellerud](office:mellerud) på Backegatan 13C.",
       },
       {
         type: "heading",
@@ -160,7 +160,7 @@ export const amal: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Working with a firm that has no office in Åmål is mostly a matter of habits. You upload documents as they come in, we record and reconcile them, and we go through with you when VAT and tax are due. You choose the program: Fortnox, our [own accounting software](page:/bokforingsprogram) or the one you already have. When a meeting is needed, we meet at [the Mellerud office](office:mellerud) on Backegatan 13C.",
+        text: "Working with a firm that has no office in Åmål is mostly a matter of habits. You upload documents as they come in, we record and reconcile them, and we go through with you when VAT and tax are due. You choose the program: Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or the one you already have. When a meeting is needed, we meet at [the Mellerud office](office:mellerud) on Backegatan 13C.",
       },
       {
         type: "heading",
@@ -222,7 +222,7 @@ export const amal: CityPage = {
       },
       {
         type: "paragraph",
-        text: "التعامل مع مكتب محاسبة (redovisningsbyrå) ليس له مكتب في أومول مسألة عادات في الغالب. ترفع المستندات عند صدورها، ونحن نسجلها ونطابقها، ونراجع معك مواعيد دفع ضريبة القيمة المضافة والضرائب. وأنت تختار البرنامج: Fortnox، أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو البرنامج الذي تستخدمه. وعندما يلزم لقاء نلتقي في [مكتب ميلرود](office:mellerud) في Backegatan 13C.",
+        text: "التعامل مع مكتب محاسبة (redovisningsbyrå) ليس له مكتب في أومول مسألة عادات في الغالب. ترفع المستندات عند صدورها، ونحن نسجلها ونطابقها، ونراجع معك مواعيد دفع ضريبة القيمة المضافة والضرائب. وأنت تختار البرنامج: Fortnox، أو [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو البرنامج الذي تستخدمه. وعندما يلزم لقاء نلتقي في [مكتب ميلرود](office:mellerud) في Backegatan 13C.",
       },
       {
         type: "heading",

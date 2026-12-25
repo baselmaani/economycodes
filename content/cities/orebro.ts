@@ -109,7 +109,7 @@ export const orebro: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Vi har inget kontor i Örebro och åker inte ut på besök. Samarbetet bygger i stället på att kvitton, leverantörsfakturor och kontoutdrag laddas upp i bokföringsprogrammet, som kan vara Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller det ni redan använder. Frågor tar vi per telefon, e-post eller videomöte med Hadi Al Maani, som är auktoriserad redovisningskonsult och lönekonsult genom Srf konsulterna. Den som vill gå igenom bokslutet vid ett bord kan boka tid på [kontoret i Trollhättan](office:trollhattan).",
+        text: "Vi har inget kontor i Örebro och åker inte ut på besök. Samarbetet bygger i stället på att kvitton, leverantörsfakturor och kontoutdrag laddas upp i bokföringsprogrammet, som kan vara Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller det ni redan använder. Frågor tar vi per telefon, e-post eller videomöte med Hadi Al Maani, som är auktoriserad redovisningskonsult och lönekonsult genom Srf konsulterna. Den som vill gå igenom bokslutet vid ett bord kan boka tid på [kontoret i Trollhättan](office:trollhattan).",
       },
       {
         type: "heading",
@@ -187,7 +187,7 @@ export const orebro: CityPage = {
       },
       {
         type: "paragraph",
-        text: "We have no office in Örebro and do not make site visits. Instead, receipts, supplier invoices and bank statements are uploaded to the accounting program, which can be Fortnox, our own [accounting software](page:/bokforingsprogram) or the one you already use. Questions go by phone, e-mail or video call to Hadi Al Maani, an authorized accounting and payroll consultant through Srf konsulterna. If you want to go through the year-end accounts across a table, you can book a time at [the Trollhättan office](office:trollhattan).",
+        text: "We have no office in Örebro and do not make site visits. Instead, receipts, supplier invoices and bank statements are uploaded to the accounting program, which can be Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or the one you already use. Questions go by phone, e-mail or video call to Hadi Al Maani, an authorized accounting and payroll consultant through Srf konsulterna. If you want to go through the year-end accounts across a table, you can book a time at [the Trollhättan office](office:trollhattan).",
       },
       {
         type: "heading",
@@ -261,7 +261,7 @@ export const orebro: CityPage = {
       },
       {
         type: "paragraph",
-        text: "ليس لدينا مكتب في أوريبرو، ولا نقوم بزيارات ميدانية. بدلًا من ذلك تُرفع الإيصالات وفواتير الموردين وكشوف الحساب إلى برنامج المحاسبة، سواء كان Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو البرنامج الذي تستخدمه الآن. وتوجّه أسئلتك بالهاتف أو البريد الإلكتروني أو مكالمة الفيديو إلى هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf konsulterna. وإذا أردت مراجعة الحسابات الختامية (bokslut) وجهًا لوجه، يمكنك حجز موعد في [مكتب ترولهتان](office:trollhattan).",
+        text: "ليس لدينا مكتب في أوريبرو، ولا نقوم بزيارات ميدانية. بدلًا من ذلك تُرفع الإيصالات وفواتير الموردين وكشوف الحساب إلى برنامج المحاسبة، سواء كان Fortnox أو [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو البرنامج الذي تستخدمه الآن. وتوجّه أسئلتك بالهاتف أو البريد الإلكتروني أو مكالمة الفيديو إلى هادي المعاني، مستشار المحاسبة المعتمد ومستشار الرواتب المعتمد من Srf konsulterna. وإذا أردت مراجعة الحسابات الختامية (bokslut) وجهًا لوجه، يمكنك حجز موعد في [مكتب ترولهتان](office:trollhattan).",
       },
       {
         type: "heading",

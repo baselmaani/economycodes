@@ -95,9 +95,9 @@ export const offerings: Record<OfferingKey, Offering> = {
       ar: "تتولى مسك دفاترك بنفسك",
     },
     summary: {
-      sv: "Fakturering, bokföring och lön på ett ställe i vårt eget program för svenska småföretag.",
-      en: "Invoicing, bookkeeping and payroll in one place, in our own software for Swedish small businesses.",
-      ar: "الفوترة ومسك الدفاتر والرواتب في مكان واحد، في برنامجنا الخاص للشركات السويدية الصغيرة.",
+      sv: "Fakturering, bokföring och lön på ett ställe i Boknova, programmet från vårt systerbolag.",
+      en: "Invoicing, bookkeeping and payroll in one place in Boknova, the software from our sister company.",
+      ar: "الفوترة ومسك الدفاتر والرواتب في مكان واحد مع Boknova، البرنامج من شركتنا الشقيقة.",
     },
     cta: { sv: "Boka en demo", en: "Book a demo", ar: "احجز عرضًا توضيحيًا" },
     inquiry: "demo",

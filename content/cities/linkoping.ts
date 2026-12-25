@@ -109,7 +109,7 @@ export const linkoping: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Att vi saknar kontor i Linköping gör inte arbetet krångligare, bara digitalt. Du ger oss tillgång till det program företaget använder, Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller ett annat, och lägger in kvitton och fakturor där. Vi bokför, stämmer av och hör av oss när ett underlag saknas. Hadi Al Maani, auktoriserad redovisningskonsult, svarar på frågor per telefon, e-post eller video. Vill du hellre sitta i samma rum tar vi emot på [kontoret i Trollhättan](office:trollhattan), men en sådan resa behövs sällan för själva bokföringen.",
+        text: "Att vi saknar kontor i Linköping gör inte arbetet krångligare, bara digitalt. Du ger oss tillgång till det program företaget använder, Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller ett annat, och lägger in kvitton och fakturor där. Vi bokför, stämmer av och hör av oss när ett underlag saknas. Hadi Al Maani, auktoriserad redovisningskonsult, svarar på frågor per telefon, e-post eller video. Vill du hellre sitta i samma rum tar vi emot på [kontoret i Trollhättan](office:trollhattan), men en sådan resa behövs sällan för själva bokföringen.",
       },
       {
         type: "heading",
@@ -159,7 +159,7 @@ export const linkoping: CityPage = {
       },
       {
         type: "paragraph",
-        text: "Having no office in Linköping doesn't make the work harder, just digital. You give us access to the program your business uses, whether Fortnox, our own [accounting software](page:/bokforingsprogram) or another one, and add receipts and invoices there. We do the bookkeeping, reconcile the accounts and get in touch when a document is missing. Hadi Al Maani, an authorized accounting consultant, answers your questions by phone, e-mail or video. If you prefer to sit in the same room, we see you at [the Trollhättan office](office:trollhattan), though the bookkeeping itself rarely needs the trip.",
+        text: "Having no office in Linköping doesn't make the work harder, just digital. You give us access to the program your business uses, whether Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or another one, and add receipts and invoices there. We do the bookkeeping, reconcile the accounts and get in touch when a document is missing. Hadi Al Maani, an authorized accounting consultant, answers your questions by phone, e-mail or video. If you prefer to sit in the same room, we see you at [the Trollhättan office](office:trollhattan), though the bookkeeping itself rarely needs the trip.",
       },
       {
         type: "heading",
@@ -209,7 +209,7 @@ export const linkoping: CityPage = {
       },
       {
         type: "paragraph",
-        text: "عدم وجود مكتب لنا في لينشوبينغ لا يجعل العمل أصعب، بل رقميًا فقط. تمنحنا صلاحية الدخول إلى البرنامج الذي تستخدمه شركتك، سواء Fortnox أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram) أو غيرهما، وتضيف فيه الإيصالات والفواتير. نقوم بمسك الدفاتر والمطابقة، ونتواصل معك عندما ينقص مستند. ويجيب هادي المعاني، مستشار المحاسبة المعتمد، عن أسئلتك عبر الهاتف أو البريد الإلكتروني أو الفيديو. وإذا فضّلت الجلوس وجهًا لوجه نستقبلك في [مكتب ترولهتان](office:trollhattan)، مع أن مسك الدفاتر نفسه نادرًا ما يتطلب هذه الرحلة.",
+        text: "عدم وجود مكتب لنا في لينشوبينغ لا يجعل العمل أصعب، بل رقميًا فقط. تمنحنا صلاحية الدخول إلى البرنامج الذي تستخدمه شركتك، سواء Fortnox أو [برنامج المحاسبة Boknova](page:/bokforingsprogram) أو غيرهما، وتضيف فيه الإيصالات والفواتير. نقوم بمسك الدفاتر والمطابقة، ونتواصل معك عندما ينقص مستند. ويجيب هادي المعاني، مستشار المحاسبة المعتمد، عن أسئلتك عبر الهاتف أو البريد الإلكتروني أو الفيديو. وإذا فضّلت الجلوس وجهًا لوجه نستقبلك في [مكتب ترولهتان](office:trollhattan)، مع أن مسك الدفاتر نفسه نادرًا ما يتطلب هذه الرحلة.",
       },
       {
         type: "heading",

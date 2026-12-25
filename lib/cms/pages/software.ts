@@ -40,9 +40,9 @@ const seo: Record<
 > = {
   overview: {
     title: {
-      sv: "Bokföringsprogram för småföretag | Economy Codes",
-      en: "Accounting software for small businesses | Economy Codes",
-      ar: "برنامج محاسبة للشركات الصغيرة | Economy Codes",
+      sv: "Boknova – bokföringsprogram för småföretag",
+      en: "Boknova – accounting software for small businesses",
+      ar: "Boknova – برنامج محاسبة للشركات الصغيرة",
     },
     absoluteTitle: true,
     description: {
@@ -58,9 +58,9 @@ const seo: Record<
       ar: "برنامج فوترة للشركات الصغيرة",
     },
     description: {
-      sv: "Skapa och skicka fakturor, se vad som är obetalt eller förfallet och använd återkommande fakturor, OCR, betal-QR och ROT/RUT i Economy Codes.",
-      en: "Create and send invoices, see what is unpaid or overdue, and use recurring invoices, OCR, payment QR codes and ROT/RUT in Economy Codes.",
-      ar: "أنشئ الفواتير وأرسلها، واعرف ما لم يُدفع أو تأخر، واستخدم الفواتير المتكررة وOCR ورموز الدفع QR وROT/RUT في Economy Codes.",
+      sv: "Skapa och skicka fakturor, se vad som är obetalt eller förfallet och använd återkommande fakturor, OCR, betal-QR och ROT/RUT i Boknova.",
+      en: "Create and send invoices, see what is unpaid or overdue, and use recurring invoices, OCR, payment QR codes and ROT/RUT in Boknova.",
+      ar: "أنشئ الفواتير وأرسلها، واعرف ما لم يُدفع أو تأخر، واستخدم الفواتير المتكررة وOCR ورموز الدفع QR وROT/RUT في Boknova.",
     },
   },
   bokforing: {
@@ -71,9 +71,9 @@ const seo: Record<
       ar: "برنامج مسك الدفاتر للشركات الصغيرة",
     },
     description: {
-      sv: "Bokför verifikationer med kvitton som underlag, registrera leverantörsfakturor, redovisa moms och flytta bokföring med SIE 4 i Economy Codes.",
-      en: "Book vouchers with receipts attached, register supplier invoices, report VAT and move your books with SIE 4 in Economy Codes.",
-      ar: "سجّل القيود مع إرفاق الإيصالات، وسجّل فواتير الموردين، وصرّح بالضريبة، وانقل دفاترك عبر SIE 4 في Economy Codes.",
+      sv: "Bokför verifikationer med kvitton som underlag, registrera leverantörsfakturor, redovisa moms och flytta bokföring med SIE 4 i Boknova.",
+      en: "Book vouchers with receipts attached, register supplier invoices, report VAT and move your books with SIE 4 in Boknova.",
+      ar: "سجّل القيود مع إرفاق الإيصالات، وسجّل فواتير الموردين، وصرّح بالضريبة، وانقل دفاترك عبر SIE 4 في Boknova.",
     },
   },
   lon: {
@@ -83,30 +83,30 @@ const seo: Record<
       ar: "برنامج رواتب للشركات الصغيرة – قسائم الرواتب",
     },
     description: {
-      sv: "Skapa lönebesked med skatt enligt skattetabell, godkänn och skicka dem per e-post eller post, och betala och bokför lönerna i Economy Codes.",
-      en: "Create payslips with tax from the tax tables, approve and send them by e-mail or post, then pay and book salaries in Economy Codes.",
-      ar: "أنشئ قسائم الرواتب بالضريبة وفق الجداول، واعتمدها وأرسلها بالبريد الإلكتروني أو العادي، ثم ادفع الرواتب وقيّدها في Economy Codes.",
+      sv: "Skapa lönebesked med skatt enligt skattetabell, godkänn och skicka dem per e-post eller post, och betala och bokför lönerna i Boknova.",
+      en: "Create payslips with tax from the tax tables, approve and send them by e-mail or post, then pay and book salaries in Boknova.",
+      ar: "أنشئ قسائم الرواتب بالضريبة وفق الجداول، واعتمدها وأرسلها بالبريد الإلكتروني أو العادي، ثم ادفع الرواتب وقيّدها في Boknova.",
     },
   },
   skatteverket: {
     title: {
-      sv: "Arbetsgivardeklaration med Economy Codes",
-      en: "Employer declarations with Economy Codes",
-      ar: "إقرار صاحب العمل مع Economy Codes",
+      sv: "Arbetsgivardeklaration med Boknova",
+      en: "Employer declarations with Boknova",
+      ar: "إقرار صاحب العمل مع Boknova",
     },
     // Already names the brand, so skip the " | Economy Codes" template.
     absoluteTitle: true,
     description: {
-      sv: "Förbered arbetsgivardeklarationen i Economy Codes, skicka den till Skatteverket och signera på Mina sidor.",
-      en: "Prepare the employer declaration in Economy Codes, send it to Skatteverket and sign it on Mina sidor.",
-      ar: "جهّز إقرار صاحب العمل في Economy Codes وأرسله إلى Skatteverket ووقّعه في صفحتي.",
+      sv: "Förbered arbetsgivardeklarationen i Boknova, skicka den till Skatteverket och signera på Mina sidor.",
+      en: "Prepare the employer declaration in Boknova, send it to Skatteverket and sign it on Mina sidor.",
+      ar: "جهّز إقرار صاحب العمل في Boknova وأرسله إلى Skatteverket ووقّعه في صفحتي.",
     },
   },
   aiMcp: {
     title: {
-      sv: "Anslut din AI-assistent till Economy Codes",
-      en: "Connect your AI assistant to Economy Codes",
-      ar: "اربط مساعد الذكاء الاصطناعي بـ Economy Codes",
+      sv: "Anslut din AI-assistent till Boknova",
+      en: "Connect your AI assistant to Boknova",
+      ar: "اربط مساعد الذكاء الاصطناعي بـ Boknova",
     },
     // Already names the brand, so skip the " | Economy Codes" template.
     absoluteTitle: true,
@@ -179,6 +179,7 @@ const overviewDef = definePage({
   label: labels.overview,
   group: "Pages",
   routeKey: softwarePages.overview.route,
+  updated: "2026-12-25",
   seo: seo.overview,
   sections: [
     heroSection,
@@ -360,6 +361,7 @@ function subpageDef(key: SubpageKey): PageDef {
     label: labels[key],
     group: "Pages",
     routeKey: entry.route,
+    updated: "2026-12-25",
     seo: seo[key],
     sections: [
       heroSection,

@@ -28,9 +28,9 @@ export const heroContent = {
     ar: "مكتب محاسبة معتمد في السويد – مسك الدفاتر والرواتب والإغلاق السنوي للشركات الصغيرة",
   } satisfies Localized<string>,
   subtitle: {
-    sv: "Economy Codes AB är en auktoriserad redovisningsbyrå. Låt oss sköta bokföringen åt dig, gör den själv i vårt eget bokföringsprogram eller få hjälp att nå fler kunder online – på svenska, engelska och arabiska.",
-    en: "Economy Codes AB is an authorized accounting firm. Let us handle your bookkeeping, do it yourself in our own accounting software, or get help reaching more customers online – in Swedish, English and Arabic.",
-    ar: "Economy Codes AB مكتب محاسبة معتمد. دعنا نتولى مسك دفاترك، أو تولَّه بنفسك في برنامج المحاسبة الخاص بنا، أو احصل على مساعدة للوصول إلى عملاء أكثر عبر الإنترنت – بالسويدية والإنجليزية والعربية.",
+    sv: "Economy Codes AB är en auktoriserad redovisningsbyrå. Låt oss sköta bokföringen åt dig, gör den själv i bokföringsprogrammet Boknova eller få hjälp att nå fler kunder online – på svenska, engelska och arabiska.",
+    en: "Economy Codes AB is an authorized accounting firm. Let us handle your bookkeeping, do it yourself in the Boknova accounting software, or get help reaching more customers online – in Swedish, English and Arabic.",
+    ar: "Economy Codes AB مكتب محاسبة معتمد. دعنا نتولى مسك دفاترك، أو تولَّه بنفسك في برنامج المحاسبة Boknova، أو احصل على مساعدة للوصول إلى عملاء أكثر عبر الإنترنت – بالسويدية والإنجليزية والعربية.",
   } satisfies Localized<string>,
   imageAlt: {
     sv: "Economy Codes, redovisning och företagsrådgivning",
@@ -394,14 +394,14 @@ export const homeSoftware = {
     ar: "برنامج المحاسبة",
   } satisfies Localized<string>,
   title: {
-    sv: "Sköt fakturering, bokföring och lön i Economy Codes",
-    en: "Handle invoicing, bookkeeping and payroll in Economy Codes",
-    ar: "أدِر الفوترة ومسك الدفاتر والرواتب في Economy Codes",
+    sv: "Sköt fakturering, bokföring och lön i Boknova",
+    en: "Handle invoicing, bookkeeping and payroll in Boknova",
+    ar: "أدِر الفوترة ومسك الدفاتر والرواتب في Boknova",
   } satisfies Localized<string>,
   lead: {
-    sv: "Vårt eget bokföringsprogram för svenska småföretag. Skicka fakturor och följ betalningarna, bokför med kvitton som underlag, redovisa moms, flytta bokföring med SIE och skapa lönebesked.",
-    en: "Our own accounting software for Swedish small businesses. Send invoices and follow payments, book with receipts attached, report VAT, move your books with SIE and create payslips.",
-    ar: "برنامج المحاسبة الخاص بنا للشركات السويدية الصغيرة. أرسل الفواتير وتابع المدفوعات، وسجّل القيود مع إرفاق الإيصالات، وصرّح بالضريبة، وانقل دفاترك عبر SIE، وأنشئ قسائم الرواتب.",
+    sv: "Boknova är bokföringsprogrammet från vårt systerbolag Boknova AB, byggt för svenska småföretag. Skicka fakturor och följ betalningarna, bokför med kvitton som underlag, redovisa moms, flytta bokföring med SIE och skapa lönebesked.",
+    en: "Boknova is the accounting software from our sister company Boknova AB, built for Swedish small businesses. Send invoices and follow payments, book with receipts attached, report VAT, move your books with SIE and create payslips.",
+    ar: "Boknova هو برنامج المحاسبة من شركتنا الشقيقة Boknova AB، ومصمم للشركات السويدية الصغيرة. أرسل الفواتير وتابع المدفوعات، وسجّل القيود مع إرفاق الإيصالات، وصرّح بالضريبة، وانقل دفاترك عبر SIE، وأنشئ قسائم الرواتب.",
   } satisfies Localized<string>,
   cta: {
     sv: "Läs mer om bokföringsprogrammet",

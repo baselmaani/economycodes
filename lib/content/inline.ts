@@ -11,6 +11,7 @@
  *   term:f-skatt              a glossary entry on /ordlista
  *   article:accounting-in-sweden-guide   an article, by id
  *   contact / contact:payroll the contact form, optionally with a topic
+ *   boknova:lon               a page on boknova.se, by key (content/boknova.ts)
  *   https://…                 an outside page (official sources)
  *
  * Pure and dependency-free: used on the server, in llms-full.txt and in the

@@ -105,7 +105,7 @@ export const alingsas: CityPage = {
       {
         type: "list",
         items: [
-          "Vi går igenom företagsform, momsperiod, eventuella anställda och vilket program du använder: Fortnox, vårt eget [bokföringsprogram](page:/bokforingsprogram) eller ett annat.",
+          "Vi går igenom företagsform, momsperiod, eventuella anställda och vilket program du använder: Fortnox, [bokföringsprogrammet Boknova](page:/bokforingsprogram) eller ett annat.",
           "Du skickar kvitton, fakturor och kontoutdrag digitalt, och vi sköter den [löpande bokföringen](service:bookkeeping) och avstämningarna.",
           "Vi tar fram underlagen till moms- och arbetsgivardeklarationerna och går igenom dem med dig innan de lämnas.",
           "Vid årets slut gör vi bokslutet och deklarationen. Vill du gå igenom resultatet på plats ses vi på [kontoret i Trollhättan](office:trollhattan).",
@@ -160,7 +160,7 @@ export const alingsas: CityPage = {
       {
         type: "list",
         items: [
-          "We go through your company form, VAT period, any employees and the program you use: Fortnox, our own [accounting software](page:/bokforingsprogram) or another.",
+          "We go through your company form, VAT period, any employees and the program you use: Fortnox, the [Boknova accounting software](page:/bokforingsprogram) or another.",
           "You send receipts, invoices and bank statements digitally, and we handle the [ongoing bookkeeping](service:bookkeeping) and reconciliations.",
           "We prepare the figures for the VAT and employer declarations and go through them with you before they are filed.",
           "At year-end we do the annual accounts and the tax return. If you want to go through the result in person, we meet at [the Trollhättan office](office:trollhattan).",
@@ -215,7 +215,7 @@ export const alingsas: CityPage = {
       {
         type: "list",
         items: [
-          "نراجع شكل الشركة وفترة ضريبة القيمة المضافة والموظفين إن وُجدوا والبرنامج الذي تستخدمه: Fortnox، أو [برنامج المحاسبة الخاص بنا](page:/bokforingsprogram)، أو غيره.",
+          "نراجع شكل الشركة وفترة ضريبة القيمة المضافة والموظفين إن وُجدوا والبرنامج الذي تستخدمه: Fortnox، أو [برنامج المحاسبة Boknova](page:/bokforingsprogram)، أو غيره.",
           "ترسل الإيصالات والفواتير وكشوف الحساب رقميًا، ونتولى [مسك الدفاتر المستمر](service:bookkeeping) والمطابقات.",
           "نُعدّ بيانات إقرار ضريبة القيمة المضافة (momsdeklaration) وإقرار صاحب العمل (AGI)، ونراجعها معك قبل تقديمها.",
           "في نهاية السنة نُعدّ الحسابات الختامية (bokslut) والإقرار الضريبي. وإذا أردت مناقشة النتيجة شخصيًا نلتقي في [مكتب ترولهتان](office:trollhattan).",
