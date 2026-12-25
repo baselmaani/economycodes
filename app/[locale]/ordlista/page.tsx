@@ -10,6 +10,7 @@ import { getPageContent, getPublishedArticles } from "@/lib/cms/content";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { linkedPageUrls } from "@/lib/structured-data/linked-pages";
 import { buildGlossaryJsonLd } from "@/lib/structured-data/glossary";
+import { SHOW_SOURCES } from "@/content/display";
 import { sortedGlossaryTerms, type GlossaryTerm } from "@/content/glossary";
 import { accountingSections } from "@/content/accounting";
 import { offerings } from "@/content/offerings";
@@ -171,7 +172,7 @@ export default async function GlossaryPage({
                         links={links}
                       />
                     </p>
-                    {term.source ? (
+                    {SHOW_SOURCES && term.source ? (
                       <p className="text-muted-foreground mt-1 text-xs">
                         {getLocalized(SOURCE_LABEL, locale)}:{" "}
                         <a

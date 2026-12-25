@@ -1,4 +1,5 @@
 import type { AppLocale } from "@/i18n/routing";
+import { SHOW_SOURCES } from "@/content/display";
 import type { ArticleMeta } from "@/content/articles/types";
 import type { ContentBlock, PersonProfile } from "@/content/types";
 import { getLocalized } from "@/lib/i18n-content";
@@ -109,13 +110,14 @@ export function buildArticleJsonLd({
       url: authorUrl,
     },
     publisher: orgRef,
-    // The sources listed under the article text.
-    ...(article.sources?.length && {
-      citation: article.sources.map((source) => ({
-        "@type": "WebPage",
-        name: source.label,
-        url: source.url,
-      })),
-    }),
+    // Only while the article lists them under its text.
+    ...(SHOW_SOURCES &&
+      article.sources?.length && {
+        citation: article.sources.map((source) => ({
+          "@type": "WebPage",
+          name: source.label,
+          url: source.url,
+        })),
+      }),
   };
 }

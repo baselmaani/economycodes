@@ -3,6 +3,7 @@ import { ExternalLink, MapPin } from "@/components/icons/lucide";
 
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { SHOW_SOURCES } from "@/content/display";
 import type { CityPage } from "@/content/city-pages";
 import { accountingHero } from "@/content/accounting";
 import { counties } from "@/content/municipalities";
@@ -207,15 +208,18 @@ export async function CityLandingPage({
             {page.localFacts.map((fact) => (
               <li key={fact.source.url + getLocalized(fact.text, "sv")}>
                 <p>{getLocalized(fact.text, locale)}</p>
-                <a
-                  href={fact.source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  lang="sv"
-                  className="text-muted-foreground inline-flex min-h-11 items-center gap-1.5 text-sm underline underline-offset-2"
-                >
-                  <span lang={locale}>{t("source")}:</span> {fact.source.label}
-                </a>
+                {SHOW_SOURCES ? (
+                  <a
+                    href={fact.source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    lang="sv"
+                    className="text-muted-foreground inline-flex min-h-11 items-center gap-1.5 text-sm underline underline-offset-2"
+                  >
+                    <span lang={locale}>{t("source")}:</span>{" "}
+                    {fact.source.label}
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>

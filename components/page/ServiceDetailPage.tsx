@@ -47,6 +47,7 @@ import {
   ServicePortrait,
 } from "@/components/page/ServiceHeroVisual";
 import { TableOfContents } from "@/components/page/TableOfContents";
+import { SHOW_SOURCES } from "@/content/display";
 import {
   getServiceGroup,
   getServiceIcon,
@@ -347,7 +348,7 @@ export async function ServiceDetailPage({
                 return null;
               })}
             </section>
-            {service.sources?.length ? (
+            {SHOW_SOURCES && service.sources?.length ? (
               <section className="mt-10">
                 <h2 className="text-xl font-semibold">{s("sourcesTitle")}</h2>
                 <ul className="mt-2 flex flex-col">

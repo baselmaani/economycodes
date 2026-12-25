@@ -1,3 +1,4 @@
+import { SHOW_SOURCES } from "@/content/display";
 import type { Faq } from "@/content/types";
 import { blocksToMarkdown } from "@/lib/content/markdown";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -76,7 +77,9 @@ function serviceSection(
     ...faqsToMarkdown(getFaqsForService(faqs, service.key), locale),
     ...bulletList(
       "Sources",
-      (service.sources ?? []).map(({ label, url }) => `[${label}](${url})`),
+      (SHOW_SOURCES ? (service.sources ?? []) : []).map(
+        ({ label, url }) => `[${label}](${url})`,
+      ),
     ),
     `Last reviewed: ${service.lastReviewed}`,
   ].join("\n\n");

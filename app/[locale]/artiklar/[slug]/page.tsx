@@ -1,3 +1,4 @@
+import { SHOW_SOURCES } from "@/content/display";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -148,7 +149,7 @@ export default async function ArticlePage({
     getFaqsByIds(article.faqIds ?? []),
     Promise.all(getRelatedServicesForArticle(article).map(getServiceContent)),
   ]);
-  const sources = article.sources ?? [];
+  const sources = SHOW_SOURCES ? (article.sources ?? []) : [];
   const links = { locale, articles: await getPublishedArticles() };
 
   return (

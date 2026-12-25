@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { SHOW_SOURCES } from "@/content/display";
 import { articles } from "@/content/articles/meta";
 import { business } from "@/content/business";
 import { locations } from "@/content/locations";
@@ -159,8 +160,10 @@ describe("Article JSON-LD", () => {
     ]);
   });
 
-  it("cites the article's official sources", () => {
-    expect(node.citation).toHaveLength(withSources.sources!.length);
+  it("cites the article's official sources only while pages show them", () => {
+    expect(node.citation ?? []).toHaveLength(
+      SHOW_SOURCES ? withSources.sources!.length : 0,
+    );
     for (const source of withSources.sources!) {
       expect(source.url).toMatch(/^https:\/\//);
     }
