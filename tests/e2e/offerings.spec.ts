@@ -126,6 +126,14 @@ test.describe("landing pages", () => {
       .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
     expect(hrefs.length).toBe(15);
     expect(hrefs).not.toContain("/tjanster/sokmotoroptimering-seo");
+    // The shortcut cards jump to each group.
+    const shortcuts = page.locator('a[href^="#tjanster-"]');
+    await expect(shortcuts).toHaveCount(3);
+    for (const link of await shortcuts.all()) {
+      await expect(
+        page.locator((await link.getAttribute("href"))!),
+      ).toBeAttached();
+    }
     await expect(
       page.getByRole("link", { name: "Se bokföringsprogrammet" }),
     ).toHaveAttribute("href", "/bokforingsprogram");

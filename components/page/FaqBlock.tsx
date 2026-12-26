@@ -32,7 +32,7 @@ export function FaqBlock({
   page: FaqPage;
   /** This page's canonical URL. */
   url: string;
-  tone?: "base" | "tint";
+  tone?: "base" | "tint" | "card";
   /** "split" is full width from lg up: heading beside the questions. */
   layout?: "centered" | "split";
   id?: string;

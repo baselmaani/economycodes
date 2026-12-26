@@ -12,6 +12,7 @@ export const servicesOverviewPage = definePage({
   label: "Redovisning (accounting hub)",
   group: "Pages",
   routeKey: "/tjanster",
+  updated: "2026-12-25",
   seo: {
     title: {
       sv: "Redovisningstjänster för företag i Sverige",

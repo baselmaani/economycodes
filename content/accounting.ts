@@ -108,6 +108,24 @@ export const accountingSections = {
     en: "Choose a service to see what is included, who it suits and how it works.",
     ar: "اختر خدمة لترى ما تشمله ولمن تناسب وكيف تتم.",
   } satisfies Localized<string>,
+  /** One line per service group, on the shortcut cards under the hero. */
+  groupLeads: {
+    core: {
+      sv: "Bokföring, moms, lön, bokslut och deklaration",
+      en: "Bookkeeping, VAT, payroll, annual accounts and tax returns",
+      ar: "مسك الدفاتر وضريبة القيمة المضافة والرواتب والحسابات الختامية والإقرارات",
+    },
+    advisory: {
+      sv: "Starta företag eller förening, budget, avtal och råd",
+      en: "Starting a company or association, budgets, contracts and advice",
+      ar: "تأسيس الشركات والجمعيات والميزانية والعقود والاستشارات",
+    },
+    specialist: {
+      sv: "Fortnox, bilhandel, rättelser och redovisning på arabiska",
+      en: "Fortnox, car dealers, corrections and accounting in Arabic",
+      ar: "Fortnox وتجارة السيارات وتصحيح الأخطاء والمحاسبة بالعربية",
+    },
+  } satisfies Record<string, Localized<string>>,
   processTitle: {
     sv: "Så kommer du igång",
     en: "How to get started",
