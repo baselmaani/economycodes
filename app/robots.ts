@@ -27,12 +27,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin"],
+        disallow: "/admin",
       },
       ...AI_CRAWLER_USER_AGENTS.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/api/", "/admin"],
+        disallow: "/admin",
       })),
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
