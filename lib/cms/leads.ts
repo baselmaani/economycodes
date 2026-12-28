@@ -8,6 +8,7 @@ import {
   hasDatabase,
   type ContactSubmissionRow,
 } from "@/lib/db";
+import { isUuid } from "@/lib/db/uuid";
 import type { ContactFormValues } from "@/lib/validation/contact";
 
 /**
@@ -109,6 +110,7 @@ export async function countLeads(): Promise<Record<LeadStatus, number>> {
 }
 
 export async function getLead(id: string): Promise<Lead | undefined> {
+  if (!isUuid(id)) return undefined;
   const [row] = await getDb()
     .select()
     .from(contactSubmissionsTable)
@@ -120,6 +122,7 @@ export async function setLeadStatus(
   id: string,
   status: LeadStatus,
 ): Promise<boolean> {
+  if (!isUuid(id)) return false;
   const rows = await getDb()
     .update(contactSubmissionsTable)
     .set({ status })
@@ -129,6 +132,7 @@ export async function setLeadStatus(
 }
 
 export async function deleteLead(id: string): Promise<boolean> {
+  if (!isUuid(id)) return false;
   const rows = await getDb()
     .delete(contactSubmissionsTable)
     .where(eq(contactSubmissionsTable.id, id))

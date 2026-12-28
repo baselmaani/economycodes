@@ -4,6 +4,7 @@ import { desc, eq, ne, sql } from "drizzle-orm";
 
 import { articlesTable, getDb, mediaTable, pageOverridesTable } from "@/lib/db";
 import { rowToArticle, type CmsArticle } from "@/lib/cms/content";
+import { isUuid } from "@/lib/db/uuid";
 import type { ArticleInput, PageOverrideData } from "@/lib/cms/schemas";
 import type { Localized } from "@/content/types";
 
@@ -145,6 +146,7 @@ export async function listMedia() {
 }
 
 export async function getMedia(id: string) {
+  if (!isUuid(id)) return undefined;
   const [row] = await getDb()
     .select()
     .from(mediaTable)
