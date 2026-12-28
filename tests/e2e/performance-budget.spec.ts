@@ -13,7 +13,9 @@ const BUDGETS: [path: string, rawKb: number, gzipKb: number][] = [
   ["/ar", 495, 66],
   // ~1 300 words of body, table and FAQs since the 2026-12-07 rewrite
   // (was ~300): the text is in the HTML, the RSC payload and the FAQ JSON-LD.
-  ["/tjanster/bokforing", 290, 45],
+  // gzip 45 -> 48 after the 2026-12-25 redesign (dark hero, contents list),
+  // which added about 2 KB.
+  ["/tjanster/bokforing", 290, 48],
   ["/kontakt", 170, 28],
 ];
 

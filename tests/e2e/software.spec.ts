@@ -5,7 +5,7 @@ const livePages: { sv: string; en: string; ar: string; h1: RegExp }[] = [
     sv: "/bokforingsprogram",
     en: "/en/accounting-software",
     ar: "/ar/برنامج-محاسبة",
-    h1: /Bokföringsprogram för svenska företag/,
+    h1: /Boknova – bokföringsprogram för svenska företag/,
   },
   {
     sv: "/bokforingsprogram/fakturering",
