@@ -56,7 +56,6 @@ export async function ServicesSection({ locale, content }: SectionProps) {
                   service={service}
                   locale={locale}
                   readMoreLabel={common("readMore")}
-                  showImage={false}
                 />
               ))}
             </RevealGroup>

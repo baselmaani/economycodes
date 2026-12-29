@@ -33,7 +33,6 @@ export async function ServiceCard({
   readMoreLabel,
   featured = false,
   size = "default",
-  showImage = true,
   headingLevel = 3,
 }: {
   service: Service;
@@ -41,8 +40,6 @@ export async function ServiceCard({
   readMoreLabel: string;
   featured?: boolean;
   size?: "default" | "lg";
-  /** Set false to always render the icon-only card, even if an image exists. */
-  showImage?: boolean;
   /** 4 when the cards sit under an h3 (a service group's label). */
   headingLevel?: 3 | 4;
 }) {
@@ -65,7 +62,7 @@ export async function ServiceCard({
           featured && "bg-secondary/40",
         )}
       >
-        {showImage && image ? (
+        {image ? (
           <div
             className={cn(
               "relative mb-1 aspect-[3/2] overflow-hidden",
